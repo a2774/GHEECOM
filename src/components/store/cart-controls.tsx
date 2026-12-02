@@ -1,11 +1,10 @@
 "use client";
 
-import { Minus, Plus, X } from "lucide-react";
+import { Check, Heart, Minus, Plus, Tag, Trash2 } from "lucide-react";
 import { type FormEvent, useState, useTransition } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
+  addToWishlist,
   applyCoupon,
   type CartResult,
   removeCartItem,
@@ -15,13 +14,21 @@ import {
 
 import { useAuth } from "./auth-provider";
 
+const stepButtonClass =
+  "flex h-full w-9 items-center justify-center transition-colors hover:bg-[#f5f5f5] disabled:opacity-40 disabled:hover:bg-transparent";
+const textActionClass =
+  "flex items-center gap-1.5 text-sm font-medium text-[#555] transition-colors disabled:opacity-50";
+
+/** Quantity, Move to wishlist and Remove under one cart line, like a shop app. */
 export function CartLineControls({
   itemId,
+  productId,
   title,
   quantity,
   stock,
 }: {
   itemId: number;
+  productId: number;
   title: string;
   quantity: number;
   stock: number;
@@ -39,45 +46,71 @@ export function CartLineControls({
     });
   }
 
+  function moveToWishlist() {
+    setError(null);
+    startTransition(async () => {
+      const saved = await addToWishlist(productId);
+      if (!saved.ok) {
+        setError(saved.error ?? "Could not save it to your wishlist. Try again.");
+        return;
+      }
+      const removed = await removeCartItem(itemId);
+      if (!removed.ok) setError(removed.error);
+      await refreshCustomerState();
+    });
+  }
+
   return (
     <div className="mt-3">
-      <div className="flex items-center gap-1">
-        <Button
-          type="button"
-          variant="outline"
-          aria-label={`Decrease quantity of ${title}`}
-          disabled={pending || quantity <= 1}
-          onClick={() => run(() => updateCartQuantity(itemId, quantity - 1))}
-          className="size-11 rounded-full"
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+        <div
+          aria-busy={pending}
+          className={`flex h-9 items-center overflow-hidden rounded-lg border border-[#ddd] bg-white transition-opacity ${pending ? "opacity-60" : ""}`}
         >
-          <Minus />
-        </Button>
-        <span aria-live="polite" className="w-9 text-center text-lg">
-          {quantity}
-        </span>
-        <Button
+          <button
+            type="button"
+            aria-label={`Decrease quantity of ${title}`}
+            disabled={pending || quantity <= 1}
+            onClick={() => run(() => updateCartQuantity(itemId, quantity - 1))}
+            className={stepButtonClass}
+          >
+            <Minus className="size-4" />
+          </button>
+          <span aria-live="polite" className="w-8 text-center text-sm font-medium text-[#111] tabular-nums">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            aria-label={`Increase quantity of ${title}`}
+            disabled={pending || quantity >= Math.min(stock, 50)}
+            onClick={() => run(() => updateCartQuantity(itemId, quantity + 1))}
+            className={stepButtonClass}
+          >
+            <Plus className="size-4" />
+          </button>
+        </div>
+        <button
           type="button"
-          variant="outline"
-          aria-label={`Increase quantity of ${title}`}
-          disabled={pending || quantity >= Math.min(stock, 50)}
-          onClick={() => run(() => updateCartQuantity(itemId, quantity + 1))}
-          className="size-11 rounded-full"
+          disabled={pending}
+          onClick={moveToWishlist}
+          className={`${textActionClass} hover:text-[#111]`}
         >
-          <Plus />
-        </Button>
-        <Button
+          <Heart aria-hidden="true" className="size-4" />
+          Move to wishlist
+        </button>
+        <button
           type="button"
-          variant="ghost"
           aria-label={`Remove ${title}`}
           disabled={pending}
           onClick={() => run(() => removeCartItem(itemId))}
-          className="ml-2 size-11 rounded-full"
+          className={`${textActionClass} hover:text-[#b3261e]`}
         >
-          <X />
-        </Button>
+          <Trash2 aria-hidden="true" className="size-4" />
+          Remove
+        </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-base text-destructive">
+        <p role="alert" className="mt-2 text-sm text-[#b3261e]">
           {error}
         </p>
       )}
@@ -101,15 +134,18 @@ export function CouponForm({ appliedCode }: { appliedCode: string | null }) {
 
   if (appliedCode) {
     return (
-      <div className="flex items-center justify-between gap-3 text-base">
-        <span>
-          Coupon <strong>{appliedCode}</strong>
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-[#18733c]/50 bg-[#eef8f1] px-3.5 py-2.5 text-sm">
+        <span className="flex min-w-0 items-center gap-2 text-[#18733c]">
+          <Check aria-hidden="true" className="size-4 shrink-0" />
+          <span className="truncate">
+            <strong className="font-semibold tracking-wide">{appliedCode}</strong> applied
+          </span>
         </span>
         <button
           type="button"
           disabled={pending}
           onClick={() => startTransition(() => removeCoupon())}
-          className="underline underline-offset-4"
+          className="shrink-0 font-medium text-[#b3261e] hover:underline disabled:opacity-50"
         >
           Remove
         </button>
@@ -119,20 +155,27 @@ export function CouponForm({ appliedCode }: { appliedCode: string | null }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="flex gap-2">
-        <Input
+      <div className="flex h-11 items-center overflow-hidden rounded-lg border border-[#ddd] bg-white focus-within:border-[#111]">
+        <Tag aria-hidden="true" className="ml-3 size-4 shrink-0 text-[#888]" />
+        <input
           name="code"
           required
+          maxLength={40}
+          autoComplete="off"
           aria-label="Coupon code"
-          placeholder="Coupon code"
-          className="h-11 rounded-full bg-card px-4 text-base uppercase md:text-base"
+          placeholder="Enter coupon code"
+          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-[#111] uppercase outline-none placeholder:text-[#999] placeholder:normal-case"
         />
-        <Button type="submit" variant="outline" disabled={pending} className="h-11 rounded-full px-5 text-base">
-          Apply
-        </Button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="h-full px-4 text-sm font-semibold text-[#007185] transition-colors hover:text-[#c7511f] disabled:opacity-50"
+        >
+          {pending ? "Applying..." : "Apply"}
+        </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-base text-destructive">
+        <p role="alert" className="mt-2 text-sm text-[#b3261e]">
           {error}
         </p>
       )}

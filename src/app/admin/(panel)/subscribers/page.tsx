@@ -24,7 +24,7 @@ export default async function AdminSubscribersPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#bef264] px-3 py-1 text-xs font-bold text-slate-950 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-3 py-1 text-xs font-bold text-slate-950 shadow-2xs">
             <Mail className="size-3.5" />
             {rows.length} Active Leads
           </span>

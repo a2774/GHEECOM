@@ -435,6 +435,31 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   consentedAt: timestamp("consented_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * One store page a shopper opened, for the admin Traffic page. No IP address, name or other personal
+ * detail is kept: the visitor and the visit are random ids the browser makes for itself.
+ */
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: serial("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    /** The page, without the query string, for example "/products/blue-shaggy". */
+    path: text("path").notNull(),
+    /** Stays the same for one browser across visits. */
+    visitorId: text("visitor_id").notNull(),
+    /** One visit: a new one starts after 30 minutes without a page. */
+    sessionId: text("session_id").notNull(),
+    /** Where the visit came from: "Direct", "Google", "Instagram", "WhatsApp" or the site's name. */
+    source: text("source").notNull(),
+    /** "mobile", "tablet" or "desktop". */
+    device: text("device").notNull(),
+    /** Two-letter country code, when the host sends one. */
+    country: text("country"),
+  },
+  (table) => [index("page_views_created_at_idx").on(table.createdAt)],
+);
+
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));

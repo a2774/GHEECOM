@@ -59,33 +59,35 @@ function CouponCode({ code }: { code: string }) {
   );
 }
 
+/** How many offers show before "View more offers". */
+const shownAtFirst = 3;
+
+/**
+ * The offers as a short list, like a shop app: the first few show, the rest open with one tap.
+ * Nothing scrolls sideways, so no offer is ever cut off at the edge.
+ */
 export function AvailableOffers({ offers }: { offers: OfferCard[] }) {
+  const [expanded, setExpanded] = useState(false);
   if (offers.length === 0) return null;
 
-  return (
-    <section
-      aria-labelledby="offers-heading"
-      className="mt-7 min-w-0 rounded-xl border border-[#f0e2b6] bg-[#fef9ec] px-4 pt-3.5 pb-4 [contain:inline-size]"
-    >
-      <p
-        id="offers-heading"
-        className="font-heading flex items-center gap-2 border-b border-dashed border-[#ecd9a4] pb-2.5 text-xs font-bold tracking-[0.14em] text-[#6b1a1a] uppercase"
-      >
-        <Tag className="size-4" strokeWidth={2} />
-        Available offers
-      </p>
+  const hiddenCount = offers.length - shownAtFirst;
+  const visible = expanded ? offers : offers.slice(0, shownAtFirst);
 
-      <ul className="-mr-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pr-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {offers.map((offer) => (
-          <li
-            key={offer.title}
-            className="flex min-w-[17rem] shrink-0 snap-start items-center justify-between gap-6 rounded-lg border border-[#ece4d4] bg-white px-3.5 py-3"
-          >
-            <div className="min-w-0">
-              <p className="text-[0.95rem] leading-snug whitespace-nowrap text-[#2b2622]">
+  return (
+    <section aria-labelledby="offers-heading" className="mt-6 rounded-xl border border-[#ece4d4] bg-[#fffbf3] p-4">
+      <h2 id="offers-heading" className="flex items-center gap-2 text-[0.95rem] font-semibold text-[#111]">
+        <Tag aria-hidden="true" className="size-4 text-[#18733c]" strokeWidth={2} />
+        Available offers
+      </h2>
+
+      <ul className="mt-3 space-y-3">
+        {visible.map((offer) => (
+          <li key={offer.title} className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-[0.92rem] leading-snug text-[#2b2622]">
                 <Highlighted text={offer.title} />
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-[0.8rem] whitespace-nowrap text-[#7a7064]">
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[0.8rem] text-[#7a7064]">
                 {offer.code ? (
                   <>
                     Use code <CouponCode code={offer.code} />
@@ -95,12 +97,23 @@ export function AvailableOffers({ offers }: { offers: OfferCard[] }) {
                 )}
               </p>
             </div>
-            <span className="shrink-0 rounded-[4px] bg-[#6b1a1a] px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-white">
+            <span className="shrink-0 rounded-[4px] bg-[#6b1a1a] px-2 py-1 text-[0.7rem] font-bold whitespace-nowrap text-white">
               {offer.badge ?? `${offer.percent ?? 0}% OFF`}
             </span>
           </li>
         ))}
       </ul>
+
+      {hiddenCount > 0 && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className="mt-3 text-sm font-medium text-[#007185] hover:text-[#c7511f] hover:underline"
+        >
+          {expanded ? "Show fewer offers" : `View ${hiddenCount} more ${hiddenCount === 1 ? "offer" : "offers"}`}
+        </button>
+      )}
     </section>
   );
 }

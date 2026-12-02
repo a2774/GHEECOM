@@ -1,5 +1,3 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 
 import { ProductForm } from "@/components/admin/product-form";
 import { requireAdmin } from "@/server/auth/admin-session";
@@ -14,13 +12,6 @@ export default async function NewProductPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <Link
-          href="/admin/products"
-          className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:bg-slate-50 hover:text-slate-950"
-        >
-          <ArrowLeft aria-hidden="true" className="size-3.5" />
-          <span>Back to products</span>
-        </Link>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
           Create Handcrafted Rug
         </h1>

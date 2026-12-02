@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BackButton } from "@/components/store/back-button";
 import { EnquiryForm } from "@/components/store/enquiry-form";
 import { siteName } from "@/lib/site";
 
@@ -32,6 +33,7 @@ export default async function ServicePage({ params }: Params) {
   return (
     <main>
       <section className="mx-auto max-w-7xl px-4 pt-36 pb-16 sm:px-6 lg:px-8 lg:pt-44 lg:pb-24">
+        <BackButton fallbackHref="/" />
         <p className="text-lg text-muted-foreground">{service.title}</p>
         <h1 className="mt-2 max-w-4xl text-display font-semibold text-balance">{service.headline}</h1>
         <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">{service.intro}</p>

@@ -195,6 +195,14 @@
   background: rgba(148, 163, 184, 0.45);
 }
 
+/* On a phone the product page (Add to cart / Buy now) and the cart (total / Checkout) have a bar fixed to the
+   bottom of the screen; keep the end of the page (the footer) clear of it. */
+@media (max-width: 1023.98px) {
+  body:has([data-bottom-bar]) {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Offer ticker: two copies of the list slide left forever. */
 @keyframes ticker-slide {
   from {

@@ -166,7 +166,7 @@ export function RazorpayClient() {
             <span className="size-1.5 rounded-full bg-emerald-500 mr-1.5" />
             Gateway Operational
           </Badge>
-          <Badge variant="brand" className="bg-[#bef264] text-slate-950 font-bold text-xs py-1 px-3">
+          <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold text-xs py-1 px-3">
             Mode: Test Simulation
           </Badge>
         </div>
@@ -246,11 +246,11 @@ export function RazorpayClient() {
           <Button
             size="sm"
             onClick={handleCopy}
-            className="gap-2 bg-slate-950 text-xs text-white hover:bg-slate-800"
+            className="gap-2 bg-[#2f6f57] text-xs text-white hover:bg-[#265a47]"
           >
             {copied ? (
               <>
-                <Check className="size-3.5 text-[#bef264]" />
+                <Check className="size-3.5 text-white" />
                 Copied URL!
               </>
             ) : (
@@ -287,7 +287,7 @@ export function RazorpayClient() {
             type="submit"
             disabled={isVerifying}
             size="sm"
-            className="gap-2 bg-slate-950 text-xs text-white hover:bg-slate-800"
+            className="gap-2 bg-[#2f6f57] text-xs text-white hover:bg-[#265a47]"
           >
             {isVerifying ? (
               <>
@@ -296,7 +296,7 @@ export function RazorpayClient() {
               </>
             ) : (
               <>
-                <ShieldCheck className="size-3.5 text-[#bef264]" />
+                <ShieldCheck className="size-3.5 text-white" />
                 Verify Signature &amp; Status
               </>
             )}
@@ -312,7 +312,7 @@ export function RazorpayClient() {
                   Valid Captured Transaction
                 </span>
               </div>
-              <Badge variant="brand" className="bg-[#bef264] text-slate-950 font-bold">
+              <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold">
                 Signature Verified (HMAC)
               </Badge>
             </div>

@@ -2,20 +2,23 @@
 
 import { useActionState, useEffect, useRef } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { saveAddress } from "@/server/actions/checkout";
 
 const fields = [
-  { name: "fullName", label: "Full name", autoComplete: "name" },
-  { name: "phone", label: "Mobile number", autoComplete: "tel" },
-  { name: "pincode", label: "PIN code", autoComplete: "postal-code" },
-  { name: "state", label: "State", autoComplete: "address-level1" },
-  { name: "city", label: "City", autoComplete: "address-level2" },
-  { name: "locality", label: "Locality", autoComplete: "address-line2" },
-  { name: "house", label: "House or building number", autoComplete: "address-line1" },
-  { name: "landmark", label: "Street or landmark (optional)", autoComplete: "off" },
-];
+  { name: "fullName", label: "Full name", autoComplete: "name", placeholder: "Name of the person receiving it" },
+  { name: "phone", label: "Mobile number", autoComplete: "tel", placeholder: "10-digit mobile number", inputMode: "tel" },
+  { name: "pincode", label: "PIN code", autoComplete: "postal-code", placeholder: "6 digits", inputMode: "numeric" },
+  { name: "state", label: "State", autoComplete: "address-level1", placeholder: "e.g. Uttar Pradesh" },
+  { name: "city", label: "City", autoComplete: "address-level2", placeholder: "e.g. Lucknow" },
+  { name: "locality", label: "Locality or area", autoComplete: "address-line2", placeholder: "Area, colony or sector" },
+  { name: "house", label: "House or building number", autoComplete: "address-line1", placeholder: "Flat, house no., building" },
+  { name: "landmark", label: "Landmark (optional)", autoComplete: "off", placeholder: "e.g. near the main market" },
+] as const;
+
+const labelClass = "block text-sm font-medium text-[#333]";
+const fieldClass =
+  "mt-1.5 h-11 rounded-lg border-[#ddd] bg-white px-3 text-[0.95rem] text-[#111] placeholder:text-[#aaa] focus-visible:border-[#111] md:text-[0.95rem]";
 
 export function AddressForm() {
   const [result, action, pending] = useActionState(saveAddress, null);
@@ -26,33 +29,47 @@ export function AddressForm() {
   }, [result]);
 
   return (
-    <form ref={formRef} action={action} className="grid gap-3 sm:grid-cols-2">
-      {fields.map(({ name, label, autoComplete }) => (
-        <label key={name} className="block text-base font-medium">
-          {label}
+    <form ref={formRef} action={action} className="grid gap-4 sm:grid-cols-2">
+      {fields.map((field) => (
+        <label key={field.name} className={labelClass}>
+          {field.label}
           <Input
-            name={name}
-            required={name !== "landmark"}
-            autoComplete={autoComplete}
-            className="mt-1.5 h-11 rounded-xl bg-card px-3 text-base md:text-base"
+            name={field.name}
+            required={field.name !== "landmark"}
+            autoComplete={field.autoComplete}
+            placeholder={field.placeholder}
+            inputMode={"inputMode" in field ? field.inputMode : undefined}
+            className={fieldClass}
           />
         </label>
       ))}
-      <label className="block text-base font-medium">
+      <label className={labelClass}>
         Address type
-        <select name="type" className="mt-1.5 h-11 w-full rounded-xl border border-input bg-card px-3 text-base">
+        <select
+          name="type"
+          className="mt-1.5 h-11 w-full rounded-lg border border-[#ddd] bg-white px-3 text-[0.95rem] text-[#111] outline-none focus-visible:border-[#111]"
+        >
           <option value="home">Home</option>
           <option value="work">Work</option>
         </select>
       </label>
       {result && !result.ok && (
-        <p role="alert" className="text-base text-destructive sm:col-span-2">
+        <p role="alert" className="text-sm text-[#b3261e] sm:col-span-2">
           {result.error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="h-12 w-fit rounded-full px-8 text-base sm:col-span-2">
-        Save address
-      </Button>
+      {result?.ok && (
+        <p role="status" className="text-sm font-medium text-[#18733c] sm:col-span-2">
+          Address saved.
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={pending}
+        className="h-11 w-fit rounded-lg bg-[#111] px-6 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-[#333] disabled:opacity-60 sm:col-span-2"
+      >
+        {pending ? "Saving..." : "Save address"}
+      </button>
     </form>
   );
 }

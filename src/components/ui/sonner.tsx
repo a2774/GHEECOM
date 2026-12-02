@@ -17,7 +17,7 @@ export function Toaster({ ...props }: ToasterProps) {
             "group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-900 group-[.toaster]:border group-[.toaster]:border-slate-200 group-[.toaster]:shadow-xl group-[.toaster]:rounded-2xl group-[.toaster]:py-3.5 group-[.toaster]:px-4 text-xs font-medium",
           description: "group-[.toast]:text-slate-500 text-xs",
           actionButton:
-            "group-[.toast]:bg-slate-900 group-[.toast]:text-white font-medium text-xs rounded-lg",
+            "group-[.toast]:bg-[#2f6f57] group-[.toast]:text-white font-medium text-xs rounded-lg",
           cancelButton:
             "group-[.toast]:bg-slate-100 group-[.toast]:text-slate-600 font-medium text-xs rounded-lg",
           error: "group-[.toaster]:!bg-rose-50 group-[.toaster]:!text-rose-950 group-[.toaster]:!border-rose-200",

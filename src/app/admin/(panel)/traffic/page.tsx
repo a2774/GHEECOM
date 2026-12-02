@@ -1,28 +1,19 @@
-import dynamic from "next/dynamic";
-import { Suspense } from "react";
-
+import { isDashboardRange } from "@/lib/dashboard-range";
 import { requireAdmin } from "@/server/auth/admin-session";
-import { TrafficSkeleton } from "./TrafficSkeleton";
+import { getShopStats } from "@/server/services/traffic";
 
-const TrafficClient = dynamic(
-  () => import("./TrafficClient").then((mod) => mod.TrafficClient),
-  {
-    loading: () => <TrafficSkeleton />,
-  }
-);
+import { TrafficClient } from "./TrafficClient";
 
 export const metadata = {
-  title: "Traffic & Sales Attribution | Admin | Ganga Handmade",
+  title: "Shop stats | Admin | Ganga Handmade",
 };
 
 export const instant = false;
 
-export default async function AdminTrafficPage() {
+export default async function AdminShopStatsPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
   await requireAdmin("staff");
+  const { range } = await searchParams;
+  const data = await getShopStats(isDashboardRange(range) ? range : "30d");
 
-  return (
-    <Suspense fallback={<TrafficSkeleton />}>
-      <TrafficClient />
-    </Suspense>
-  );
+  return <TrafficClient data={data} />;
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const money = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 const step = 100;
 
 // Only the round thumbs of the two sliders take the mouse, so both can be dragged on one track.
@@ -60,9 +60,9 @@ export function PriceRange({ bound, min, max }: { bound: number; min?: number; m
           className={`${slider} z-30`}
         />
       </div>
-      <p className="mt-2 text-base text-[#333]">
-        Price: <strong className="font-semibold">Rs. {money.format(low)}</strong> -{" "}
-        <strong className="font-semibold">Rs. {money.format(high)}</strong>
+      <p className="mt-2 flex items-center justify-between text-sm font-medium text-[#333] tabular-nums">
+        <span>₹{money.format(low)}</span>
+        <span>₹{money.format(high)}</span>
       </p>
     </div>
   );

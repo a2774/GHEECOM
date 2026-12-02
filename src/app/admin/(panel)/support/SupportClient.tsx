@@ -312,7 +312,7 @@ export function SupportClient() {
               onClick={() => setFilterStatus(t.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                 filterStatus === t.id
-                  ? "bg-slate-900 text-white font-semibold shadow-xs"
+                  ? "bg-[#e7f3ee] text-[#1f4d3c] ring-1 ring-inset ring-[#2f6f57]/25 font-semibold"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -455,7 +455,7 @@ export function SupportClient() {
 
       {/* Ticket Details Drawer */}
       {selectedTicket && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex justify-end bg-gray-900/20 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="w-full max-w-xl bg-white shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-200">
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-slate-200 p-5 bg-slate-50">
@@ -527,7 +527,7 @@ export function SupportClient() {
                   <div
                     className={`max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed ${
                       msg.sender === "agent"
-                        ? "bg-slate-950 text-white rounded-tr-xs"
+                        ? "bg-[#e7f3ee] text-[#1f4d3c] rounded-tr-xs"
                         : "bg-white text-slate-900 border border-slate-200/80 shadow-2xs rounded-tl-xs"
                     }`}
                   >
@@ -573,7 +573,7 @@ export function SupportClient() {
                   size="sm"
                   onClick={handleSendReply}
                   disabled={!replyText.trim()}
-                  className="gap-1.5 rounded-xl bg-slate-950 text-xs text-white hover:bg-slate-800 disabled:opacity-50"
+                  className="gap-1.5 rounded-xl bg-[#2f6f57] text-xs text-white hover:bg-[#265a47] disabled:opacity-50"
                 >
                   <Send className="size-3.5" />
                   Send Reply

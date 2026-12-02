@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { AccountNav } from "@/components/store/account-nav";
+import { BackButton } from "@/components/store/back-button";
 import { ProfileForm } from "@/components/store/profile-form";
 import { Button } from "@/components/ui/button";
 import { logoutCustomer } from "@/server/actions/customer-auth";
@@ -68,6 +69,7 @@ async function Account() {
 export default function AccountPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
+      <BackButton fallbackHref="/" />
       <h1 className="text-title font-semibold">Your account.</h1>
       <div className="mt-6">
         <AccountNav />

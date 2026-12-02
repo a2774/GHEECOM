@@ -5,9 +5,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { BackButton } from "@/components/store/back-button";
 import { type PurchaseInfo, ProductExperience } from "@/components/store/product-experience";
 import { ProductFaq } from "@/components/store/product-faq";
-import { ProductRail } from "@/components/store/product-rail";
+import { photoUrl } from "@/components/store/product-photo";
+import { ProductRail, ProductRailSkeleton } from "@/components/store/product-rail";
 import { ProductSkeleton } from "@/components/store/product-skeleton";
 import { ProductTabs } from "@/components/store/product-tabs";
 import { ProductReviews } from "@/components/store/product-reviews";
@@ -15,6 +17,7 @@ import { describeDbError } from "@/lib/db-error";
 import { poppinsClass } from "@/lib/fonts/poppins";
 import { siteName, siteUrl } from "@/lib/site";
 import { couponOffers, getLiveCoupons } from "@/server/services/coupons";
+import { saleCacheLife } from "@/lib/sales";
 import { offerHeadlines } from "@/server/services/pricing";
 import { getActiveProductSlugs, getProductBySlug } from "@/server/services/products";
 import { getStoreSettings } from "@/server/services/settings";
@@ -24,8 +27,10 @@ type ProductPageProps = { params: Promise<{ slug: string }> };
 async function loadCachedProduct(slug: string) {
   "use cache";
   cacheTag("products");
-  cacheLife("hours");
-  return getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
+  // Kept an hour, or only until a sale starts or ends when that is sooner, so the price changes on time.
+  cacheLife(saleCacheLife(product?.saleChangesAt ?? null, new Date()));
+  return product;
 }
 
 // Errors are caught outside the cache, so a database hiccup is not
@@ -75,11 +80,19 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return { title: siteName };
 
   const title = `${product.title} | ${siteName}`;
+  // The cover photo, so a link shared on WhatsApp or Facebook shows the carpet.
+  const cover = product.images[0];
   return {
     title,
     description: product.description,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title, description: product.description, url: `/products/${product.slug}`, type: "website" },
+    openGraph: {
+      title,
+      description: product.description,
+      url: `/products/${product.slug}`,
+      type: "website",
+      ...(cover ? { images: [{ url: photoUrl(cover.publicId, 1200), alt: cover.alt || product.title }] } : {}),
+    },
   };
 }
 
@@ -97,8 +110,18 @@ async function Product({ params }: ProductPageProps) {
     description: product.description,
     material: product.material,
     category: product.category,
-    brand: { "@type": "Brand", name: siteName },
+    brand: { "@type": "Brand", name: purchase.brandName },
     url: `${siteUrl}/products/${product.slug}`,
+    image: product.images.map(({ publicId }) => photoUrl(publicId, 1600)),
+    ...(product.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(product.rating.toFixed(1)),
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
@@ -117,38 +140,55 @@ async function Product({ params }: ProductPageProps) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 pt-32 pb-5 sm:px-6 lg:px-8">
-        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.95rem] text-[#555]">
-          <li>
-            <Link href="/" className="hover:underline">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <ChevronRight className="size-4 text-muted-foreground" />
-          </li>
-          <li>
-            <Link href={`/products?category=${product.categorySlug}`} className="hover:underline">
-              {product.category}
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <ChevronRight className="size-4 text-muted-foreground" />
-          </li>
-          <li aria-current="page" className="min-w-0 text-muted-foreground">
-            {product.title}
-          </li>
-        </ol>
-      </nav>
+      {/* Back and the breadcrumb share one line, so the photos start higher on a phone. */}
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 pt-[7.5rem] pb-4 sm:px-6 lg:px-8 lg:pt-32">
+        <BackButton fallbackHref="/products" className="h-9 shrink-0 px-3 text-sm" />
+        <nav aria-label="Breadcrumb" className="min-w-0">
+          <ol className="flex min-w-0 items-center gap-x-1.5 text-sm text-[#555]">
+            <li className="shrink-0">
+              <Link href="/" className="hover:underline">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="shrink-0">
+              <ChevronRight className="size-4 text-muted-foreground" />
+            </li>
+            <li className="min-w-0 truncate">
+              <Link href={`/products?category=${product.categorySlug}`} className="hover:underline">
+                {product.category}
+              </Link>
+            </li>
+            {/* The name is the big heading just below, so a phone leaves it out of the breadcrumb. */}
+            <li aria-hidden="true" className="shrink-0 max-sm:hidden">
+              <ChevronRight className="size-4 text-muted-foreground" />
+            </li>
+            <li aria-current="page" className="min-w-0 truncate text-muted-foreground max-sm:hidden">
+              {product.title}
+            </li>
+          </ol>
+        </nav>
+      </div>
       <ProductExperience product={product} purchase={purchase} />
-      <ProductTabs product={product} purchase={purchase} reviews={<ProductReviews productId={product.id} />} />
-      <ProductRail
-        title="People also bought."
-        href={`/products?category=${product.categorySlug}`}
-        filters={{ category: product.categorySlug, sort: "bestselling" }}
-        limit={4}
-        excludeSlug={product.slug}
+      {/* Reviews and the row of other carpets load on their own, so the buy box never waits for them. */}
+      <ProductTabs
+        product={product}
+        purchase={purchase}
+        reviews={
+          <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />}>
+            <ProductReviews productId={product.id} />
+          </Suspense>
+        }
       />
+      <Suspense fallback={<ProductRailSkeleton />}>
+        <ProductRail
+          title="You may also like."
+          href={`/products?category=${product.categorySlug}`}
+          filters={{ category: product.categorySlug, sort: "bestselling" }}
+          fillWith={{ sort: "bestselling" }}
+          limit={4}
+          excludeSlug={product.slug}
+        />
+      </Suspense>
       <ProductFaq purchase={purchase} brandName={purchase.brandName} />
     </>
   );

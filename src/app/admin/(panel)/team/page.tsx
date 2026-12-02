@@ -47,7 +47,7 @@ export default async function AdminTeamPage() {
                   <div>
                     <div className="font-semibold text-slate-900 flex items-center gap-2">
                       <span>{member.name}</span>
-                      <span className="inline-flex items-center rounded-full bg-[#bef264] px-2 py-0.5 text-[10px] font-bold text-slate-950 capitalize shadow-2xs">
+                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-slate-950 capitalize shadow-2xs">
                         {member.role}
                       </span>
                     </div>

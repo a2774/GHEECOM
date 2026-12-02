@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { updateSettings } from "@/server/actions/admin-modules";
@@ -10,7 +12,7 @@ import { LimitedTextArea } from "./limited-textarea";
 export const instant = false;
 
 const inputClass =
-  "mt-1.5 h-9 rounded-xl border-slate-200 bg-white px-3 text-xs shadow-2xs focus:border-[#bef264]";
+  "mt-1.5 h-9 rounded-xl border-slate-200 bg-white px-3 text-xs shadow-2xs focus:border-gray-400";
 const labelClass = "block text-xs font-semibold text-slate-700";
 const cardClass = "space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs";
 
@@ -49,12 +51,7 @@ function Field({
 export default async function AdminSettingsPage() {
   await requireAdmin("owner");
   const settings = await getAdminSettings();
-  const { offers, store } = settings;
-  const [tier1, tier2] = [
-    offers.bundleTiers[0] ?? { minItems: 3, percent: 0 },
-    offers.bundleTiers[1] ?? { minItems: 4, percent: 0 },
-  ];
-  const valueTier = offers.valueTiers[0] ?? { minPaise: 0, percent: 0 };
+  const { store } = settings;
 
   return (
     <div className="max-w-3xl space-y-6 pb-12">
@@ -63,7 +60,12 @@ export default async function AdminSettingsPage() {
           Store Configuration & Settings
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Announcements, offers, delivery times, payment methods and showroom details.
+          Delivery, payment methods, showroom details and product page text. Offers, coupons, banners and the
+          announcement are under{" "}
+          <Link href="/admin/marketing" className="font-semibold text-gray-900 underline underline-offset-2">
+            Marketing
+          </Link>
+          .
         </p>
       </div>
 
@@ -75,13 +77,6 @@ export default async function AdminSettingsPage() {
             maxLength={60}
             defaultValue={settings.brandName}
             placeholder="Leave blank to use Ganga Handmade Export"
-          />
-          <Field
-            label="Extra announcement (shown first in the offer ticker)"
-            name="announcement"
-            maxLength={160}
-            defaultValue={settings.announcement}
-            placeholder="e.g. Free shipping across India"
           />
           <Field
             label="Flat Shipping Charge Per Order (₹)"
@@ -96,26 +91,10 @@ export default async function AdminSettingsPage() {
               type="checkbox"
               name="codEnabled"
               defaultChecked={settings.codEnabled}
-              className="size-4 rounded border-slate-300 accent-[#bef264]"
+              className="size-4 rounded border-slate-300 accent-[#2f6f57]"
             />
             <span>Enable Cash on Delivery (COD) at checkout</span>
           </label>
-        </Section>
-
-        <Section
-          title="Automatic Offers"
-          hint="Applied on the server to every cart. The bigger of the quantity and cart-value offer applies, then the coupon, then the prepaid discount. Set a percent to 0 to switch an offer off."
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Quantity offer 1: items" name="bundle1Items" type="number" min="2" defaultValue={tier1.minItems} />
-            <Field label="Quantity offer 1: % off" name="bundle1Percent" type="number" min="0" max="90" step="0.5" defaultValue={tier1.percent} />
-            <Field label="Quantity offer 2: items" name="bundle2Items" type="number" min="2" defaultValue={tier2.minItems} />
-            <Field label="Quantity offer 2: % off" name="bundle2Percent" type="number" min="0" max="90" step="0.5" defaultValue={tier2.percent} />
-            <Field label="Cart value offer: minimum (₹)" name="valueMin" type="number" min="0" defaultValue={valueTier.minPaise / 100} />
-            <Field label="Cart value offer: % off" name="valuePercent" type="number" min="0" max="90" step="0.5" defaultValue={valueTier.percent} />
-            <Field label="Extra % off for prepaid orders" name="prepaidPercent" type="number" min="0" max="50" step="0.5" defaultValue={offers.prepaidPercent} />
-            <Field label="Maximum total discount (% of cart)" name="maxDiscountPercent" type="number" min="0" max="90" step="0.5" defaultValue={offers.maxDiscountPercent} />
-          </div>
         </Section>
 
         <Section
@@ -145,7 +124,7 @@ export default async function AdminSettingsPage() {
               rows={3}
               maxLength={300}
               defaultValue={store.address}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs shadow-2xs focus:border-[#bef264] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs shadow-2xs focus:border-gray-400 focus:outline-none"
             />
           </label>
         </Section>
@@ -180,7 +159,7 @@ export default async function AdminSettingsPage() {
         <div className="flex justify-end">
           <Button
             type="submit"
-            className="h-9 cursor-pointer rounded-full bg-[#bef264] px-6 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635]"
+            className="h-9 cursor-pointer rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47]"
           >
             Save Settings
           </Button>

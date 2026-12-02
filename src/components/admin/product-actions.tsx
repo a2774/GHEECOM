@@ -83,7 +83,7 @@ export function ProductActions({
             type="button"
             aria-label={`Actions for ${title}`}
             disabled={pending}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition-colors hover:border-[#0B0F19] hover:bg-[#0B0F19] hover:text-white focus-visible:ring-2 focus-visible:ring-[#bef264] focus-visible:outline-none disabled:cursor-wait disabled:opacity-60 data-[state=open]:border-[#0B0F19] data-[state=open]:bg-[#0B0F19] data-[state=open]:text-white"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-2xs transition-colors hover:border-gray-900 hover:bg-[#2f6f57] hover:text-white focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-none disabled:cursor-wait disabled:opacity-60 data-[state=open]:border-gray-900 data-[state=open]:bg-[#2f6f57] data-[state=open]:text-white"
           >
             {pending ? <Loader2 aria-hidden="true" className="size-4 animate-spin" /> : <Settings aria-hidden="true" className="size-4" />}
           </button>

@@ -43,7 +43,7 @@ export default async function AdminEnquiriesPage({
               className={cn(
                 "inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold transition-all shrink-0 cursor-pointer",
                 active
-                  ? "bg-[#0B0F19] text-white shadow-xs"
+                  ? "bg-[#e7f3ee] text-[#1f4d3c] ring-1 ring-inset ring-[#2f6f57]/25"
                   : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/90 shadow-2xs"
               )}
             >
@@ -103,7 +103,7 @@ export default async function AdminEnquiriesPage({
                     </td>
                     <td className="px-5 py-3.5 whitespace-nowrap">
                       {isNew ? (
-                        <span className="inline-flex items-center rounded-full bg-[#bef264] px-2.5 py-0.5 text-xs font-bold text-slate-950 shadow-2xs">
+                        <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-bold text-slate-950 shadow-2xs">
                           New
                         </span>
                       ) : row.status === "contacted" ? (
@@ -121,7 +121,7 @@ export default async function AdminEnquiriesPage({
                         <select
                           name="status"
                           defaultValue={row.status}
-                          className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 shadow-2xs focus:border-[#bef264] focus:outline-none"
+                          className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 shadow-2xs focus:border-gray-400 focus:outline-none"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -130,7 +130,7 @@ export default async function AdminEnquiriesPage({
                         <Button
                           type="submit"
                           size="xs"
-                          className="rounded-lg bg-[#0B0F19] text-white hover:bg-[#1a233a] font-medium text-xs px-2.5 py-1"
+                          className="rounded-lg bg-[#2f6f57] text-white hover:bg-[#265a47] font-medium text-xs px-2.5 py-1"
                         >
                           Update
                         </Button>

@@ -26,7 +26,7 @@ function DensityIcon({ columns }: { columns: Columns }) {
 }
 
 /**
- * The bar above the products ("There are 8 results in total", the sort choice and the buttons for
+ * The bar above the products ("8 results", the sort choice and the buttons for
  * how many products to show in a row) and the products themselves. The buttons only change how
  * the products sit on a big screen, so this is the one part of the page that needs to remember a choice.
  */
@@ -47,11 +47,11 @@ export function ProductListing({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p className="text-lg text-[#555]">{summary}</p>
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-2 text-base">
-            <span className="font-medium text-[#111]">Sort by:</span>
+      <div className="flex items-center justify-between gap-4 border-b border-[#eee] pb-3">
+        <p className="text-sm text-[#666]">{summary}</p>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="hidden text-[#666] sm:inline">Sort by</span>
             {sort}
           </div>
           {!empty && (
@@ -72,7 +72,7 @@ export function ProductListing({
           )}
         </div>
       </div>
-      {empty ?? <div className={`mt-6 grid grid-cols-2 gap-x-4 gap-y-10 ${columnClass[columns]}`}>{children}</div>}
+      {empty ?? <div className={`mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 ${columnClass[columns]}`}>{children}</div>}
     </div>
   );
 }

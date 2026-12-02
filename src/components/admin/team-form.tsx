@@ -16,7 +16,7 @@ import { toast } from "@/components/ui/sonner";
 import { createTeamMember } from "@/server/actions/admin-modules";
 
 const inputClass =
-  "mt-1.5 h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#bef264] focus:outline-none focus:ring-1 focus:ring-[#bef264]";
+  "mt-1.5 h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300";
 
 export function TeamForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -187,9 +187,9 @@ export function TeamForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="h-9 rounded-full bg-[#bef264] px-6 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] transition-all cursor-pointer"
+            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1 text-slate-950" />
+            <Plus className="size-3.5 mr-1 text-white" />
             <span>{isPending ? "Adding Member..." : "Add Team Member"}</span>
           </Button>
         </div>

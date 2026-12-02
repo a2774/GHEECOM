@@ -9,7 +9,7 @@ export function EnquiryBlock() {
   return (
     <div>
       <SectionHeading>Made for your space.</SectionHeading>
-      <p className="mx-auto mt-3 max-w-md text-center text-xl leading-relaxed text-muted-foreground">
+      <p className="mx-auto mt-2 max-w-md text-center text-[0.95rem] leading-relaxed text-[#666]">
         Custom sizes for your home, and bulk or export orders for your business.
       </p>
       <div className="mt-6">

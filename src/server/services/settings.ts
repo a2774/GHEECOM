@@ -59,7 +59,7 @@ const productTabsSchema = z.object({
   care: z.string().max(5000),
 });
 
-const offerSchema = z.object({
+export const offerSchema = z.object({
   bundleTiers: z
     .array(z.object({ minItems: z.number().int().min(2).max(50), percent: z.number().min(0).max(90) }))
     .max(5),

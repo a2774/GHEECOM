@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { describeDbError } from "@/lib/db-error";
+import { couponOffers, getLiveCoupons } from "@/server/services/coupons";
 import { offerHeadlines } from "@/server/services/pricing";
 import { getStoreSettings } from "@/server/services/settings";
 
@@ -10,9 +11,11 @@ async function loadItems() {
   cacheTag("storefront");
   cacheLife("hours");
 
-  const { announcement, offers } = await getStoreSettings();
+  // Everything comes from Marketing in the admin: the announcement, the automatic offers and the live coupons.
+  const [{ announcement, offers }, liveCoupons] = await Promise.all([getStoreSettings(), getLiveCoupons(3)]);
   return [
     ...(announcement ? [announcement] : []),
+    ...couponOffers(liveCoupons).map(({ title, code }) => `${title} with code ${code}`),
     ...offerHeadlines(offers).map(({ title }) => title),
   ];
 }

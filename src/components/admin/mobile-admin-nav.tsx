@@ -8,42 +8,37 @@ import { AdminNav } from "./admin-nav";
 import type { AdminIdentity } from "@/server/auth/admin-session";
 import { useAdminMode } from "@/components/admin/admin-mode-context";
 
-export function MobileAdminNav({ admin }: { admin: AdminIdentity }) {
+/** The admin's top row on phones and tablets, with the sidebar opening as a drawer, all in light gray. */
+export function MobileAdminNav({ admin, ordersToProcess }: { admin: AdminIdentity; ordersToProcess: number }) {
   const [open, setOpen] = useState(false);
   const { toggleMode, isPro } = useAdminMode();
 
   return (
     <>
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#0B0F19] px-4 py-3 text-white lg:hidden">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#bef264] text-slate-950 font-bold shadow-2xs">
-            <Boxes className="size-4 text-slate-950" />
-          </div>
-          <span className="text-sm font-bold tracking-tight text-white">
-            Ganga Handmade <span className="text-[#bef264] font-mono text-xs">EXPORT</span>
+      <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 lg:hidden">
+        <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#2f6f57] text-white">
+            <Boxes className="size-4" />
           </span>
+          <span className="truncate text-sm font-bold tracking-tight text-gray-950">Ganga Handmade</span>
         </Link>
 
         <div className="flex items-center gap-2">
-          {/* Mobile Fast Mode Pill */}
           <button
             type="button"
             onClick={toggleMode}
-            title={`Switch to ${isPro ? "Normal" : "Pro"} Mode`}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-              isPro
-                ? "bg-amber-400/20 border-amber-400/50 text-amber-300"
-                : "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
-            }`}
+            title={`Switch to ${isPro ? "Normal" : "Pro"} menu`}
+            className="cursor-pointer rounded-lg bg-gray-200/70 px-2.5 py-1.5 text-xs font-semibold text-gray-800"
           >
-            <span>{isPro ? "⚡ Pro" : "🌿 Normal"}</span>
+            {isPro ? "Pro" : "Normal"}
           </button>
 
           <button
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
             onClick={() => setOpen((prev) => !prev)}
-            className="rounded-lg border border-white/10 bg-white/5 p-2 text-white transition-colors hover:bg-white/10"
+            className="cursor-pointer rounded-lg p-2 text-gray-800 transition-colors hover:bg-gray-200/70"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -52,12 +47,9 @@ export function MobileAdminNav({ admin }: { admin: AdminIdentity }) {
 
       {open && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity"
-            onClick={() => setOpen(false)}
-          />
-          <div className="relative flex w-4/5 max-w-xs h-full flex-col bg-[#0B0F19] text-white shadow-2xl border-r border-white/10 overflow-hidden">
-            <AdminNav admin={admin} onNavigate={() => setOpen(false)} />
+          <div className="fixed inset-0 bg-gray-900/30 backdrop-blur-xs transition-opacity" onClick={() => setOpen(false)} />
+          <div className="relative flex h-full w-4/5 max-w-xs flex-col overflow-hidden border-r border-gray-200 bg-gray-50 shadow-2xl">
+            <AdminNav admin={admin} ordersToProcess={ordersToProcess} onNavigate={() => setOpen(false)} />
           </div>
         </div>
       )}

@@ -8,7 +8,7 @@ import {
   Eye,
   FileText,
   FolderTree,
-  Image as ImageIcon,
+  Megaphone,
   LayoutDashboard,
   LifeBuoy,
   LogOut,
@@ -24,7 +24,6 @@ import {
   ShoppingBag,
   ShoppingCart,
   Star,
-  TicketPercent,
   TrendingUp,
   Users,
 } from "lucide-react";
@@ -56,12 +55,13 @@ type NavSection = {
 // 🌿 Normal Mode: Only necessary pages for daily operations
 const normalNavItems: NavLink[] = [
   { label: "Dashboard", href: "/admin", role: "staff", icon: LayoutDashboard },
-  { label: "Analytics & Traffic", href: "/admin/traffic", role: "staff", icon: TrendingUp },
+  { label: "Shop stats", href: "/admin/traffic", role: "staff", icon: TrendingUp },
   { label: "Products", href: "/admin/products", role: "staff", icon: Package },
   { label: "Categories", href: "/admin/categories", role: "staff", icon: FolderTree },
   { label: "Inventory", href: "/admin/inventory", role: "staff", icon: Boxes },
   { label: "Orders", href: "/admin/orders", role: "staff", icon: ShoppingCart },
   { label: "Customers", href: "/admin/customers", role: "admin", icon: Users },
+  { label: "Marketing", href: "/admin/marketing", role: "admin", icon: Megaphone },
   { label: "Enquiries", href: "/admin/enquiries", role: "staff", icon: MessageSquareText },
   { label: "Reviews", href: "/admin/reviews", role: "staff", icon: Star },
 ];
@@ -72,7 +72,7 @@ const proNavSections: NavSection[] = [
     title: "Overview",
     items: [
       { label: "Dashboard", href: "/admin", role: "staff", icon: LayoutDashboard },
-      { label: "Traffic & Attribution", href: "/admin/traffic", role: "staff", icon: TrendingUp },
+      { label: "Shop stats", href: "/admin/traffic", role: "staff", icon: TrendingUp },
     ],
   },
   {
@@ -107,8 +107,7 @@ const proNavSections: NavSection[] = [
     title: "Marketing & Store",
     items: [
       { label: "Live Visual Preview", href: "/admin/preview", role: "staff", icon: Eye },
-      { label: "Coupons", href: "/admin/coupons", role: "admin", icon: TicketPercent },
-      { label: "Banners", href: "/admin/banners", role: "admin", icon: ImageIcon },
+      { label: "Marketing", href: "/admin/marketing", role: "admin", icon: Megaphone },
       { label: "Email & Quotas", href: "/admin/email", role: "owner", icon: Send },
       { label: "Settings", href: "/admin/settings", role: "owner", icon: Settings },
     ],
@@ -132,13 +131,70 @@ function hasRole(admin: AdminIdentity, required: AdminRole) {
   return roleHierarchy[admin.role] >= roleHierarchy[required];
 }
 
+const countText = (count: number) => (count > 99 ? "99+" : String(count));
+
+/** The number of orders still to ship, on the right of the "Orders" link. */
+function NavCount({ count }: { count: number }) {
+  return (
+    <span
+      title="Orders not shipped yet"
+      className="ml-2 inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-red-50 px-2 py-0.5 text-[13px] font-semibold text-red-700 tabular-nums ring-1 ring-red-100"
+    >
+      {countText(count)}
+      <span className="sr-only"> orders not shipped yet</span>
+    </span>
+  );
+}
+
+/** The same number as a small round badge on the icon, when the sidebar is minimised. */
+function IconCount({ count }: { count: number }) {
+  return (
+    <span className="absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full bg-red-50 px-1 text-[10px] leading-4 font-bold text-red-700 ring-1 ring-red-200">
+      {countText(count)}
+      <span className="sr-only"> orders not shipped yet</span>
+    </span>
+  );
+}
+
+/** The first letter of the admin's email, in a round avatar. */
+function Avatar({ email }: { email: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-700 uppercase"
+    >
+      {email.charAt(0)}
+    </span>
+  );
+}
+
+const itemClass = (active: boolean) =>
+  `group flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
+    active ? "bg-[#e7f3ee] font-semibold text-[#1f4d3c]" : "font-medium text-gray-800 hover:bg-gray-100 hover:text-gray-950"
+  }`;
+
+const iconClass = (active: boolean) => `size-5 shrink-0 ${active ? "text-[#2f6f57]" : "text-gray-600 group-hover:text-gray-900"}`;
+
+const compactClass = (active: boolean) =>
+  `group relative flex size-10 items-center justify-center rounded-lg transition-colors ${
+    active ? "bg-[#e7f3ee] text-[#1f4d3c]" : "text-gray-600 hover:bg-gray-100 hover:text-gray-950"
+  }`;
+
+/**
+ * The admin sidebar, in the same light gray as the page: dark text and icons, and the open page
+ * marked with a soft gray background. Normal mode lists the daily pages; Pro mode lists every page
+ * in sections. Minimised, it shows the icons only, with the names in tooltips.
+ */
 export function AdminNav({
   admin,
+  ordersToProcess = 0,
   onNavigate,
   isCollapsed = false,
   onToggleCollapse,
 }: {
   admin: AdminIdentity;
+  /** Orders not shipped yet; shown as a badge on "Orders". */
+  ordersToProcess?: number;
   onNavigate?: () => void;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
@@ -146,32 +202,36 @@ export function AdminNav({
   const pathname = usePathname();
   const { isPro } = useAdminMode();
 
+  const countFor = (href: string) => (href === "/admin/orders" ? ordersToProcess : 0);
+
   function isActive(href: string) {
     if (href === "/admin") return pathname === "/admin";
     return pathname === href || pathname.startsWith(href + "/");
   }
 
-  // 1. Minimized / Collapsed Sidebar Mode
+  const sections: NavSection[] = isPro ? proNavSections : [{ title: "", items: normalNavItems }];
+  const visibleSections = sections
+    .map((section) => ({ ...section, items: section.items.filter((item) => hasRole(admin, item.role)) }))
+    .filter((section) => section.items.length > 0);
+
+  // 1. Minimised sidebar: icons only.
   if (isCollapsed) {
     return (
       <TooltipProvider delayDuration={150}>
-        <div className="flex h-full w-full flex-col justify-between overflow-hidden select-none bg-[#0B132B] text-slate-100 items-center py-3">
-          {/* Header with Logo & Expand button */}
-          <div className="flex flex-col items-center gap-3 shrink-0 pb-3 border-b border-slate-800 w-full px-2">
+        <div className="flex h-full w-full select-none flex-col items-center justify-between overflow-hidden bg-gray-50 py-3 text-gray-900">
+          <div className="flex w-full shrink-0 flex-col items-center gap-2 px-2 pb-3">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link
                   href="/admin"
                   onClick={onNavigate}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#bef264] text-slate-950 font-black shadow-xs hover:scale-105 transition-transform"
+                  aria-label="Dashboard"
+                  className="flex size-10 items-center justify-center rounded-xl bg-[#2f6f57] text-white"
                 >
-                  <Boxes className="size-5 text-slate-950" />
+                  <Boxes className="size-5" />
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right">
-                <p className="font-bold">Ganga Handmade Export</p>
-                <p className="text-[11px] text-slate-400">Admin Panel</p>
-              </TooltipContent>
+              <TooltipContent side="right">Ganga Handmade Export</TooltipContent>
             </Tooltip>
 
             {onToggleCollapse && (
@@ -180,134 +240,80 @@ export function AdminNav({
                   <button
                     type="button"
                     onClick={onToggleCollapse}
-                    aria-label="Maximize sidebar"
-                    className="flex size-8 items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:text-[#bef264] hover:bg-white/10 transition-colors cursor-pointer"
+                    aria-label="Expand sidebar"
+                    className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900"
                   >
                     <PanelLeftOpen className="size-4" />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="right">
-                  <span>Expand Sidebar</span>
-                </TooltipContent>
+                <TooltipContent side="right">Expand sidebar</TooltipContent>
               </Tooltip>
             )}
           </div>
 
-          {/* Compact Navigation Icons (NO DOT) */}
           <nav
-            aria-label="Admin Compact Navigation"
-            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden py-3 space-y-2 no-scrollbar flex flex-col items-center w-full px-2"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            aria-label="Admin"
+            className="no-scrollbar flex min-h-0 w-full flex-1 flex-col items-center gap-1 overflow-x-hidden overflow-y-auto px-2 py-2"
+            style={{ scrollbarWidth: "none" }}
           >
-            {isPro ? (
-              // Pro Mode: All pages icons
-              proNavSections.map((section) => {
-                const accessibleItems = section.items.filter((item) =>
-                  hasRole(admin, item.role)
-                );
-                if (accessibleItems.length === 0) return null;
-
-                return (
-                  <div key={section.title} className="space-y-1.5 w-full flex flex-col items-center">
-                    {accessibleItems.map((item) => {
-                      const active = isActive(item.href);
-                      const Icon = item.icon;
-
-                      return (
-                        <Tooltip key={item.href}>
-                          <TooltipTrigger asChild>
-                            <Link
-                              href={item.href}
-                              onClick={onNavigate}
-                              className={`group relative flex size-10 items-center justify-center rounded-xl transition-all ${
-                                active
-                                  ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-105"
-                                  : "text-slate-400 hover:bg-white/10 hover:text-white"
-                              }`}
-                            >
-                              <Icon className="size-4.5 shrink-0" />
-                            </Link>
-                          </TooltipTrigger>
-                          <TooltipContent side="right">
-                            <p className="font-semibold">{item.label}</p>
-                            <p className="text-[10px] text-slate-400 uppercase tracking-wider">
-                              {section.title}
-                            </p>
-                          </TooltipContent>
-                        </Tooltip>
-                      );
-                    })}
-                  </div>
-                );
-              })
-            ) : (
-              // Normal Mode: Necessary pages icons only
-              <div className="space-y-1.5 w-full flex flex-col items-center">
-                {normalNavItems
-                  .filter((item) => hasRole(admin, item.role))
-                  .map((item) => {
-                    const active = isActive(item.href);
-                    const Icon = item.icon;
-
-                    return (
-                      <Tooltip key={item.href}>
-                        <TooltipTrigger asChild>
-                          <Link
-                            href={item.href}
-                            onClick={onNavigate}
-                            className={`group relative flex size-10 items-center justify-center rounded-xl transition-all ${
-                              active
-                                ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-105"
-                                : "text-slate-400 hover:bg-white/10 hover:text-white"
-                            }`}
-                          >
-                            <Icon className="size-4.5 shrink-0" />
-                          </Link>
-                        </TooltipTrigger>
-                        <TooltipContent side="right">
-                          <p className="font-semibold">{item.label}</p>
-                          <p className="text-[10px] text-[#bef264]">Core Operation</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    );
-                  })}
+            {visibleSections.map((section, index) => (
+              <div
+                key={section.title || "pages"}
+                className={`flex w-full flex-col items-center gap-1 ${index > 0 ? "mt-2 border-t border-gray-200 pt-3" : ""}`}
+              >
+                {section.items.map((item) => {
+                  const active = isActive(item.href);
+                  const Icon = item.icon;
+                  return (
+                    <Tooltip key={item.href}>
+                      <TooltipTrigger asChild>
+                        <Link
+                          href={item.href}
+                          onClick={onNavigate}
+                          aria-label={item.label}
+                          aria-current={active ? "page" : undefined}
+                          className={compactClass(active)}
+                        >
+                          <Icon className="size-5 shrink-0" />
+                          {countFor(item.href) > 0 && <IconCount count={countFor(item.href)} />}
+                        </Link>
+                      </TooltipTrigger>
+                      <TooltipContent side="right">{item.label}</TooltipContent>
+                    </Tooltip>
+                  );
+                })}
               </div>
-            )}
+            ))}
           </nav>
 
-          {/* Compact Footer */}
-          <div className="shrink-0 pt-3 border-t border-slate-800 flex flex-col items-center gap-2 w-full px-2">
+          <div className="flex w-full shrink-0 flex-col items-center gap-1 border-t border-gray-200 px-2 pt-3">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link
                   href="/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View Live Store"
-                  className="flex size-9 items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:text-[#bef264] hover:bg-white/10 transition-colors"
+                  aria-label="View live store"
+                  className="flex size-9 items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950"
                 >
                   <ExternalLink className="size-4" />
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right">View Live Store</TooltipContent>
+              <TooltipContent side="right">View live store</TooltipContent>
             </Tooltip>
-
             <Tooltip>
               <TooltipTrigger asChild>
                 <form action={logout}>
                   <button
                     type="submit"
                     aria-label="Sign out"
-                    className="flex size-9 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-500/20 hover:text-rose-300 transition-colors cursor-pointer"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950"
                   >
                     <LogOut className="size-4" />
                   </button>
                 </form>
               </TooltipTrigger>
-              <TooltipContent side="right">
-                <p>Sign out</p>
-                <p className="text-[10px] text-slate-400">{admin.email}</p>
-              </TooltipContent>
+              <TooltipContent side="right">Sign out · {admin.email}</TooltipContent>
             </Tooltip>
           </div>
         </div>
@@ -315,188 +321,85 @@ export function AdminNav({
     );
   }
 
-  // 2. Full Expanded Sidebar Mode
+  // 2. Full sidebar.
   return (
-    <div className="flex h-full w-full flex-col justify-between overflow-hidden select-none bg-[#0B132B] text-slate-100">
-      {/* Brand Header */}
-      <div className="shrink-0 p-4 pb-3.5 border-b border-slate-800/80 bg-slate-950/30">
-        <div className="flex items-center justify-between gap-2.5">
-          <Link
-            href="/admin"
-            onClick={onNavigate}
-            className="flex items-center gap-3 group min-w-0 flex-1"
+    <div className="flex h-full w-full select-none flex-col justify-between overflow-hidden bg-gray-50 text-gray-900">
+      <div className="flex shrink-0 items-center justify-between gap-2 px-4 pt-6 pb-5">
+        <Link href="/admin" onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2f6f57] text-white">
+            <Boxes className="size-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate text-base font-bold tracking-tight text-gray-950">Ganga Handmade</span>
+            <span className="block text-[13px] text-gray-500">Shop manager</span>
+          </span>
+        </Link>
+        {onToggleCollapse && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            title="Minimise sidebar"
+            aria-label="Minimise sidebar"
+            className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 lg:flex"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#bef264] text-slate-950 font-black shadow-xs group-hover:scale-105 transition-transform shrink-0">
-              <Boxes className="size-5 text-slate-950" />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <p className="text-sm font-bold tracking-tight text-white whitespace-nowrap">
-                Ganga Handmade
-              </p>
-              <p className="text-[11px] font-mono text-[#bef264] uppercase tracking-wider">
-                Export Admin
-              </p>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="inline-flex items-center rounded-full bg-[#bef264] px-2 py-0.5 text-[10px] font-bold text-slate-950 uppercase tracking-wider shadow-2xs">
-              {admin.role}
-            </span>
-
-            {onToggleCollapse && (
-              <button
-                type="button"
-                onClick={onToggleCollapse}
-                title="Minimize sidebar"
-                aria-label="Minimize sidebar"
-                className="hidden lg:flex size-7 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <PanelLeftClose className="size-4" />
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation List: Simple Flat Layout (No Accordions, No promo card) */}
-      <div className="flex-1 min-h-0 flex flex-col">
-        {!isPro ? (
-          /* Normal Mode: Clean Flat List of Necessary Pages Only */
-          <div className="flex-1 min-h-0 flex flex-col">
-            <div className="px-4 pt-4 pb-2 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-              Operations
-            </div>
-
-            <nav
-              aria-label="Admin Normal Navigation"
-              className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2.5 py-2 space-y-2 no-scrollbar"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {normalNavItems
-                .filter((item) => hasRole(admin, item.role))
-                .map((item) => {
-                  const active = isActive(item.href);
-                  const Icon = item.icon;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={onNavigate}
-                      className={`group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-                        active
-                          ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-[1.01]"
-                          : "text-slate-300 hover:bg-white/10 hover:text-white"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon
-                          className={`size-[18px] shrink-0 transition-colors ${
-                            active
-                              ? "text-slate-950"
-                              : "text-slate-400 group-hover:text-slate-200"
-                          }`}
-                        />
-                        <span className="truncate">{item.label}</span>
-                      </div>
-                      {active && (
-                        <span className="size-1.5 rounded-full bg-slate-950 shrink-0" />
-                      )}
-                    </Link>
-                  );
-                })}
-            </nav>
-          </div>
-        ) : (
-          /* Pro Mode: Simple Flat Categorized List (All Pages Visible) */
-          <div className="flex-1 min-h-0 flex flex-col">
-            <nav
-              aria-label="Admin Navigation"
-              className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2.5 py-2 space-y-5 no-scrollbar"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {proNavSections.map((section) => {
-                const accessibleItems = section.items.filter((item) =>
-                  hasRole(admin, item.role)
-                );
-                if (accessibleItems.length === 0) return null;
-
-                return (
-                  <div key={section.title} className="space-y-1">
-                    <div className="px-3.5 pt-1 pb-0.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      {section.title}
-                    </div>
-
-                    <div className="space-y-1.5">
-                      {accessibleItems.map((item) => {
-                        const active = isActive(item.href);
-                        const Icon = item.icon;
-
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={onNavigate}
-                            className={`group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-                              active
-                                ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-[1.01]"
-                                : "text-slate-300 hover:bg-white/10 hover:text-white"
-                            }`}
-                          >
-                            <div className="flex items-center gap-3 min-w-0">
-                              <Icon
-                                className={`size-[18px] shrink-0 transition-colors ${
-                                  active
-                                    ? "text-slate-950"
-                                    : "text-slate-400 group-hover:text-slate-200"
-                                }`}
-                              />
-                              <span className="truncate">{item.label}</span>
-                            </div>
-                            {active && (
-                              <span className="size-1.5 rounded-full bg-slate-950 shrink-0" />
-                            )}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
+            <PanelLeftClose className="size-5" />
+          </button>
         )}
       </div>
 
-      {/* Footer: Live Store link, user identity, logout */}
-      <div className="shrink-0 p-3 pt-3 border-t border-slate-800 space-y-2">
-        <Link
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white border border-slate-800"
-        >
-          <span className="flex items-center gap-2 truncate">
-            <ExternalLink className="size-3.5 text-[#bef264] shrink-0" />
+      <nav
+        aria-label="Admin"
+        className="no-scrollbar min-h-0 flex-1 space-y-5 overflow-x-hidden overflow-y-auto px-3 pb-3"
+        style={{ scrollbarWidth: "none" }}
+      >
+        {visibleSections.map((section) => (
+          <div key={section.title || "pages"}>
+            {section.title && <p className="px-3 pb-1.5 text-[13px] font-semibold text-gray-500">{section.title}</p>}
+            <div className="space-y-1">
+              {section.items.map((item) => {
+                const active = isActive(item.href);
+                const Icon = item.icon;
+                const count = countFor(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                    className={itemClass(active)}
+                  >
+                    <span className="flex min-w-0 items-center gap-3.5">
+                      <Icon className={iconClass(active)} />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {count > 0 && <NavCount count={count} />}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="shrink-0 space-y-1 border-t border-gray-200 p-3">
+        <Link href="/" target="_blank" rel="noopener noreferrer" className={itemClass(false)}>
+          <span className="flex min-w-0 items-center gap-3.5">
+            <ExternalLink className={iconClass(false)} />
             <span className="truncate">View live store</span>
           </span>
-          <span className="text-[10px] text-slate-400 shrink-0">↗</span>
         </Link>
-
-        <div className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-xs border border-slate-800">
-          <div className="truncate pr-2 min-w-0">
-            <p className="truncate font-mono font-medium text-white text-[11px]">
-              {admin.email}
-            </p>
-            <p className="capitalize text-[10px] text-slate-400">{admin.role} session</p>
+        <div className="flex items-center gap-2.5 rounded-lg px-2 py-2">
+          <Avatar email={admin.email} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14px] font-semibold text-gray-900">{admin.email}</p>
+            <p className="text-[13px] text-gray-500 capitalize">{admin.role}</p>
           </div>
           <form action={logout} className="shrink-0">
             <button
               type="submit"
               title="Sign out"
               aria-label="Sign out"
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer flex items-center justify-center"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900"
             >
               <LogOut className="size-4" />
             </button>

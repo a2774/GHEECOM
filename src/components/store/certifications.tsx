@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { sectionTop } from "@/lib/section-spacing";
+import { sectionY } from "@/lib/section-spacing";
 
 import { SectionHeading } from "./section-heading";
 
@@ -52,8 +52,9 @@ const slide = `
 export function Certifications() {
   const copies = Array.from({ length: repeats * 2 }, (_, copy) => copy);
 
+  // The last section of the home page, so it has space below it too, before the footer.
   return (
-    <section aria-label="Certifications" className={`overflow-hidden ${sectionTop}`}>
+    <section aria-label="Certifications" className={`overflow-hidden ${sectionY}`}>
       <style>{slide}</style>
       <SectionHeading>Certified for quality &amp; trust.</SectionHeading>
 

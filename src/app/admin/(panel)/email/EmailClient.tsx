@@ -173,7 +173,7 @@ export function EmailClient() {
           <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
               style={{ width: `${(monthlyUsed / monthlyLimit) * 100}%` }}
-              className="h-full rounded-full bg-slate-900"
+              className="h-full rounded-full bg-[#2f6f57]"
             />
           </div>
           <p className="mt-2 text-[11px] text-slate-400">4.8% monthly plan used</p>
@@ -244,7 +244,7 @@ export function EmailClient() {
             type="submit"
             disabled={isSending}
             size="sm"
-            className="gap-2 bg-slate-950 text-xs text-white hover:bg-slate-800"
+            className="gap-2 bg-[#2f6f57] text-xs text-white hover:bg-[#265a47]"
           >
             {isSending ? (
               <>

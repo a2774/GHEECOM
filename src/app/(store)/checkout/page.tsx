@@ -1,18 +1,22 @@
 import { randomUUID } from "node:crypto";
 
 import { desc, eq } from "drizzle-orm";
+import { Check, ShoppingBag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { AddressForm } from "@/components/store/address-form";
-import { CheckoutForm } from "@/components/store/checkout-form";
+import { BackButton } from "@/components/store/back-button";
+import { type CheckoutPricing, CheckoutForm } from "@/components/store/checkout-form";
 import { LoginPrompt } from "@/components/store/login-prompt";
+import { OrderItemPhoto } from "@/components/store/order-item-photo";
+import { poppinsClass } from "@/lib/fonts/poppins";
 import { formatPaise } from "@/lib/format";
 import { getCustomerSession } from "@/server/auth/customer-session";
 import { db, withDbRetry } from "@/server/db";
 import { addresses } from "@/server/db/schema";
 import { getCart } from "@/server/services/cart";
+import type { CartPricing } from "@/server/services/pricing";
 import { razorpayEnabled } from "@/server/services/razorpay";
 import { getStoreSettings } from "@/server/services/settings";
 
@@ -21,12 +25,71 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** Cart, Checkout, Done: where the shopper is, like the steps on a shop app. */
+function Steps() {
+  const done = "flex items-center gap-1.5 text-[#18733c]";
+  const number = "flex size-5 items-center justify-center rounded-full text-[0.65rem] font-semibold";
+  return (
+    <ol aria-label="Checkout steps" className="flex items-center gap-2 text-xs font-medium text-[#888] sm:text-sm">
+      <li>
+        <Link href="/cart" className={`${done} hover:underline`}>
+          <span className={`${number} bg-[#18733c] text-white`}>
+            <Check aria-hidden="true" className="size-3" strokeWidth={3} />
+          </span>
+          Cart
+        </Link>
+      </li>
+      <li aria-hidden="true" className="h-px w-5 bg-[#d9d2c7] sm:w-10" />
+      <li aria-current="step" className="flex items-center gap-1.5 text-[#111]">
+        <span className={`${number} bg-[#111] text-white`}>2</span>
+        Checkout
+      </li>
+      <li aria-hidden="true" className="h-px w-5 bg-[#d9d2c7] sm:w-10" />
+      <li className="flex items-center gap-1.5">
+        <span className={`${number} border border-[#ccc]`}>3</span>
+        Done
+      </li>
+    </ol>
+  );
+}
+
+function NothingToCheckOut() {
+  return (
+    <div className="flex flex-col items-center rounded-xl border border-[#ebe6df] bg-white px-6 py-14 text-center">
+      <span className="flex size-16 items-center justify-center rounded-full bg-[#f3f0eb]">
+        <ShoppingBag aria-hidden="true" className="size-7 text-[#6b1a1a]" strokeWidth={1.75} />
+      </span>
+      <h2 className="mt-5 text-lg font-semibold text-[#111]">Your cart has nothing to check out</h2>
+      <p className="mt-1 max-w-xs text-sm text-[#666]">Add a carpet to your cart, then come back here to order it.</p>
+      <Link
+        href="/cart"
+        className="mt-6 flex h-11 items-center rounded-lg bg-[#111] px-6 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-[#333]"
+      >
+        Back to cart
+      </Link>
+    </div>
+  );
+}
+
+function CheckoutSkeleton() {
+  const pulse = "animate-pulse rounded-xl bg-[#ebe6df] motion-reduce:animate-none";
+  return (
+    <div aria-busy="true" aria-label="Loading checkout" className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8">
+      <div className="space-y-5">
+        <div className={`h-56 ${pulse}`} />
+        <div className={`h-44 ${pulse}`} />
+      </div>
+      <div className={`h-96 ${pulse}`} />
+    </div>
+  );
+}
+
 async function Checkout() {
   const session = await getCustomerSession();
   if (!session?.user?.id) return <LoginPrompt message="Log in to check out." href="/checkout" />;
   const userId = session.user.id;
 
-  const [cart, { codEnabled, shippingPaise }, saved] = await Promise.all([
+  const [cart, settings, saved] = await Promise.all([
     getCart(userId),
     getStoreSettings(),
     withDbRetry(async () =>
@@ -38,101 +101,77 @@ async function Checkout() {
     ),
   ]);
 
-  if (!cart.canCheckout) {
-    return (
-      <div className="rounded-3xl bg-muted p-10 text-center">
-        <p className="font-heading text-2xl font-semibold tracking-tight">Your cart has nothing to check out.</p>
-        <Link href="/cart" className="mt-2 inline-block text-lg underline underline-offset-4">
-          Back to cart
-        </Link>
-      </div>
-    );
-  }
+  if (!cart.canCheckout) return <NothingToCheckOut />;
 
-  const options = saved.map(({ id, fullName, phone, house, locality, city, state, pincode, type, isDefault }) => ({
-    id,
-    isDefault,
-    label: `${fullName} (${type === "home" ? "Home" : "Work"})\n${house}, ${locality}\n${city}, ${state} ${pincode}\n${phone}`,
+  const options = saved.map((address) => ({
+    id: address.id,
+    isDefault: address.isDefault,
+    fullName: address.fullName,
+    type: address.type,
+    lines: [
+      `${address.house}, ${address.locality}`,
+      ...(address.landmark ? [address.landmark] : []),
+      `${address.city}, ${address.state} ${address.pincode}`,
+    ],
+    phone: address.phone,
   }));
 
-  return (
-    <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-      <div className="space-y-6">
-        <CheckoutForm
-          addresses={options}
-          idempotencyKey={randomUUID()}
-          codAvailable={codEnabled}
-          onlineAvailable={razorpayEnabled()}
-        />
-        <details className="rounded-3xl bg-muted p-5" open={options.length === 0}>
-          <summary className="cursor-pointer font-heading text-xl font-semibold tracking-tight">
-            Add a new address
-          </summary>
-          <div className="mt-4">
-            <AddressForm />
-          </div>
-        </details>
-      </div>
+  // The same sums placeOrder uses: cash on delivery, or paid online with the prepaid discount.
+  const summary = (pricing: CartPricing): CheckoutPricing => ({
+    itemCount: pricing.itemCount,
+    subtotalPaise: pricing.subtotalPaise,
+    discounts: pricing.discounts,
+    shippingPaise: cart.shippingPaise,
+    totalPaise: pricing.totalPaise + cart.shippingPaise,
+    savingPaise: cart.mrpSavingPaise + pricing.discountPaise,
+  });
 
-      <aside className="space-y-3 rounded-3xl bg-muted p-6 lg:sticky lg:top-36 lg:self-start">
-        <h2 className="text-2xl font-semibold tracking-tight">Order summary</h2>
-        <ul className="space-y-2 text-base">
-          {cart.lines
-            .filter(({ billableQuantity }) => billableQuantity > 0)
-            .map((line) => (
-              <li key={line.id} className="flex justify-between gap-4">
-                <span>
-                  {line.title}, {line.size} × {line.billableQuantity}
-                </span>
-                <span>{formatPaise(line.unitPricePaise * line.billableQuantity)}</span>
-              </li>
-            ))}
-        </ul>
-        <dl className="space-y-2 border-t border-border pt-3 text-lg">
-          <div className="flex justify-between">
-            <dt>Subtotal</dt>
-            <dd>{formatPaise(cart.pricing.subtotalPaise)}</dd>
-          </div>
-          {cart.pricing.discounts.map((discount) => (
-            <div key={discount.kind} className="flex justify-between gap-4">
-              <dt>{discount.label}</dt>
-              <dd className="whitespace-nowrap">-{formatPaise(discount.paise)}</dd>
+  const items = (
+    <ul className="space-y-4">
+      {cart.lines
+        .filter(({ billableQuantity }) => billableQuantity > 0)
+        .map((line) => (
+          <li key={line.id} className="flex items-center gap-3">
+            <OrderItemPhoto imageId={line.imageId} color={line.color} className="size-16" />
+            <div className="min-w-0 flex-1">
+              <p className="line-clamp-2 text-sm leading-snug font-medium text-[#111]">{line.title}</p>
+              <p className="mt-0.5 text-xs text-[#777]">
+                Size {line.size} · Qty {line.billableQuantity}
+              </p>
             </div>
-          ))}
-          <div className="flex justify-between">
-            <dt>Shipping</dt>
-            <dd>{shippingPaise === 0 ? "Free" : formatPaise(shippingPaise)}</dd>
-          </div>
-          {codEnabled && (
-            <div className="flex justify-between font-semibold">
-              <dt>Total, cash on delivery</dt>
-              <dd>{formatPaise(cart.pricing.totalPaise + shippingPaise)}</dd>
-            </div>
-          )}
-          {razorpayEnabled() && (
-            <div className="flex justify-between font-semibold">
-              <dt>Total, paid online</dt>
-              <dd>{formatPaise(cart.prepaidPricing.totalPaise + shippingPaise)}</dd>
-            </div>
-          )}
-        </dl>
-        {razorpayEnabled() && cart.pricing.prepaidSavingPaise > 0 && (
-          <p className="text-base">
-            Paying online saves you {formatPaise(cart.pricing.prepaidSavingPaise)} more.
-          </p>
-        )}
-        <p className="text-base text-muted-foreground">Prices include taxes. We will share delivery details after you order.</p>
-      </aside>
-    </div>
+            <p className="shrink-0 text-sm font-semibold text-[#111] tabular-nums">
+              {formatPaise(line.unitPricePaise * line.billableQuantity)}
+            </p>
+          </li>
+        ))}
+    </ul>
+  );
+
+  return (
+    <CheckoutForm
+      addresses={options}
+      idempotencyKey={randomUUID()}
+      codAvailable={settings.codEnabled}
+      onlineAvailable={razorpayEnabled()}
+      prepaidPercent={settings.offers.prepaidPercent}
+      pricing={{ cod: summary(cart.pricing), online: summary(cart.prepaidPricing) }}
+      items={items}
+    />
   );
 }
 
 export default function CheckoutPage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
-      <h1 className="text-title font-semibold">Checkout.</h1>
-      <div className="mt-8">
-        <Suspense fallback={<div className="h-80 animate-pulse rounded-3xl bg-muted motion-reduce:animate-none" />}>
+    <main className={`bg-[#f6f4f1] ${poppinsClass}`}>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-[7.5rem] pb-16 sm:px-6 lg:px-8 lg:pt-32">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex items-center gap-3">
+            <BackButton fallbackHref="/cart" className="h-9 shrink-0 px-3 text-sm" />
+            <h1 className="text-xl font-semibold text-[#111] sm:text-2xl">Checkout</h1>
+          </div>
+          <Steps />
+        </div>
+        <Suspense fallback={<CheckoutSkeleton />}>
           <Checkout />
         </Suspense>
       </div>

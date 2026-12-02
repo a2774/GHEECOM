@@ -9,7 +9,8 @@ import { ENQUIRY_TYPES, type EnquiryTypeKey } from "@/lib/catalog-taxonomy";
 
 const defaultTypes: EnquiryTypeKey[] = ["custom", "bulk"];
 
-const fieldClass = "h-12 rounded-2xl bg-card px-4 text-base md:text-base";
+const fieldClass =
+  "h-11 rounded-lg border-[#ddd] bg-white px-3 text-[0.95rem] text-[#111] placeholder:text-[#aaa] focus-visible:border-[#111] md:text-[0.95rem]";
 
 type Status = "idle" | "saving" | "done" | "error";
 
@@ -43,14 +44,14 @@ export function EnquiryForm({
 
   if (status === "done") {
     return (
-      <p className="rounded-3xl bg-card p-8 text-xl leading-relaxed">
+      <p className="rounded-xl border border-[#ebe6df] bg-white p-6 text-base leading-relaxed text-[#111]">
         Thank you. We have your enquiry and will be in touch.
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-3xl bg-background p-5 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-xl border border-[#ebe6df] bg-white p-5 sm:p-6">
       {enquiryTypes.length > 1 && (
       <div className="flex flex-wrap gap-2">
         {enquiryTypes.map(({ value, label }) => (
@@ -59,7 +60,7 @@ export function EnquiryForm({
             type="button"
             aria-pressed={type === value}
             onClick={() => setType(value)}
-            className="h-11 rounded-full border border-border px-5 text-base transition-colors hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="h-10 rounded-full border border-[#ddd] px-4 text-sm font-medium text-[#444] transition-colors hover:border-[#111] aria-pressed:border-[#111] aria-pressed:bg-[#111] aria-pressed:text-white"
           >
             {label}
           </button>
@@ -82,12 +83,16 @@ export function EnquiryForm({
         rows={3}
         aria-label={placeholder}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-input bg-card px-4 py-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="w-full rounded-lg border border-[#ddd] bg-white px-3 py-2.5 text-[0.95rem] text-[#111] outline-none placeholder:text-[#aaa] focus-visible:border-[#111]"
       />
-      <Button type="submit" disabled={status === "saving"} className="h-14 w-full rounded-full text-base">
-        Send enquiry
+      <Button
+        type="submit"
+        disabled={status === "saving"}
+        className="h-12 w-full rounded-lg bg-[#111] text-sm font-semibold tracking-wide text-white uppercase hover:bg-[#333]"
+      >
+        {status === "saving" ? "Sending..." : "Send enquiry"}
       </Button>
-      <p className="text-base text-muted-foreground" role={status === "error" ? "alert" : undefined}>
+      <p className={`text-sm ${status === "error" ? "text-[#b3261e]" : "text-[#777]"}`} role={status === "error" ? "alert" : undefined}>
         {status === "error"
           ? "Please add your name, phone number and a short message."
           : "We use these details only to reply to your enquiry."}

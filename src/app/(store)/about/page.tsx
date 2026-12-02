@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { BackButton } from "@/components/store/back-button";
 import { BrandStory } from "@/components/store/brand-story";
 import { ProcessSection } from "@/components/store/process-section";
 import { VisitUs } from "@/components/store/visit-us";
@@ -17,6 +18,7 @@ export default function AboutPage() {
   return (
     <main>
       <section className="mx-auto max-w-7xl px-4 pt-36 pb-16 sm:px-6 lg:px-8 lg:pt-44 lg:pb-24">
+        <BackButton fallbackHref="/" />
         <p className="text-lg text-muted-foreground">Our story</p>
         <h1 className="mt-2 max-w-4xl text-display font-semibold text-balance">
           From the looms of Bhadohi to your floor.

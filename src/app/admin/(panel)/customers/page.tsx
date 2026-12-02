@@ -35,13 +35,13 @@ export default async function AdminCustomersPage({
             defaultValue={q}
             aria-label="Search customers"
             placeholder="Search by customer name, email or phone..."
-            className="h-9 w-full rounded-full border border-slate-200/90 bg-white pl-4 pr-4 text-xs shadow-2xs focus:border-[#bef264]"
+            className="h-9 w-full rounded-full border border-slate-200/90 bg-white pl-4 pr-4 text-xs shadow-2xs focus:border-gray-400"
           />
         </div>
 
         <Button
           type="submit"
-          className="h-9 rounded-full bg-[#0B0F19] px-5 text-xs font-semibold text-white shadow-2xs hover:bg-[#1a233a] cursor-pointer"
+          className="h-9 rounded-full bg-[#2f6f57] px-5 text-xs font-semibold text-white shadow-2xs hover:bg-[#265a47] cursor-pointer"
         >
           Search
         </Button>

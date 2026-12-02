@@ -82,7 +82,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
                 disabled={isSubmitting}
                 aria-label="Category name"
                 placeholder="Category name (e.g. Hand-Knotted, Jute & Natural)..."
-                className={`h-9 w-full rounded-xl border bg-white px-3 text-xs shadow-2xs focus:border-[#bef264] transition-colors ${
+                className={`h-9 w-full rounded-xl border bg-white px-3 text-xs shadow-2xs focus:border-gray-400 transition-colors ${
                   errorMessage ? "border-rose-400 focus:border-rose-500 bg-rose-50/20" : "border-slate-200"
                 }`}
               />
@@ -93,7 +93,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
               onChange={(e) => setParentId(e.target.value)}
               disabled={isSubmitting}
               aria-label="Parent category"
-              className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-2xs focus:border-[#bef264] focus:outline-none transition-colors"
+              className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 shadow-2xs focus:border-gray-400 focus:outline-none transition-colors"
             >
               <option value="">Top Level (Parent)</option>
               {parents.map(({ id, name }) => (
@@ -105,7 +105,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-9 rounded-full bg-[#bef264] px-5 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
+              className="h-9 rounded-full bg-[#2f6f57] px-5 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
             >
               {isSubmitting ? (
                 <>

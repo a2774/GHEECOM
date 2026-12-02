@@ -1,12 +1,14 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, SearchX } from "lucide-react";
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 
+import { BackButton } from "@/components/store/back-button";
 import { CatalogSkeleton } from "@/components/store/catalog-skeleton";
 import { ClearFiltersLink } from "@/components/store/clear-filters-link";
 import { FilterFields, FilterForm } from "@/components/store/filter-form";
+import { FilterPanel } from "@/components/store/filter-panel";
 import { PriceRange } from "@/components/store/price-range";
 import { ProductCard } from "@/components/store/product-card";
 import { ProductListing } from "@/components/store/product-listing";
@@ -30,7 +32,10 @@ export const metadata: Metadata = {
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const selectClass = "h-11 w-full rounded-xl border border-input bg-card px-3 text-base";
+const selectClass =
+  "h-10 w-full rounded-lg border border-[#ddd] bg-white px-3 text-sm text-[#111] outline-none focus-visible:border-[#111]";
+const pageButtonClass =
+  "flex h-10 items-center gap-1 rounded-lg border border-[#ddd] bg-white px-4 text-sm font-medium text-[#111] transition-colors hover:border-[#111]";
 
 function text(params: SearchParams, key: string) {
   const value = params[key];
@@ -76,24 +81,24 @@ function pageHref(params: SearchParams, page: number) {
 /** A filter group with a title and an arrow, which opens and closes without any script. */
 function FilterSection({ title, open = false, children }: { title: string; open?: boolean; children: ReactNode }) {
   return (
-    <details open={open} className="group border-b border-[#e3ddd2] py-5 first:pt-0">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-xl font-semibold text-[#111] [&::-webkit-details-marker]:hidden">
+    <details open={open} className="group border-b border-[#eee] py-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-[0.8rem] font-semibold tracking-wide text-[#111] uppercase [&::-webkit-details-marker]:hidden">
         {title}
-        <ChevronDown aria-hidden="true" className="size-5 transition-transform group-open:rotate-180" />
+        <ChevronDown aria-hidden="true" className="size-4 text-[#777] transition-transform group-open:rotate-180" />
       </summary>
-      <div className="mt-4 space-y-3">{children}</div>
+      <div className="mt-3.5 space-y-3">{children}</div>
     </details>
   );
 }
 
 function CheckRow({ name, label, checked, count }: { name: string; label: string; checked: boolean; count?: number }) {
   return (
-    <label className="relative flex cursor-pointer items-center justify-between gap-3 text-base text-[#333] after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']">
-      <span className="flex items-center gap-3">
-        <input type="checkbox" name={name} defaultChecked={checked} className="size-5 accent-[#111]" />
+    <label className="relative flex cursor-pointer items-center justify-between gap-3 text-sm text-[#333] after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']">
+      <span className="flex items-center gap-2.5">
+        <input type="checkbox" name={name} defaultChecked={checked} className="size-4 accent-[#111]" />
         {label}
       </span>
-      {count !== undefined && <span className="text-[#666]">({count})</span>}
+      {count !== undefined && <span className="text-xs text-[#999] tabular-nums">({count})</span>}
     </label>
   );
 }
@@ -182,36 +187,62 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
 
   // The top of the price slider, rounded up to a whole hundred rupees.
   const priceBound = Math.ceil(options.maxPricePaise / 10_000) * 100;
-  const summary = `There ${total === 1 ? "is" : "are"} ${total} ${total === 1 ? "result" : "results"} in total${
-    filters.q ? ` for "${filters.q}"` : ""
+  // The count is beside the title, so the bar above the products says which ones this page shows.
+  const shownFrom = total === 0 ? 0 : (filters.page - 1) * catalogPageSize + 1;
+  const shownTo = Math.min(filters.page * catalogPageSize, total);
+  const summary = `${total === 0 ? "No results" : `Showing ${shownFrom}–${shownTo} of ${total}`}${
+    filters.q ? ` for “${filters.q}”` : ""
   }`;
   // The filter boxes start from the address once, so a new address needs fresh boxes.
   const fieldsKey = JSON.stringify(params);
+  // How many filters are on, for the phone's Filters button. The search text is not a filter.
+  const activeCount = [
+    filters.category,
+    filters.room,
+    filters.material,
+    filters.color,
+    filters.size,
+    filters.minPaise !== undefined,
+    filters.maxPaise !== undefined,
+    filters.inStock,
+    filters.outOfStock,
+    filters.readyToDispatch,
+    filters.onSale,
+    filters.bestsellersOnly,
+  ].filter(Boolean).length;
 
   return (
     <>
-      <h1 className="text-4xl leading-tight font-medium tracking-tight text-[#111] sm:text-5xl">{title}</h1>
+      {/* Back and the breadcrumb share one line, so the products start higher on a phone. */}
+      <div className="flex items-center gap-3">
+        <BackButton fallbackHref="/" className="h-9 shrink-0 px-3 text-sm" />
+        <nav aria-label="Breadcrumb" className="min-w-0">
+          <ol className="flex min-w-0 items-center gap-1.5 text-sm text-[#555]">
+            <li className="shrink-0">
+              <Link href="/" className="hover:underline">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="shrink-0">
+              <ChevronRight className="size-4 text-[#999]" />
+            </li>
+            <li aria-current="page" className="min-w-0 truncate text-[#111]">
+              {title}
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h1 className="text-2xl leading-tight font-semibold text-[#111] sm:text-[1.75rem]">{title}</h1>
+        <span className="text-sm text-[#777]">
+          {total} {total === 1 ? "item" : "items"}
+        </span>
+      </div>
       {intro && <ReadMore>{intro}</ReadMore>}
-      <nav aria-label="Breadcrumb" className="mt-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-base text-[#333]">
-          <li>
-            <Link href="/" className="font-medium text-[#111] hover:underline">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <ChevronRight className="size-4 text-[#666]" />
-          </li>
-          <li aria-current="page" className="text-[#555]">
-            {title}
-          </li>
-        </ol>
-      </nav>
 
       <FilterForm>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
-          <details className="lg:self-start" open>
-            <summary className="cursor-pointer text-xl font-semibold tracking-tight lg:hidden">Filters</summary>
+        <div className="mt-6 grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
+          <FilterPanel clear={<ClearFiltersLink />} activeCount={activeCount} resultCount={total}>
             <FilterFields key={fieldsKey}>
               <input type="hidden" name="q" value={filters.q} />
               <FilterSection title="Availability" open>
@@ -272,10 +303,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
                 Apply filters
               </button>
             </FilterFields>
-            <div className="mt-5">
-              <ClearFiltersLink />
-            </div>
-          </details>
+          </FilterPanel>
 
           <div>
             <ProductListing
@@ -288,7 +316,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
                       aria-label="Sort by"
                       defaultValue={filters.sort}
                       data-default="featured"
-                      className="cursor-pointer appearance-none bg-transparent py-1 pr-6 font-medium text-[#111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                      className="h-9 cursor-pointer appearance-none rounded-lg border border-[#ddd] bg-white pr-8 pl-3 text-sm font-medium text-[#111] outline-none focus-visible:border-[#111]"
                     >
                       {Object.entries(catalogSorts).map(([value, label]) => (
                         <option key={value} value={value}>
@@ -296,38 +324,64 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
                         </option>
                       ))}
                     </select>
-                    <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-0 size-4" />
+                    <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2.5 size-4 text-[#777]" />
                   </span>
                 </FilterFields>
               }
               empty={
                 products.length === 0 ? (
-                  <div className="mt-6 rounded-3xl bg-muted p-10 text-center">
-                    <p className="text-2xl font-semibold tracking-tight">
+                  <div className="mt-6 flex flex-col items-center rounded-xl border border-[#eee] bg-[#faf9f7] px-6 py-14 text-center">
+                    <SearchX aria-hidden="true" className="size-10 text-[#bbb]" strokeWidth={1.5} />
+                    <p className="mt-4 text-lg font-semibold text-[#111]">
                       {roomOnly
                         ? "We are adding carpets for this room soon."
                         : categoryOnly
                           ? "We are adding carpets to this collection soon."
-                          : "No products match."}
+                          : "No products match these filters."}
                     </p>
-                    <Link href="/products" className="mt-2 inline-block text-lg underline underline-offset-4">
+                    <p className="mt-1 text-sm text-[#666]">Try removing a filter, or browse all our carpets.</p>
+                    <Link
+                      href="/products"
+                      className="mt-6 flex h-11 items-center rounded-lg bg-[#111] px-6 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-[#333]"
+                    >
                       View all products
                     </Link>
                   </div>
                 ) : undefined
               }
             >
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} headingAs="h2" />
+              {/* The first two cards are on screen when the page opens (two columns on a phone), so their photos load at once. */}
+              {products.map((product, index) => (
+                <ProductCard key={product.id} product={product} headingAs="h2" priority={index < 2} />
               ))}
             </ProductListing>
             {pageCount > 1 && (
-              <nav aria-label="Pagination" className="mt-12 flex items-center justify-between text-lg">
-                {filters.page > 1 ? <Link href={pageHref(params, filters.page - 1)}>Previous</Link> : <span />}
-                <span className="text-muted-foreground">
+              <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-4">
+                {filters.page > 1 ? (
+                  <Link href={pageHref(params, filters.page - 1)} className={pageButtonClass}>
+                    <ChevronLeft aria-hidden="true" className="size-4" />
+                    Previous
+                  </Link>
+                ) : (
+                  <span aria-hidden="true" className={`${pageButtonClass} pointer-events-none opacity-40`}>
+                    <ChevronLeft className="size-4" />
+                    Previous
+                  </span>
+                )}
+                <span className="text-sm text-[#666]">
                   Page {filters.page} of {pageCount}
                 </span>
-                {filters.page < pageCount ? <Link href={pageHref(params, filters.page + 1)}>Next</Link> : <span />}
+                {filters.page < pageCount ? (
+                  <Link href={pageHref(params, filters.page + 1)} className={pageButtonClass}>
+                    Next
+                    <ChevronRight aria-hidden="true" className="size-4" />
+                  </Link>
+                ) : (
+                  <span aria-hidden="true" className={`${pageButtonClass} pointer-events-none opacity-40`}>
+                    Next
+                    <ChevronRight className="size-4" />
+                  </span>
+                )}
               </nav>
             )}
           </div>
@@ -339,8 +393,8 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
 
 export default function ProductsPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   return (
-    <main className={`mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40 ${poppinsClass}`}>
-      <div>
+    <main className={`bg-white ${poppinsClass}`}>
+      <div className="mx-auto w-full max-w-7xl px-4 pt-[7.5rem] pb-16 sm:px-6 lg:px-8 lg:pt-32">
         <Suspense fallback={<CatalogSkeleton />}>
           <Catalog searchParams={searchParams} />
         </Suspense>

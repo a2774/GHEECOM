@@ -62,7 +62,7 @@ export default async function AdminPaymentsPage() {
                     <span
                       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
                         row.status === "paid"
-                          ? "bg-[#bef264] text-slate-950 shadow-2xs"
+                          ? "bg-gray-200 text-slate-950 shadow-2xs"
                           : "bg-slate-100 text-slate-700 border border-slate-200"
                       }`}
                     >

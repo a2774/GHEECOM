@@ -41,7 +41,7 @@ export default function AdminError({
       <div className="flex flex-wrap gap-3 pt-2">
         <Button
           onClick={() => reset()}
-          className="h-9 rounded-full bg-[#bef264] px-5 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] cursor-pointer"
+          className="h-9 rounded-full bg-[#2f6f57] px-5 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer"
         >
           <RotateCcw className="size-3.5 mr-1.5" />
           <span>Try Again</span>

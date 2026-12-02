@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { sectionY } from "@/lib/section-spacing";
 
-import { SectionHeading } from "./section-heading";
+import { SectionTitleRow } from "./section-heading";
 
 const spaces = [
   {
@@ -23,12 +23,12 @@ export function Lifestyle() {
   return (
     <section id="spaces" className="scroll-mt-24">
       <div className={`mx-auto max-w-7xl px-4 ${sectionY} sm:px-6 lg:px-8`}>
-        <SectionHeading>At home in every room.</SectionHeading>
-        <div className="mt-6 grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <SectionTitleRow title="At home in every room" subtitle="See how our carpets bring warmth to real homes" />
+        <div className="mt-5 grid gap-3 sm:gap-4 lg:grid-cols-3">
           {spaces.map(({ photo, alt, label, className }) => (
             <figure
               key={photo}
-              className={`group relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted lg:aspect-auto lg:h-[560px] ${className}`}
+              className={`group relative aspect-[4/3] overflow-hidden rounded-xl bg-muted lg:aspect-auto lg:h-[460px] ${className}`}
             >
               <Image
                 src={photo}
@@ -37,7 +37,7 @@ export function Lifestyle() {
                 sizes="(min-width: 1024px) 66vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
               />
-              <figcaption className="liquid-glass absolute bottom-5 left-5 rounded-full px-5 py-2.5 text-base text-primary-foreground">
+              <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-1.5 text-sm font-medium text-[#111] shadow-sm">
                 {label}
               </figcaption>
             </figure>

@@ -208,9 +208,9 @@ export function PreviewClient() {
             <div className="pt-3">
               <Button
                 onClick={handleSave}
-                className="w-full gap-2 rounded-xl bg-slate-950 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
+                className="w-full gap-2 rounded-xl bg-[#2f6f57] py-2.5 text-xs font-semibold text-white hover:bg-[#265a47]"
               >
-                <Save className="size-3.5 text-[#bef264]" />
+                <Save className="size-3.5 text-white" />
                 Publish Storefront Changes
               </Button>
             </div>
@@ -220,7 +220,7 @@ export function PreviewClient() {
         {/* Right Column: Live Simulated Storefront Canvas */}
         <div className="lg:col-span-8 flex flex-col items-center">
           <div
-            className={`w-full transition-all duration-300 border border-slate-300/80 rounded-2xl bg-[#0b0f19] shadow-2xl overflow-hidden ${
+            className={`w-full transition-all duration-300 border border-slate-300/80 rounded-2xl bg-white shadow-lg overflow-hidden ${
               device === "mobile"
                 ? "max-w-[375px]"
                 : device === "tablet"
@@ -229,85 +229,85 @@ export function PreviewClient() {
             }`}
           >
             {/* Browser Frame Top Chrome */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 py-2.5 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between border-b border-gray-200 bg-gray-100 px-4 py-2.5 text-[11px] text-slate-400">
               <div className="flex items-center gap-1.5">
                 <span className="size-2.5 rounded-full bg-rose-500/80" />
                 <span className="size-2.5 rounded-full bg-amber-500/80" />
                 <span className="size-2.5 rounded-full bg-emerald-500/80" />
               </div>
-              <div className="rounded-md bg-white/5 px-4 py-0.5 font-mono text-[10px] text-slate-300 border border-white/5">
+              <div className="rounded-md bg-white px-4 py-0.5 font-mono text-[10px] text-gray-600 border border-gray-200">
                 gangahandmade.com
               </div>
               <span className="text-[10px] uppercase font-mono text-slate-400">{device}</span>
             </div>
 
             {/* Simulated Live Storefront Header */}
-            <div className="bg-[#121826] text-white">
+            <div className="bg-white text-gray-900">
               {/* Top Announcement Bar */}
-              <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-white/10 px-4 py-2 text-center text-[11px] font-medium text-slate-200">
+              <div className="bg-gray-50 border-b border-gray-200 px-4 py-2 text-center text-[11px] font-medium text-gray-700">
                 {announcement}
               </div>
 
               {/* Navigation Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-lg bg-[#bef264] text-slate-950 font-bold flex items-center justify-center text-xs">
+                  <div className="size-7 rounded-lg bg-[#2f6f57] text-white font-bold flex items-center justify-center text-xs">
                     GH
                   </div>
-                  <span className="font-bold tracking-tight text-white text-sm">
+                  <span className="font-bold tracking-tight text-gray-900 text-sm">
                     Ganga Handmade Rugs
                   </span>
                 </div>
-                <div className="hidden sm:flex items-center gap-5 text-xs text-slate-300 font-medium">
-                  <span className="hover:text-white cursor-pointer">Collections</span>
-                  <span className="hover:text-white cursor-pointer">Hand-Knotted</span>
-                  <span className="hover:text-white cursor-pointer">Custom Loom</span>
-                  <span className="hover:text-white cursor-pointer">About Artisans</span>
+                <div className="hidden sm:flex items-center gap-5 text-xs text-gray-600 font-medium">
+                  <span className="hover:text-gray-900 cursor-pointer">Collections</span>
+                  <span className="hover:text-gray-900 cursor-pointer">Hand-Knotted</span>
+                  <span className="hover:text-gray-900 cursor-pointer">Custom Loom</span>
+                  <span className="hover:text-gray-900 cursor-pointer">About Artisans</span>
                 </div>
               </div>
 
               {/* Hero Banner Section */}
-              <div className="p-8 sm:p-12 text-center bg-gradient-to-b from-[#121826] via-[#0b0f19] to-[#070a12]">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#bef264]/40 bg-[#bef264]/10 px-3.5 py-1 text-xs font-semibold text-[#bef264]">
+              <div className="p-8 sm:p-12 text-center bg-gray-50">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1 text-xs font-semibold text-[#2f6f57]">
                   <Sparkles className="size-3" />
                   {promoCode}
                 </span>
 
-                <h2 className="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-white max-w-2xl mx-auto leading-tight">
+                <h2 className="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 max-w-2xl mx-auto leading-tight">
                   {headline}
                 </h2>
 
-                <p className="mt-3 text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+                <p className="mt-3 text-xs sm:text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
                   {subheading}
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    className="rounded-xl bg-[#bef264] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-md hover:bg-[#a3e635] transition-all"
+                    className="rounded-xl bg-[#2f6f57] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#265a47] transition-all"
                   >
                     Explore Curated Catalog
                   </button>
                   <button
                     type="button"
-                    className="rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white hover:bg-white/10 transition-all"
+                    className="rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-xs font-semibold text-gray-900 hover:bg-gray-50 transition-all"
                   >
                     Request Custom Loom Size
                   </button>
                 </div>
 
                 {/* Trust Badges */}
-                <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/10 pt-6 text-xs text-slate-300">
+                <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-gray-200 pt-6 text-xs text-gray-600">
                   <div className="flex items-center justify-center gap-2">
-                    <ShieldCheck className="size-4 text-[#bef264]" />
+                    <ShieldCheck className="size-4 text-[#2f6f57]" />
                     <span>{badge1}</span>
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <Sparkles className="size-4 text-[#bef264]" />
+                    <Sparkles className="size-4 text-[#2f6f57]" />
                     <span>{badge2}</span>
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <Truck className="size-4 text-[#bef264]" />
+                    <Truck className="size-4 text-[#2f6f57]" />
                     <span>{badge3}</span>
                   </div>
                 </div>

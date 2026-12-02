@@ -1,657 +1,641 @@
 "use client";
 
-import { useState } from "react";
 import {
-  ArrowUpRight,
-  Compass,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
   Globe,
-  Laptop,
+  Info,
+  Link2,
+  Mail,
   MessageCircle,
-  RotateCw,
+  Monitor,
   Search,
   Share2,
   Smartphone,
   Tablet,
-  TrendingUp,
-  Users,
+  type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
+import { type ReactNode, useState } from "react";
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import {
+  cardClass,
+  cardTitleClass,
+  Change,
+  compactRupees,
+  LoadingBar,
+  PeriodMenu,
+  plural,
+  RefreshButton,
+  ShareBar,
+  TrendChart,
+  useRangeNavigation,
+} from "@/components/admin/admin-stats";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { dashboardRanges, percentChange, type PeriodFigure } from "@/lib/dashboard-range";
+import { formatPaise } from "@/lib/format";
+import type { ShopStats } from "@/server/services/traffic";
 
-type RangeKey = "24h" | "7d" | "30d" | "90d" | "365d" | "custom";
+const sinceFormat = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Kolkata",
+});
 
-interface TrafficSource {
-  name: string;
-  category: string;
-  visits: number;
-  revenue: number;
-  conversion: number;
-  share: number;
-  icon: string;
-  color: string;
-}
+const chartColor = "#2f6f57";
 
-const RANGE_DATA: Record<
-  RangeKey,
-  {
-    label: string;
-    visitors: number;
-    unique: number;
-    revenue: number;
-    conversion: number;
-    liveNow: number;
-    growth: number;
-    chartDays: { day: string; visits: number; sales: number }[];
-    sources: TrafficSource[];
-    devices: { name: string; percentage: number; visits: number; icon: string }[];
-    topPages: { path: string; title: string; views: number; orders: number; bounceRate: string }[];
-  }
-> = {
-  "24h": {
-    label: "24 hrs",
-    visitors: 1840,
-    unique: 1420,
-    revenue: 64500,
-    conversion: 2.9,
-    liveNow: 14,
-    growth: 12.4,
-    chartDays: [
-      { day: "00:00", visits: 80, sales: 0 },
-      { day: "04:00", visits: 45, sales: 0 },
-      { day: "08:00", visits: 210, sales: 12500 },
-      { day: "12:00", visits: 480, sales: 24000 },
-      { day: "16:00", visits: 620, sales: 18000 },
-      { day: "20:00", visits: 405, sales: 10000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 720, revenue: 28000, conversion: 3.2, share: 39, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 510, revenue: 19500, conversion: 2.8, share: 28, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 290, revenue: 12000, conversion: 3.5, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 180, revenue: 5000, conversion: 2.1, share: 10, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 140, revenue: 0, conversion: 0, share: 7, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 67, visits: 1232, icon: "mobile" },
-      { name: "Desktop", percentage: 28, visits: 515, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 93, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 420, orders: 4, bounceRate: "28%" },
-      { path: "/", title: "Homepage - Ganga Handmade Rugs", views: 610, orders: 2, bounceRate: "22%" },
-      { path: "/products/bhadohi-persian-motif", title: "Bhadohi Traditional Persian Motif 8x10", views: 310, orders: 3, bounceRate: "31%" },
-      { path: "/products/minimalist-scandi-flatweave", title: "Minimalist Scandinavian Flatweave Runner", views: 240, orders: 2, bounceRate: "34%" },
-    ],
-  },
-  "7d": {
-    label: "Last 7 Days",
-    visitors: 14280,
-    unique: 10940,
-    revenue: 486000,
-    conversion: 3.1,
-    liveNow: 18,
-    growth: 16.8,
-    chartDays: [
-      { day: "Mon", visits: 1820, sales: 58000 },
-      { day: "Tue", visits: 1940, sales: 64000 },
-      { day: "Wed", visits: 2110, sales: 79000 },
-      { day: "Thu", visits: 2050, sales: 68000 },
-      { day: "Fri", visits: 2280, sales: 86000 },
-      { day: "Sat", visits: 2190, sales: 71000 },
-      { day: "Sun", visits: 1890, sales: 60000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 5430, revenue: 194000, conversion: 3.4, share: 38, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 3990, revenue: 136000, conversion: 2.9, share: 28, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 2280, revenue: 82000, conversion: 3.6, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 1430, revenue: 54000, conversion: 2.4, share: 10, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 1150, revenue: 20000, conversion: 1.8, share: 8, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 65, visits: 9282, icon: "mobile" },
-      { name: "Desktop", percentage: 30, visits: 4284, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 714, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 3200, orders: 28, bounceRate: "26%" },
-      { path: "/", title: "Homepage - Ganga Handmade Rugs", views: 4890, orders: 18, bounceRate: "21%" },
-      { path: "/products/bhadohi-persian-motif", title: "Bhadohi Traditional Persian Motif 8x10", views: 2450, orders: 22, bounceRate: "29%" },
-      { path: "/products/organic-jute-cotton-runner", title: "Organic Jute & Handspun Cotton Runner", views: 1980, orders: 31, bounceRate: "33%" },
-    ],
-  },
-  "30d": {
-    label: "Last 30 Days",
-    visitors: 58400,
-    unique: 43200,
-    revenue: 1985000,
-    conversion: 3.24,
-    liveNow: 21,
-    growth: 21.5,
-    chartDays: [
-      { day: "Week 1", visits: 13800, sales: 460000 },
-      { day: "Week 2", visits: 14400, sales: 495000 },
-      { day: "Week 3", visits: 15100, sales: 520000 },
-      { day: "Week 4", visits: 15100, sales: 510000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 22770, revenue: 814000, conversion: 3.5, share: 39, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 15760, revenue: 536000, conversion: 2.8, share: 27, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 9340, revenue: 357000, conversion: 3.8, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 5840, revenue: 218000, conversion: 2.5, share: 10, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 4690, revenue: 60000, conversion: 1.6, share: 8, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 64, visits: 37376, icon: "mobile" },
-      { name: "Desktop", percentage: 31, visits: 18104, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 2920, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 12400, orders: 114, bounceRate: "25%" },
-      { path: "/", title: "Homepage - Ganga Handmade Rugs", views: 19800, orders: 76, bounceRate: "20%" },
-      { path: "/products/bhadohi-persian-motif", title: "Bhadohi Traditional Persian Motif 8x10", views: 9800, orders: 88, bounceRate: "28%" },
-      { path: "/products/organic-jute-cotton-runner", title: "Organic Jute & Handspun Cotton Runner", views: 8200, orders: 126, bounceRate: "31%" },
-    ],
-  },
-  "90d": {
-    label: "Last 90 Days",
-    visitors: 168200,
-    unique: 124500,
-    revenue: 5720000,
-    conversion: 3.18,
-    liveNow: 19,
-    growth: 29.3,
-    chartDays: [
-      { day: "Month 1", visits: 52000, sales: 1750000 },
-      { day: "Month 2", visits: 57800, sales: 1985000 },
-      { day: "Month 3", visits: 58400, sales: 1985000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 65600, revenue: 2345000, conversion: 3.5, share: 39, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 45400, revenue: 1544000, conversion: 2.8, share: 27, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 26900, revenue: 1029000, conversion: 3.7, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 16800, revenue: 628000, conversion: 2.4, share: 10, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 13500, revenue: 174000, conversion: 1.5, share: 8, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 63, visits: 105966, icon: "mobile" },
-      { name: "Desktop", percentage: 32, visits: 53824, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 8410, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 28900, orders: 254, bounceRate: "27%" },
-      { path: "/products/organic-jute-cotton-runner", title: "Organic Jute & Handspun Cotton Runner", views: 23600, orders: 362, bounceRate: "30%" },
-    ],
-  },
-  "365d": {
-    label: "365 Days",
-    visitors: 342000,
-    unique: 258000,
-    revenue: 11840000,
-    conversion: 3.15,
-    liveNow: 22,
-    growth: 44.1,
-    chartDays: [
-      { day: "Q1", visits: 72000, sales: 2450000 },
-      { day: "Q2", visits: 81000, sales: 2780000 },
-      { day: "Q3", visits: 91000, sales: 3120000 },
-      { day: "Q4", visits: 98000, sales: 3490000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 133380, revenue: 4850000, conversion: 3.5, share: 39, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 92340, revenue: 3190000, conversion: 2.8, share: 27, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 54720, revenue: 2130000, conversion: 3.7, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 34200, revenue: 1300000, conversion: 2.4, share: 10, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 27360, revenue: 370000, conversion: 1.5, share: 8, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 63, visits: 215460, icon: "mobile" },
-      { name: "Desktop", percentage: 32, visits: 109440, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 17100, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 74200, orders: 670, bounceRate: "24%" },
-      { path: "/", title: "Homepage - Ganga Handmade Rugs", views: 114000, orders: 440, bounceRate: "20%" },
-      { path: "/products/bhadohi-persian-motif", title: "Bhadohi Traditional Persian Motif 8x10", views: 58900, orders: 512, bounceRate: "27%" },
-      { path: "/products/organic-jute-cotton-runner", title: "Organic Jute & Handspun Cotton Runner", views: 48600, orders: 740, bounceRate: "29%" },
-    ],
-  },
-  custom: {
-    label: "Custom",
-    visitors: 48500,
-    unique: 39100,
-    revenue: 1620000,
-    conversion: 3.3,
-    liveNow: 16,
-    growth: 18.2,
-    chartDays: [
-      { day: "W1", visits: 11200, sales: 380000 },
-      { day: "W2", visits: 12400, sales: 410000 },
-      { day: "W3", visits: 11900, sales: 395000 },
-      { day: "W4", visits: 13000, sales: 435000 },
-    ],
-    sources: [
-      { name: "Google Organic", category: "Search (SEO)", visits: 18900, revenue: 630000, conversion: 3.3, share: 39, icon: "search", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
-      { name: "Instagram & Meta Ads", category: "Social Campaigns", visits: 13100, revenue: 437000, conversion: 2.8, share: 27, icon: "instagram", color: "text-pink-500 bg-pink-500/10 border-pink-500/20" },
-      { name: "WhatsApp Business", category: "Direct Inquiries", visits: 7800, revenue: 259000, conversion: 3.6, share: 16, icon: "whatsapp", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-      { name: "Architect & Designer Referrals", category: "B2B Trade", visits: 4800, revenue: 194000, conversion: 2.2, share: 10, icon: "share", color: "text-violet-500 bg-violet-500/10 border-violet-500/20" },
-      { name: "Direct / Bookmarks", category: "Brand Direct", visits: 3900, revenue: 100000, conversion: 1.5, share: 8, icon: "globe", color: "text-blue-500 bg-blue-500/10 border-blue-500/20" },
-    ],
-    devices: [
-      { name: "Mobile", percentage: 65, visits: 31525, icon: "mobile" },
-      { name: "Desktop", percentage: 30, visits: 14550, icon: "desktop" },
-      { name: "Tablet", percentage: 5, visits: 2425, icon: "tablet" },
-    ],
-    topPages: [
-      { path: "/products/heritage-wool-rug", title: "Mirzapur Heritage Hand-Tufted Wool Rug", views: 9800, orders: 86, bounceRate: "24%" },
-      { path: "/", title: "Homepage - Ganga Handmade Rugs", views: 16200, orders: 54, bounceRate: "21%" },
-    ],
-  },
+const sourceIcons: Record<string, LucideIcon> = {
+  Direct: Link2,
+  Google: Search,
+  Bing: Search,
+  "Other search": Search,
+  Instagram: Share2,
+  Facebook: Share2,
+  "X (Twitter)": Share2,
+  LinkedIn: Share2,
+  Pinterest: Share2,
+  YouTube: Share2,
+  WhatsApp: MessageCircle,
+  Email: Mail,
 };
 
-function formatRupees(amount: number) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+const devices: { key: string; label: string; icon: LucideIcon; bar: string }[] = [
+  { key: "mobile", label: "Mobile", icon: Smartphone, bar: "bg-[#2f6f57]" },
+  { key: "desktop", label: "Computer", icon: Monitor, bar: "bg-[#2f6f57]" },
+  { key: "tablet", label: "Tablet", icon: Tablet, bar: "bg-[#2f6f57]" },
+];
+
+const pageNames: Record<string, string> = {
+  "/": "Home",
+  "/products": "Shop",
+  "/cart": "Cart",
+  "/checkout": "Checkout",
+  "/wishlist": "Wishlist",
+  "/account": "Account",
+  "/track": "Track order",
+  "/about": "About us",
+  "/contact": "Contact",
+  "/our-store": "Our store",
+};
+
+/** A readable name for a store page: the product's name, or "Home", "Shop" and so on. */
+function pageName(path: string, productTitle: string | null) {
+  if (productTitle) return productTitle;
+  if (pageNames[path]) return pageNames[path];
+  const [, section, slug] = path.split("/");
+  const words = (slug ?? section ?? "").replace(/-/g, " ");
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : path;
 }
 
-export function TrafficClient() {
-  const [range, setRange] = useState<RangeKey>("7d");
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<string>("Just now");
-  const [liveJitter, setLiveJitter] = useState<number>(0);
+let regionNames: Intl.DisplayNames | null = null;
+function countryName(code: string) {
+  try {
+    regionNames ??= new Intl.DisplayNames(["en"], { type: "region" });
+    return regionNames.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 
-  const data = RANGE_DATA[range];
-  const liveCount = Math.max(1, data.liveNow + liveJitter);
-  const maxVisitsInChart = Math.max(...data.chartDays.map((d) => d.visits));
+const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
+const count = (value: number) => value.toLocaleString("en-IN");
+const percentText = (value: number) => `${Number(value.toFixed(value < 1 ? 2 : 1))}%`;
 
-  const handleRefresh = () => {
-    if (isRefreshing) return;
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setLiveJitter(Math.floor(Math.random() * 5) - 2);
-      const now = new Date();
-      setLastUpdated(
-        now.toLocaleTimeString("en-IN", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-      setIsRefreshing(false);
-    }, 600);
-  };
+/** A title with a dotted underline; hovering it explains what the number means. */
+function Defined({ children, meaning }: { children: ReactNode; meaning: string }) {
+  return (
+    <span title={meaning} className="cursor-help underline decoration-gray-400 decoration-dotted underline-offset-4">
+      {children}
+    </span>
+  );
+}
+
+/** "↑ 12% vs previous 30 days", or "Not enough data" when the period before had nothing. */
+function Comparison({ figure, compareLabel }: { figure: PeriodFigure; compareLabel: string }) {
+  if (percentChange(figure.current, figure.previous) === null) {
+    return (
+      <span className="text-sm text-gray-600">
+        <Defined meaning={`Nothing to compare with in the ${compareLabel}`}>Not enough data</Defined>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 text-sm text-gray-600">
+      <Change figure={figure} compareLabel={compareLabel} />
+      vs {compareLabel}
+    </span>
+  );
+}
+
+/** One of the four chart cards at the top: a title, the big number, how it compares, and its chart. */
+function StatChart({
+  title,
+  meaning,
+  value,
+  comparison,
+  action,
+  children,
+}: {
+  title: string;
+  meaning: string;
+  value: string;
+  comparison: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`${cardClass} p-4 sm:p-5`}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-sm text-gray-700">
+            <Defined meaning={meaning}>{title}</Defined>
+          </h2>
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <p className="font-serif text-[2.1rem] leading-none tracking-tight text-gray-950 tabular-nums">{value}</p>
+            {comparison}
+          </div>
+        </div>
+        {action}
+      </div>
+      <div className="mt-5">{children}</div>
+    </section>
+  );
+}
+
+/** One of the Shopper stats cards: a tinted top with the number, a sentence and a link below. */
+function ShopperCard({
+  title,
+  value,
+  children,
+  href,
+  linkText,
+}: {
+  title: string;
+  value: string;
+  children: ReactNode;
+  href?: string;
+  linkText?: string;
+}) {
+  return (
+    <div className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white">
+      <div className="bg-gray-100 px-4 py-3">
+        <p className="text-sm font-semibold text-gray-900">{title}</p>
+        <p className="font-serif text-2xl leading-tight text-gray-950 tabular-nums">{value}</p>
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-4 px-4 py-4">
+        <p className="text-sm leading-relaxed text-gray-700">{children}</p>
+        {href && linkText && (
+          <Link href={href} className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-gray-900 hover:underline">
+            {linkText}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The admin Shop stats page: visits, orders, conversion rate and revenue for the chosen period
+ * against the period before, each with its chart; what shoppers did (wishlists, reviews, repeat
+ * buyers, cities, abandoned carts); where visits came from; and how far visits got towards an order.
+ * Every number is counted from the store's own records.
+ */
+export function TrafficClient({ data }: { data: ShopStats }) {
+  const { activeRange, isPending, selectRange, refresh } = useRangeNavigation("/admin/traffic", data.range);
+  const [source, setSource] = useState<string | null>(null);
+  const [showShopper, setShowShopper] = useState(true);
+
+  const rangeLabel = dashboardRanges.find(({ key }) => key === data.range)?.label ?? "";
+  const periodName = rangeLabel === "Today" ? "today" : `in the last ${rangeLabel}`;
+  const sourceVisits = data.sourceSeries.find((row) => row.source === source)?.visits ?? null;
+  const visitValues = sourceVisits ?? data.series.map((point) => point.visits);
+  const visitTotal = sourceVisits ? (data.sources.find((row) => row.source === source)?.visits ?? 0) : data.visits.current;
+  const totalVisits = data.sources.reduce((total, row) => total + row.visits, 0);
+  const totalDeviceVisitors = data.devices.reduce((total, row) => total + row.visitors, 0);
+  const countryTotal = data.countries.reduce((total, row) => total + row.visitors, 0);
+  const topPageViews = Math.max(1, ...data.pages.map(({ views }) => views));
+  const { funnel, shopper } = data;
+  const steps = [
+    { label: "Visits", count: funnel.visits },
+    { label: "Viewed a product", count: funnel.productVisits },
+    { label: "Opened the cart", count: funnel.cartVisits },
+    { label: "Reached checkout", count: funnel.checkoutVisits },
+    { label: "Ordered", count: funnel.orders },
+  ];
 
   return (
-    <div className={`space-y-6 transition-opacity duration-200 ${isRefreshing ? "opacity-80" : "opacity-100"}`}>
-      {/* Header and Filter */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-3xl font-bold tracking-tight text-slate-950">
-              Traffic &amp; Sales Attribution
-            </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Telemetry
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            Track visitors, buyer origin channels, and revenue conversion from Google, Instagram, WhatsApp, and trade referrals.
-          </p>
-        </div>
+    <div className="space-y-6 pb-12">
+      <LoadingBar active={isPending} />
 
-        {/* Actions: Refresh & Date Range */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Refresh Button */}
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={isRefreshing}
-            aria-label="Refresh traffic analytics"
-            className="group relative inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-slate-950 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 transition-all cursor-pointer"
-          >
-            <RotateCw
-              className={`size-3.5 text-slate-500 transition-transform duration-500 ${
-                isRefreshing ? "animate-spin text-slate-900" : "group-hover:rotate-45"
+      <div className="flex flex-col gap-4">
+        <h1 className="text-2xl font-bold tracking-tight text-gray-950">Shop stats</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <PeriodMenu
+            range={data.range}
+            activeRange={activeRange}
+            onSelect={selectRange}
+            startIso={data.periodStart}
+            endIso={data.updatedAt}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold ${
+                data.liveNow > 0 ? "border-gray-200 bg-white text-gray-800" : "border-gray-200 bg-white text-gray-500"
               }`}
-            />
-            <span>{isRefreshing ? "Syncing..." : "Refresh"}</span>
-            <span className="hidden lg:inline text-[10px] font-normal text-slate-400">
-              • {lastUpdated}
+            >
+              <span className="relative flex size-2">
+                {data.liveNow > 0 && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#2f6f57] opacity-60" />}
+                <span className={`relative inline-flex size-2 rounded-full ${data.liveNow > 0 ? "bg-[#2f6f57]" : "bg-gray-300"}`} />
+              </span>
+              {data.liveNow > 0 ? `${plural(data.liveNow, "person", "people")} on the store now` : "No one on the store now"}
             </span>
-          </button>
-
-          {/* Date Range Selector */}
-          <div className="inline-flex rounded-xl bg-slate-200/80 p-1 shadow-inner">
-            {(["24h", "7d", "30d", "90d", "365d", "custom"] as RangeKey[]).map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setRange(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                  range === key
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {RANGE_DATA[key].label}
-              </button>
-            ))}
+            <RefreshButton onClick={refresh} isPending={isPending} updatedAt={data.updatedAt} />
           </div>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Total Visitors
-            </span>
-            <Users className="size-4 text-slate-400" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">
-              {data.visitors.toLocaleString("en-IN")}
-            </span>
-            <span className="inline-flex items-center text-xs font-medium text-emerald-600">
-              <ArrowUpRight className="size-3.5" />
-              +{data.growth}%
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-slate-400">
-            {data.unique.toLocaleString("en-IN")} unique shoppers
-          </p>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Sales Revenue
-            </span>
-            <TrendingUp className="size-4 text-emerald-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">
-              {formatRupees(data.revenue)}
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-slate-400">Attributed checkout value</p>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Conversion Rate
-            </span>
-            <Compass className="size-4 text-blue-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">{data.conversion}%</span>
-            <span className="inline-flex items-center text-xs font-medium text-emerald-600">
-              <ArrowUpRight className="size-3.5" />
-              +0.4%
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-slate-400">Visitor-to-paid order</p>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Live On Store
-            </span>
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500"></span>
-            </span>
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-600">{liveCount}</span>
-            <span className="text-xs text-slate-500 font-medium">browsing now</span>
-          </div>
-          <p className="mt-1 text-xs text-slate-400">Active sessions</p>
-        </Card>
-
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Top Acquisition
-            </span>
-            <Search className="size-4 text-amber-500" />
-          </div>
-          <div className="mt-2">
-            <span className="text-base font-bold text-slate-950">Google Organic</span>
-          </div>
-          <p className="mt-1 text-xs text-slate-400">39% of all rug buyers</p>
-        </Card>
-      </div>
-
-      {/* Visual Activity & Trend Graph */}
-      <Card className="p-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Traffic Activity &amp; Checkout Pace</h2>
-            <p className="text-xs text-slate-500">
-              Visits and corresponding revenue generated over {data.label.toLowerCase()}
+      {data.needsSetup ? (
+        <div className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-700">
+            <Info aria-hidden="true" className="size-4" />
+          </span>
+          <div className="text-sm">
+            <p className="font-semibold text-gray-950">One step left to start counting visits</p>
+            <p className="mt-0.5 text-gray-600">
+              Orders, revenue and shopper stats below are already live. To count visits too, run{" "}
+              <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-900">npm run db:migrate</code> once in the project
+              folder, then refresh this page.
             </p>
           </div>
-          <div className="flex items-center gap-4 text-xs font-medium">
-            <span className="flex items-center gap-1.5 text-slate-600">
-              <span className="size-3 rounded-sm bg-slate-800" />
-              Visitors
-            </span>
-            <span className="flex items-center gap-1.5 text-emerald-600">
-              <span className="size-3 rounded-sm bg-[#bef264]" />
-              Revenue
-            </span>
-          </div>
         </div>
+      ) : data.trackingSince ? (
+        <p className="-mt-2 text-xs text-gray-500" suppressHydrationWarning>
+          Visits counted since {sinceFormat.format(new Date(data.trackingSince))}. No names or IP addresses are stored.
+        </p>
+      ) : (
+        <p className="-mt-2 text-xs text-gray-500">
+          Visit counting has started: every page a shopper opens from now on is counted here. No names or IP addresses are stored.
+        </p>
+      )}
 
-        <div className="mt-6 flex h-48 items-end gap-3 pt-4 sm:gap-6">
-          {data.chartDays.map((item) => {
-            const heightPercent = Math.round((item.visits / maxVisitsInChart) * 100);
-            return (
-              <div key={item.day} className="flex flex-1 flex-col items-center gap-2 h-full justify-end group">
-                <div className="relative w-full flex items-end justify-center h-full">
-                  <div
-                    style={{ height: `${heightPercent}%` }}
-                    className="w-full max-w-[42px] rounded-t-lg bg-slate-900 transition-all duration-300 group-hover:bg-[#bef264] relative"
+      <div className={`space-y-8 transition-opacity duration-300 ${isPending ? "opacity-60" : "opacity-100"}`}>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+          <StatChart
+            title="Visits"
+            meaning="One visit is one shopper browsing the store; it ends after 30 minutes without opening a page."
+            value={count(visitTotal)}
+            comparison={
+              source ? (
+                <span className="text-sm text-gray-600">{percent(visitTotal, totalVisits)}% of all visits</span>
+              ) : (
+                <Comparison figure={data.visits} compareLabel={data.compareLabel} />
+              )
+            }
+            action={
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    disabled={data.sources.length === 0}
+                    className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-gray-100 px-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-200 disabled:cursor-default disabled:opacity-60"
                   >
-                    <div className="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-[10px] font-mono py-1 px-2 rounded-md pointer-events-none whitespace-nowrap z-10 shadow-lg">
-                      {item.visits} visits • {formatRupees(item.sales)}
-                    </div>
-                  </div>
-                </div>
-                <span className="text-[11px] font-medium text-slate-500 group-hover:text-slate-900">
-                  {item.day}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </Card>
+                    {source ?? "All traffic"}
+                    <ChevronDown aria-hidden="true" className="size-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {[null, ...data.sources.map((row) => row.source)].map((option) => (
+                    <DropdownMenuItem
+                      key={option ?? "all"}
+                      onSelect={() => setSource(option)}
+                      className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm"
+                    >
+                      {option ?? "All traffic"}
+                      {source === option && <Check aria-hidden="true" className="size-4" />}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            }
+          >
+            <TrendChart
+              look="line"
+              color={chartColor}
+              legend={source ? `Visits from ${source}` : "Visits"}
+              points={data.series}
+              values={visitValues}
+              wholeNumbers
+              formatAxis={(value) => count(Math.round(value))}
+              label="Visits over the period"
+              emptyText="No visits in this period yet"
+              tooltip={(index) => (
+                <>
+                  <p className="font-medium">{plural(visitValues[index], "visit")}</p>
+                  {!source && <p className="text-gray-500">{plural(data.series[index].views, "page view")}</p>}
+                </>
+              )}
+            />
+          </StatChart>
 
-      {/* Grid: Traffic Sources & Device Breakdown */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Attribution Sources Table */}
-        <Card className="p-6 lg:col-span-2">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <StatChart
+            title="Orders"
+            meaning="Orders placed in the period, without cancelled or refunded ones."
+            value={count(data.orders.current)}
+            comparison={<Comparison figure={data.orders} compareLabel={data.compareLabel} />}
+          >
+            <TrendChart
+              look="line"
+              color={chartColor}
+              legend="Orders"
+              points={data.series}
+              values={data.series.map((point) => point.orders)}
+              wholeNumbers
+              formatAxis={(value) => count(Math.round(value))}
+              label="Orders over the period"
+              emptyText="No orders in this period yet"
+              tooltip={(index) => (
+                <>
+                  <p className="font-medium">{plural(data.series[index].orders, "order")}</p>
+                  <p className="text-gray-500">{formatPaise(data.series[index].revenue)}</p>
+                </>
+              )}
+            />
+          </StatChart>
+
+          <StatChart
+            title="Conversion rate"
+            meaning="Out of every 100 visits, how many ended in an order. Only orders placed since visits were first counted."
+            value={percentText(data.conversion.current)}
+            comparison={<Comparison figure={data.conversion} compareLabel={data.compareLabel} />}
+          >
+            <TrendChart
+              look="line"
+              color={chartColor}
+              legend="Conversion rate"
+              points={data.series}
+              values={data.series.map((point) => point.conversion)}
+              wholeNumbers={false}
+              emptyTop={4}
+              formatAxis={(value) => percentText(value)}
+              label="Conversion rate over the period"
+              emptyText={data.visits.current ? "No orders from visits yet" : "No visits in this period yet"}
+              tooltip={(index) => (
+                <>
+                  <p className="font-medium">{percentText(data.series[index].conversion)}</p>
+                  <p className="text-gray-500">{plural(data.series[index].visits, "visit")}</p>
+                </>
+              )}
+            />
+          </StatChart>
+
+          <StatChart
+            title="Revenue"
+            meaning="The total of orders placed in the period, after discounts and with delivery, without cancelled or refunded ones."
+            value={formatPaise(data.revenue.current)}
+            comparison={<Comparison figure={data.revenue} compareLabel={data.compareLabel} />}
+          >
+            <TrendChart
+              look="line"
+              color={chartColor}
+              legend="Revenue"
+              points={data.series}
+              values={data.series.map((point) => point.revenue)}
+              wholeNumbers={false}
+              formatAxis={compactRupees}
+              label="Revenue over the period"
+              emptyText="No sales in this period yet"
+              tooltip={(index) => (
+                <>
+                  <p className="font-medium">{formatPaise(data.series[index].revenue)}</p>
+                  <p className="text-gray-500">{plural(data.series[index].orders, "order")}</p>
+                </>
+              )}
+            />
+          </StatChart>
+        </div>
+
+        <section aria-labelledby="shopper-heading">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Traffic Source Attribution</h2>
-              <p className="text-xs text-slate-500">
-                Where high-intent carpet buyers arrive from
+              <h2 id="shopper-heading" className="font-serif text-3xl text-gray-950">
+                Shopper stats
+              </h2>
+              <p className="mt-1 text-sm text-gray-600">
+                What shoppers did on the store, {periodName}. The period is the one chosen at the top.
               </p>
             </div>
-            <Badge variant="outline" className="text-xs">
-              5 Primary Channels
-            </Badge>
+            <button
+              type="button"
+              aria-expanded={showShopper}
+              aria-controls="shopper-cards"
+              onClick={() => setShowShopper((shown) => !shown)}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-gray-900 hover:bg-gray-100"
+            >
+              {showShopper ? "Hide" : "Show"}
+              {showShopper ? <ChevronUp aria-hidden="true" className="size-4" /> : <ChevronDown aria-hidden="true" className="size-4" />}
+            </button>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <th className="pb-3">Source Channel</th>
-                  <th className="pb-3 text-right">Visitors</th>
-                  <th className="pb-3 text-right">Traffic Share</th>
-                  <th className="pb-3 text-right">Revenue</th>
-                  <th className="pb-3 text-right">Conv. Rate</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {data.sources.map((s) => (
-                  <tr key={s.name} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3 font-medium text-slate-900">
-                      <div className="flex items-center gap-2">
-                        <span className={`inline-flex rounded-lg border p-1.5 ${s.color}`}>
-                          {s.icon === "search" && <Search className="size-3.5" />}
-                          {s.icon === "instagram" && <InstagramIcon className="size-3.5" />}
-                          {s.icon === "whatsapp" && <MessageCircle className="size-3.5" />}
-                          {s.icon === "globe" && <Globe className="size-3.5" />}
-                          {s.icon === "share" && <Share2 className="size-3.5" />}
-                        </span>
-                        <div>
-                          <p className="font-semibold text-slate-900">{s.name}</p>
-                          <p className="text-[11px] text-slate-400">{s.category}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 text-right font-mono font-medium text-slate-700">
-                      {s.visits.toLocaleString("en-IN")}
-                    </td>
-                    <td className="py-3 text-right">
-                      <div className="inline-flex items-center gap-2 justify-end w-24">
-                        <div className="h-1.5 w-14 rounded-full bg-slate-100 overflow-hidden">
-                          <div
-                            style={{ width: `${s.share}%` }}
-                            className="h-full rounded-full bg-slate-900"
-                          />
-                        </div>
-                        <span className="font-mono text-slate-500">{s.share}%</span>
-                      </div>
-                    </td>
-                    <td className="py-3 text-right font-mono font-semibold text-slate-900">
-                      {formatRupees(s.revenue)}
-                    </td>
-                    <td className="py-3 text-right">
-                      <span className="inline-flex rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
-                        {s.conversion}%
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
+          {showShopper && (
+            <div id="shopper-cards" className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ShopperCard title="Wishlist saves" value={count(shopper.wishlist.saves)} href="/admin/products" linkText="See products">
+                {shopper.wishlist.saves > 0
+                  ? `${plural(shopper.wishlist.shoppers, "shopper")} saved ${plural(shopper.wishlist.products, "of your products", "of your products")} to their wishlist.`
+                  : "No one saved a product to their wishlist in this period."}{" "}
+                {count(shopper.wishlist.total)} saves in all.
+              </ShopperCard>
 
-        {/* Device Breakdown */}
-        <Card className="p-6">
-          <div className="pb-4 border-b border-slate-100">
-            <h2 className="text-base font-bold text-slate-900">Devices &amp; Platforms</h2>
-            <p className="text-xs text-slate-500">Browsing hardware distribution</p>
-          </div>
+              <ShopperCard title="New subscribers" value={count(shopper.subscribers.current)} href="/admin/subscribers" linkText="See subscribers">
+                {shopper.subscribers.current > 0
+                  ? `${plural(shopper.subscribers.current, "person", "people")} joined your newsletter.`
+                  : "No one joined your newsletter in this period."}{" "}
+                {plural(shopper.subscribers.total, "subscriber")} in all.
+              </ShopperCard>
 
-          <div className="mt-5 space-y-4">
-            {data.devices.map((d) => (
-              <div key={d.name} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-2 font-medium text-slate-800">
-                    {d.icon === "mobile" && <Smartphone className="size-4 text-slate-500" />}
-                    {d.icon === "desktop" && <Laptop className="size-4 text-slate-500" />}
-                    {d.icon === "tablet" && <Tablet className="size-4 text-slate-500" />}
-                    {d.name}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-slate-500">{d.visits.toLocaleString()}</span>
-                    <span className="font-bold font-mono text-slate-900">{d.percentage}%</span>
+              <ShopperCard title="Reviews" value={count(shopper.reviews.current)} href="/admin/reviews" linkText="See reviews">
+                {shopper.reviews.average !== null
+                  ? `Average rating ${shopper.reviews.average} out of 5.`
+                  : "No new reviews in this period. Happy buyers can review a rug from their order page."}
+                {shopper.reviews.pending > 0 && ` ${plural(shopper.reviews.pending, "review")} waiting for your approval.`}
+              </ShopperCard>
+
+              <ShopperCard title="Repeat buyers" value={count(shopper.repeatBuyers.repeat)} href="/admin/customers" linkText="See customers">
+                {shopper.repeatBuyers.buyers > 0
+                  ? `${count(shopper.repeatBuyers.repeat)} of the ${plural(shopper.repeatBuyers.buyers, "buyer")} in this period had ordered before.`
+                  : "No one ordered in this period yet."}
+              </ShopperCard>
+
+              <ShopperCard title="Cities reached" value={count(shopper.cities)} href="/admin/orders" linkText="See orders">
+                {shopper.cities > 0
+                  ? `Orders went to ${plural(shopper.cities, "city", "cities")} in ${plural(shopper.states, "state")}`
+                  : "No orders were sent anywhere in this period yet"}
+                {shopper.countries > 0 ? `, and visitors came from ${plural(shopper.countries, "country", "countries")}.` : "."}
+              </ShopperCard>
+
+              <ShopperCard title="Abandoned carts" value={count(shopper.abandoned.carts)}>
+                {shopper.abandoned.carts > 0
+                  ? `Shoppers left ${formatPaise(shopper.abandoned.valuePaise)} worth of rugs in ${plural(shopper.abandoned.carts, "cart")} without ordering.`
+                  : "No carts were left without an order in this period."}
+              </ShopperCard>
+            </div>
+          )}
+        </section>
+
+        <section aria-labelledby="found-heading" className="space-y-4">
+          <h2 id="found-heading" className="font-serif text-3xl text-gray-950">
+            How shoppers found you
+          </h2>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
+            <div className={`${cardClass} p-5 lg:col-span-2`}>
+              <h3 className={cardTitleClass}>Where visits come from</h3>
+              {data.sources.length === 0 ? (
+                <p className="py-10 text-center text-sm text-gray-400">No visits in this period yet.</p>
+              ) : (
+                <div className="mt-4 space-y-4">
+                  {data.sources.map((row) => {
+                    const Icon = sourceIcons[row.source] ?? Globe;
+                    return (
+                      <ShareBar
+                        key={row.source}
+                        icon={<Icon aria-hidden="true" className="size-4 shrink-0 text-gray-400" />}
+                        label={row.source}
+                        value={`${percent(row.visits, totalVisits)}%`}
+                        detail={plural(row.visits, "visit")}
+                        share={percent(row.visits, totalVisits)}
+                        barClass="bg-[#2f6f57]"
+                      />
+                    );
+                  })}
+                </div>
+              )}
+              <p className="mt-5 border-t border-gray-100 pt-3 text-xs leading-relaxed text-gray-500">
+                Tip: add <span className="font-mono text-gray-600">?utm_source=instagram</span> to links you share, and those visits
+                are counted under that name.
+              </p>
+            </div>
+
+            <div className="space-y-4 lg:space-y-5">
+              <div className={`${cardClass} p-5`}>
+                <h3 className={cardTitleClass}>Devices</h3>
+                <div className="mt-4 space-y-4">
+                  {devices.map(({ key, label, icon: Icon, bar }) => {
+                    const visitors = data.devices.find((row) => row.device === key)?.visitors ?? 0;
+                    const share = percent(visitors, totalDeviceVisitors);
+                    return (
+                      <ShareBar
+                        key={key}
+                        icon={<Icon aria-hidden="true" className="size-4 shrink-0 text-gray-400" />}
+                        label={label}
+                        value={`${share}%`}
+                        detail={plural(visitors, "visitor")}
+                        share={share}
+                        barClass={bar}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              {data.countries.length > 0 && (
+                <div className={`${cardClass} p-5`}>
+                  <h3 className={cardTitleClass}>Countries</h3>
+                  <div className="mt-4 space-y-4">
+                    {data.countries.map(({ country, visitors }) => (
+                      <ShareBar
+                        key={country}
+                        icon={<Globe aria-hidden="true" className="size-4 shrink-0 text-gray-400" />}
+                        label={countryName(country)}
+                        value={`${percent(visitors, countryTotal)}%`}
+                        detail={plural(visitors, "visitor")}
+                        share={percent(visitors, countryTotal)}
+                        barClass="bg-[#2f6f57]"
+                      />
+                    ))}
                   </div>
                 </div>
-                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    style={{ width: `${d.percentage}%` }}
-                    className={`h-full rounded-full ${
-                      d.name === "Mobile"
-                        ? "bg-[#bef264]"
-                        : d.name === "Desktop"
-                        ? "bg-slate-900"
-                        : "bg-slate-400"
-                    }`}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs text-slate-600">
-            <p className="font-semibold text-slate-800">Mobile First Insight</p>
-            <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
-              64% of handmade rug browsers explore on smartphones via Instagram campaigns, while high-ticket 9x12 room rugs close primarily on Desktop.
-            </p>
-          </div>
-        </Card>
-      </div>
-
-      {/* Top Viewed Rugs */}
-      <Card className="p-6">
-        <div className="pb-4 border-b border-slate-100 flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Top Viewed Catalog Pages</h2>
-            <p className="text-xs text-slate-500">Most engaged product and landing pages</p>
-          </div>
-          <Badge variant="outline" className="text-xs">
-            Live Traffic
-          </Badge>
-        </div>
-
-        <div className="mt-4 divide-y divide-slate-100">
-          {data.topPages.map((page) => (
-            <div
-              key={page.path}
-              className="flex flex-wrap items-center justify-between py-3 gap-3 text-xs"
-            >
-              <div className="min-w-0">
-                <p className="font-semibold text-slate-900 truncate">{page.title}</p>
-                <p className="font-mono text-[11px] text-slate-400">{page.path}</p>
-              </div>
-              <div className="flex items-center gap-6 font-mono text-xs">
-                <div>
-                  <span className="text-slate-400">Views: </span>
-                  <span className="font-bold text-slate-800">{page.views.toLocaleString()}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400">Orders: </span>
-                  <span className="font-bold text-emerald-600">{page.orders}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400">Bounce: </span>
-                  <span className="text-slate-700">{page.bounceRate}</span>
-                </div>
-              </div>
+              )}
             </div>
-          ))}
-        </div>
-      </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="funnel-heading" className={`${cardClass} p-5 sm:p-6`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="funnel-heading" className={cardTitleClass}>
+              From visit to order
+            </h2>
+            <p className="text-xs text-gray-500">How many visits reached each step, {periodName}</p>
+          </div>
+          <ol className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
+            {steps.map((step, index) => {
+              const share = percent(step.count, funnel.visits);
+              return (
+                <li key={step.label} className="rounded-xl bg-gray-50 p-4">
+                  <p className="text-xs font-medium text-gray-500">
+                    {index + 1}. {step.label}
+                  </p>
+                  <p className="mt-1.5 font-serif text-2xl text-gray-950 tabular-nums">{count(step.count)}</p>
+                  <div className="mt-3 h-1.5 rounded-full bg-gray-200/70">
+                    <div
+                      className="h-full rounded-full bg-[#2f6f57] transition-all duration-500"
+                      style={{ width: `${index === 0 ? (funnel.visits ? 100 : 0) : Math.min(100, share)}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 text-xs text-gray-500">{index === 0 ? "Opened the store" : `${share}% of visits`}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <section aria-labelledby="pages-heading" className={`${cardClass} p-5`}>
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="pages-heading" className={cardTitleClass}>
+              Most viewed pages
+            </h2>
+            <span className="text-xs text-gray-500">Views · visitors</span>
+          </div>
+          {data.pages.length === 0 ? (
+            <p className="py-10 text-center text-sm text-gray-400">No pages opened in this period yet.</p>
+          ) : (
+            <ol className="mt-4 space-y-3.5">
+              {data.pages.map((page, index) => (
+                <li key={page.path} className="flex items-center gap-3">
+                  <span className="w-4 shrink-0 text-xs font-semibold text-gray-400 tabular-nums">{index + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <a
+                      href={page.path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group inline-flex max-w-full items-center gap-1 text-sm font-medium text-gray-900 hover:underline"
+                    >
+                      <span className="truncate">{pageName(page.path, page.productTitle)}</span>
+                      <ExternalLink aria-hidden="true" className="size-3 shrink-0 text-gray-300 group-hover:text-gray-500" />
+                    </a>
+                    <p className="truncate font-mono text-[0.7rem] text-gray-400">{page.path}</p>
+                    <div className="mt-1.5 h-1.5 rounded-full bg-gray-100">
+                      <div
+                        className="h-full rounded-full bg-[#2f6f57] transition-all duration-500"
+                        style={{ width: `${Math.max(3, (page.views / topPageViews) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-sm font-semibold text-gray-950 tabular-nums">{count(page.views)}</p>
+                    <p className="text-xs text-gray-500">{plural(page.visitors, "visitor")}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

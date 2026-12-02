@@ -17,9 +17,9 @@ const badgeVariants = cva(
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
         brand:
-          "bg-[#bef264] text-slate-950 font-bold border-transparent shadow-xs [a]:hover:bg-[#a3e635]",
+          "bg-[#e7f3ee] text-[#1f4d3c] font-bold border-transparent [a]:hover:bg-[#d8ece3]",
         brandDark:
-          "bg-[#0b0f19] text-white font-medium border-white/10 [a]:hover:bg-[#1a233a]",
+          "bg-[#e7f3ee] text-[#1f4d3c] font-medium border-transparent [a]:hover:bg-[#d8ece3]",
         lime:
           "bg-lime-100 text-lime-900 border-lime-200 dark:bg-lime-950 dark:text-lime-300 dark:border-lime-800",
       },

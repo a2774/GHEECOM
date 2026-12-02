@@ -102,7 +102,7 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
               Warehouse Inventory
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#bef264]/40 border border-[#bef264] px-2.5 py-0.5 text-[11px] font-bold text-slate-950">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 border border-gray-300 px-2.5 py-0.5 text-[11px] font-bold text-slate-950">
               <Boxes className="size-3.5" />
               Live Stocks
             </span>
@@ -196,7 +196,7 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by rug name, size, color, SKU..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs shadow-2xs focus:border-[#bef264]"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs shadow-2xs focus:border-gray-400"
             />
           </div>
 
@@ -230,7 +230,7 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
-            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs focus:border-[#bef264] focus:outline-none cursor-pointer"
+            className="h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs focus:border-gray-400 focus:outline-none cursor-pointer"
           >
             <option value="lowest">Lowest Stock First</option>
             <option value="highest">Highest Stock First</option>
@@ -299,11 +299,11 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
                           min="0"
                           defaultValue={row.stock}
                           aria-label={`Stock for ${row.title}`}
-                          className="h-8 w-20 rounded-xl border border-slate-200 bg-white text-center font-mono text-xs font-bold text-slate-900 shadow-2xs focus:border-[#bef264]"
+                          className="h-8 w-20 rounded-xl border border-slate-200 bg-white text-center font-mono text-xs font-bold text-slate-900 shadow-2xs focus:border-gray-400"
                         />
                         <Button
                           type="submit"
-                          className="h-8 rounded-full bg-[#bef264] px-4 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] transition-all cursor-pointer"
+                          className="h-8 rounded-full bg-[#2f6f57] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
                         >
                           Save
                         </Button>

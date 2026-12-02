@@ -13,25 +13,16 @@ import { adminUsers, banners, productVariants, reviews } from "@/server/db/schem
 import { productTabMaxLength, saveStoreSettings } from "@/server/services/settings";
 import { sendBackInStockAlerts } from "@/server/services/stock-alerts";
 
-const percent = z.coerce.number().min(0).max(90);
 const optionalText = (max: number) => z.string().trim().max(max).optional().default("");
 
+// Offers and the announcement are saved from Marketing (saveMarketing), not here.
 const settingsSchema = z.object({
-  announcement: z.string().trim().max(160),
   brandName: optionalText(60),
   shipping: z.coerce.number().min(0).max(100_000),
   codEnabled: z.string().optional(),
   readyDispatchDays: z.coerce.number().int().min(0).max(30),
   madeToOrderDays: z.coerce.number().int().min(0).max(90),
   transitDays: z.coerce.number().int().min(0).max(30),
-  bundle1Items: z.coerce.number().int().min(2).max(50),
-  bundle1Percent: percent,
-  bundle2Items: z.coerce.number().int().min(2).max(50),
-  bundle2Percent: percent,
-  valueMin: z.coerce.number().min(0).max(10_000_000),
-  valuePercent: percent,
-  prepaidPercent: z.coerce.number().min(0).max(50),
-  maxDiscountPercent: percent,
   phone: optionalText(40),
   whatsapp: optionalText(40),
   address: optionalText(300),
@@ -52,22 +43,12 @@ export async function updateSettings(form: FormData) {
   const data = parsed.data;
 
   await saveStoreSettings({
-    announcement: data.announcement,
     brandName: data.brandName,
     codEnabled: data.codEnabled === "on",
     shippingPaise: Math.round(data.shipping * 100),
     readyDispatchDays: data.readyDispatchDays,
     madeToOrderDays: data.madeToOrderDays,
     transitDays: data.transitDays,
-    offers: {
-      bundleTiers: [
-        { minItems: data.bundle1Items, percent: data.bundle1Percent },
-        { minItems: data.bundle2Items, percent: data.bundle2Percent },
-      ],
-      valueTiers: [{ minPaise: Math.round(data.valueMin * 100), percent: data.valuePercent }],
-      prepaidPercent: data.prepaidPercent,
-      maxDiscountPercent: data.maxDiscountPercent,
-    },
     store: {
       phone: data.phone,
       whatsapp: data.whatsapp,
@@ -109,7 +90,7 @@ export async function createBanner(form: FormData) {
   await logAdminAction(admin, "create", "banner", banner.id);
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/banners");
+  revalidatePath("/admin/marketing/banners");
 }
 
 export async function toggleBanner(id: number) {
@@ -120,7 +101,7 @@ export async function toggleBanner(id: number) {
   await logAdminAction(admin, "toggle", "banner", id);
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/banners");
+  revalidatePath("/admin/marketing/banners");
 }
 
 export async function deleteBanner(id: number) {
@@ -129,7 +110,7 @@ export async function deleteBanner(id: number) {
   await logAdminAction(admin, "delete", "banner", id);
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/banners");
+  revalidatePath("/admin/marketing/banners");
 }
 
 export async function updateStock(variantId: number, form: FormData) {

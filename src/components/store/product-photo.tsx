@@ -6,7 +6,8 @@ const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 // has to say which widths it can use. `c_limit` never makes a picture bigger than the original.
 const widths = [256, 384, 640, 750, 1080, 1600, 2048] as const;
 
-function photoUrl(publicId: string, width: number) {
+/** A Cloudinary link to a product photo at most `width` pixels wide. Also used for share previews. */
+export function photoUrl(publicId: string, width: number) {
   return `https://res.cloudinary.com/${cloudName}/image/upload/c_limit,w_${width},f_auto,q_auto/${publicId}`;
 }
 

@@ -41,24 +41,30 @@ export function ShopMenu({ columns }: { columns: NavColumn[] }) {
           if (!open) openedByHoverAt.current = Date.now();
           setOpen(true);
         }}
-        className="flex items-center gap-1 transition-opacity hover:opacity-70"
+        className={`flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors hover:text-[#111] ${
+          open ? "text-[#111]" : "text-[#333]"
+        }`}
       >
         Shop
-        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.5} />
+        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.75} />
       </button>
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full pt-3"
+        className="absolute inset-x-4 top-full pt-2 sm:inset-x-6 lg:inset-x-8"
       >
-        <div className="grid grid-cols-4 gap-8 rounded-3xl bg-background p-8 text-foreground shadow-2xl ring-1 ring-border">
+        <div className="grid grid-cols-4 gap-8 rounded-xl border border-[#ece7df] bg-white p-8 text-[#111] shadow-[0_20px_40px_rgb(0_0_0/0.08)]">
           {columns.map(({ title, links }) => (
             <div key={title}>
-              <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">{title}</p>
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#8a7a5c] uppercase">{title}</p>
               <ul className="mt-3 space-y-0.5">
                 {links.map(({ label, href }) => (
                   <li key={href}>
-                    <Link href={href} onClick={() => setOpen(false)} className="block rounded-lg py-1.5 text-base hover:text-muted-foreground">
+                    <Link
+                      href={href}
+                      onClick={() => setOpen(false)}
+                      className="block py-1.5 text-sm text-[#444] transition-colors hover:text-[#111] hover:underline"
+                    >
                       {label}
                     </Link>
                   </li>

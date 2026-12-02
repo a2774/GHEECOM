@@ -12,9 +12,9 @@ import type { PurchaseInfo } from "./product-experience";
 
 const tabs = [
   { id: "description", label: "Description" },
-  { id: "reviews", label: "Customer Reviews" },
+  { id: "reviews", label: "Reviews" },
   { id: "shipping", label: "Shipping" },
-  { id: "returns", label: "Return Policies" },
+  { id: "returns", label: "Returns" },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];
 
@@ -47,7 +47,7 @@ function PolicyText({ sections }: { sections: { heading?: string; body: string }
       {sections.map(({ heading, body }, index) => (
         <div key={index}>
           {heading && (
-            <h3 className="mb-3 text-2xl font-medium tracking-tight text-[#111] sm:text-[2rem]">{heading}</h3>
+            <h2 className="mb-3 text-2xl font-medium tracking-tight text-[#111] sm:text-[2rem]">{heading}</h2>
           )}
           {body && <AdminText text={body} />}
         </div>
@@ -78,11 +78,13 @@ export function ProductTabs({
 }) {
   const [active, setActive] = useState<TabId>("description");
 
-  // A link such as /products/kashi#reviews opens that tab.
+  // A link such as /products/kashi#reviews opens that tab; #product-details (the "See all details"
+  // link next to the buy buttons) opens the description.
   useEffect(() => {
     const open = () => {
       const id = window.location.hash.slice(1);
-      if (tabs.some((tab) => tab.id === id)) setActive(id as TabId);
+      if (id === "product-details") setActive("description");
+      else if (tabs.some((tab) => tab.id === id)) setActive(id as TabId);
     };
     open();
     window.addEventListener("hashchange", open);
@@ -109,12 +111,15 @@ export function ProductTabs({
   }
 
   return (
-    <section aria-label="Product information" className="mt-4 border-t border-border">
+    <section aria-label="Product information" className="border-t border-border">
+      {/* Targets for the "reviews" link under the title and "See all details": they land just above the tabs. */}
+      <span id="reviews" className="block scroll-mt-28" />
+      <span id="product-details" className="block scroll-mt-28" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           role="tablist"
           aria-label="Product information"
-          className="-mx-4 flex gap-8 overflow-x-auto px-4 pt-12 [scrollbar-width:none] sm:justify-center sm:gap-12 [&::-webkit-scrollbar]:hidden"
+          className="-mx-4 flex gap-5 overflow-x-auto border-b border-[#eee] px-4 pt-10 [scrollbar-width:none] sm:justify-center sm:gap-12 [&::-webkit-scrollbar]:hidden"
         >
           {tabs.map((tab, index) => (
             <button
@@ -127,33 +132,42 @@ export function ProductTabs({
               tabIndex={active === tab.id ? 0 : -1}
               onClick={() => setActive(tab.id)}
               onKeyDown={(event) => handleKeys(event, index)}
-              className="shrink-0 border-b border-transparent pb-1 text-lg font-medium whitespace-nowrap text-[#111] transition-colors hover:border-[#111] aria-selected:border-[#111] sm:text-xl"
+              className="-mb-px shrink-0 border-b-2 border-transparent pb-3 text-[0.95rem] font-medium whitespace-nowrap text-[#777] transition-colors hover:text-[#111] aria-selected:border-[#111] aria-selected:text-[#111] sm:text-lg"
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="mx-auto max-w-[1000px] pt-11 pb-6">
+        <div className="mx-auto max-w-[1000px] pt-8 pb-6">
           {/* Every panel stays in the page so search engines read all of it. */}
           <div id="panel-description" role="tabpanel" aria-labelledby="tab-description" hidden={active !== "description"}>
             {details.length > 0 && (
-              <dl className="grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-[60px] sm:gap-y-10">
-                {details.map(({ label, value }) => (
-                  <div key={label} className="border-b border-[#e0e0e0] pb-2 sm:pb-3">
-                    <dt className="mb-2 text-[0.9rem] font-extrabold text-[#111] capitalize sm:mb-4 sm:text-xl">{label}</dt>
-                    <dd className="text-[0.85rem] leading-snug text-[#333] sm:text-[1.15rem]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <>
+                <h2 className="text-xl font-semibold tracking-tight text-[#111]">Product details</h2>
+                {/* A two-column table, like the product details on a shop app. */}
+                <dl className="mt-4 overflow-hidden rounded-xl border border-[#eee6da] text-[0.95rem]">
+                  {details.map(({ label, value }) => (
+                    <div
+                      key={label}
+                      // On a phone the name sits above its value, so a long value (such as the material) keeps the full width.
+                      className="grid gap-1 border-b border-[#f0ece6] px-4 py-3 last:border-b-0 odd:bg-[#faf7f2] sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-4 sm:px-5"
+                    >
+                      <dt className="font-medium text-[#111]">{label}</dt>
+                      <dd className="leading-relaxed text-[#444]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
             )}
-            <div className="mt-10">
+            <h2 className="mt-10 text-xl font-semibold tracking-tight text-[#111]">About this carpet</h2>
+            <div className="mt-2">
               <AdminText text={product.description} />
             </div>
             <p className="mt-3 text-[0.95rem] text-[#666]">
               Handmade pieces vary a little in shade and size. That is the mark of the hand, not a flaw.
             </p>
-            <h3 className="mt-8 text-xl font-semibold tracking-tight text-[#111]">Care</h3>
+            <h2 className="mt-8 text-xl font-semibold tracking-tight text-[#111]">Care</h2>
             <div className="mt-2">
               <AdminText text={purchase.tabs.care || defaultCare} />
             </div>

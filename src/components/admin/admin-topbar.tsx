@@ -5,110 +5,101 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useAdminMode } from "@/components/admin/admin-mode-context";
+import { BackButton } from "@/components/admin/back-button";
 import type { AdminIdentity } from "@/server/auth/admin-session";
 
 const routeTitleMap: Record<string, string> = {
-  "/admin": "Dashboard Overview",
-  "/admin/traffic": "Analytics & Traffic Attribution",
-  "/admin/products": "Handcrafted Rugs Catalog",
-  "/admin/products/new": "Create Handcrafted Rug",
-  "/admin/categories": "Category Classifications",
-  "/admin/inventory": "Warehouse Stock Control",
-  "/admin/orders": "Orders & Fulfillment",
-  "/admin/abandoned": "Abandoned Cart Recovery",
-  "/admin/returns": "Returns & Refund Claims",
-  "/admin/payments": "Payment Gateway Ledger",
-  "/admin/razorpay": "Razorpay Telemetry",
-  "/admin/customers": "Customer CRM Directory",
-  "/admin/support": "Artisan Support Desk",
-  "/admin/enquiries": "Bespoke Rug Enquiries",
-  "/admin/subscribers": "Newsletter Subscribers",
-  "/admin/reviews": "Customer Testimonials",
-  "/admin/preview": "Storefront Live Preview",
-  "/admin/coupons": "Discount Coupons",
-  "/admin/banners": "Storefront Banners",
-  "/admin/email": "Email & SMS Quotas",
-  "/admin/settings": "Global Store Settings",
-  "/admin/team": "Admin Team & Access",
-  "/admin/audit": "System Audit Trail",
+  "/admin": "Dashboard",
+  "/admin/traffic": "Shop stats",
+  "/admin/products": "Products",
+  "/admin/products/new": "New product",
+  "/admin/categories": "Categories",
+  "/admin/inventory": "Inventory",
+  "/admin/orders": "Orders",
+  "/admin/abandoned": "Abandoned carts",
+  "/admin/returns": "Returns",
+  "/admin/payments": "Payments",
+  "/admin/razorpay": "Razorpay",
+  "/admin/customers": "Customers",
+  "/admin/support": "Support desk",
+  "/admin/enquiries": "Enquiries",
+  "/admin/subscribers": "Subscribers",
+  "/admin/reviews": "Reviews",
+  "/admin/preview": "Store preview",
+  "/admin/marketing": "Marketing",
+  "/admin/marketing/sales": "Marketing",
+  "/admin/marketing/coupons": "Marketing",
+  "/admin/marketing/banners": "Marketing",
+  "/admin/email": "Email",
+  "/admin/settings": "Settings",
+  "/admin/team": "Team",
+  "/admin/audit": "Audit log",
 };
 
+/** The page title for `pathname`, also for pages inside a section, such as one order. */
+function titleFor(pathname: string) {
+  if (routeTitleMap[pathname]) return routeTitleMap[pathname];
+  const section = Object.keys(routeTitleMap)
+    .filter((route) => route !== "/admin" && pathname.startsWith(`${route}/`))
+    .sort((a, b) => b.length - a.length)[0];
+  return section ? routeTitleMap[section] : "Admin";
+}
+
+/**
+ * The bar along the top of the admin, in the same light gray as the sidebar and the page: Back, the
+ * page's name, the Normal / Pro switch, a link to the store and the signed-in role.
+ */
 export function AdminTopBar({ admin }: { admin: AdminIdentity }) {
   const pathname = usePathname();
   const { setMode, isPro } = useAdminMode();
 
-  // Find readable page title
-  let activeTitle = "Admin Control";
-  for (const [route, label] of Object.entries(routeTitleMap)) {
-    if (pathname === route) {
-      activeTitle = label;
-      break;
-    }
-  }
-
   return (
-    <header className="sticky top-0 z-30 flex h-14 sm:h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 sm:px-6 lg:px-8 backdrop-blur-md transition-all shadow-2xs">
-      {/* Left: Active route context badge & indicator */}
-      <div className="flex items-center gap-2.5 min-w-0">
-        <div className="flex items-center gap-2">
-          <span className="flex size-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-900 truncate">
-            {activeTitle}
-          </span>
-        </div>
-        <span className="hidden md:inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-500">
-          GHEF Live
-        </span>
+    <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-3 border-b border-gray-200 bg-gray-50/95 px-4 backdrop-blur-md sm:h-16 sm:px-6 lg:px-8">
+      <div className="flex min-w-0 items-center gap-3">
+        {/* Back on every page except the dashboard; opened directly it goes up one level (order -> orders -> dashboard) */}
+        {pathname !== "/admin" && (
+          <BackButton fallbackHref={pathname.split("/").slice(0, -1).join("/") || "/admin"}>Back</BackButton>
+        )}
+        <span className="truncate text-sm font-semibold text-gray-900">{titleFor(pathname)}</span>
       </div>
 
-      {/* Right: Permanent Mode Toggle Button + Live Store & Role */}
-      <div className="flex items-center gap-3 shrink-0">
-        {/* The Toggle Button to switch modes - ALWAYS in the Right Top Bar */}
-        <div className="flex items-center rounded-xl bg-slate-900 p-1 border border-slate-800 shadow-sm">
-          <button
-            type="button"
-            onClick={() => setMode("normal")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              !isPro
-                ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-[1.02]"
-                : "text-slate-400 hover:text-white"
-            }`}
-          >
-            <span className="text-xs">🌿</span>
-            <span>Normal</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode("pro")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              isPro
-                ? "bg-[#bef264] text-slate-950 font-bold shadow-xs scale-[1.02]"
-                : "text-slate-400 hover:text-white"
-            }`}
-          >
-            <span className="text-xs">⚡</span>
-            <span>Pro</span>
-          </button>
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div role="group" aria-label="Menu size" className="hidden items-center rounded-lg bg-gray-200/70 p-0.5 lg:flex">
+          {(
+            [
+              { key: "normal", label: "Normal", active: !isPro },
+              { key: "pro", label: "Pro", active: isPro },
+            ] as const
+          ).map((option) => (
+            <button
+              key={option.key}
+              type="button"
+              aria-pressed={option.active}
+              onClick={() => setMode(option.key)}
+              title={option.key === "normal" ? "Show the daily pages only" : "Show every page"}
+              className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                option.active ? "bg-white text-gray-950 shadow-2xs" : "text-gray-600 hover:text-gray-950"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
 
-        {/* View live store shortcut */}
         <Link
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-slate-950 transition-colors"
+          className="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-200/70 hover:text-gray-950 sm:inline-flex"
         >
-          <span>Store</span>
-          <ExternalLink className="size-3 text-slate-400" />
+          Store
+          <ExternalLink aria-hidden="true" className="size-3.5" />
         </Link>
 
-        {/* Admin Role Badge */}
-        <span className="inline-flex items-center rounded-full bg-[#0B132B] px-2.5 py-1 text-[10px] font-bold text-[#bef264] uppercase tracking-wider shadow-2xs">
+        <span className="hidden rounded-full bg-gray-200/70 px-2.5 py-1 text-xs font-medium text-gray-700 capitalize md:inline-flex">
           {admin.role}
         </span>
       </div>
     </header>
   );
 }
-

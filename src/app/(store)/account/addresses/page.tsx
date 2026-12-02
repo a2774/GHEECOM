@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { AccountNav } from "@/components/store/account-nav";
 import { AddressForm } from "@/components/store/address-form";
+import { BackButton } from "@/components/store/back-button";
 import { DeleteAddressButton } from "@/components/store/delete-address-button";
 import { LoginPrompt } from "@/components/store/login-prompt";
 import { Button } from "@/components/ui/button";
@@ -73,6 +74,7 @@ async function Addresses() {
 export default function AddressesPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
+      <BackButton fallbackHref="/account" />
       <h1 className="text-title font-semibold">Your addresses.</h1>
       <div className="mt-6">
         <AccountNav />

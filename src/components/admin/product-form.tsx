@@ -51,9 +51,9 @@ type UploadingTile = { id: number; name: string; preview: string | null; isVideo
 const uploadLanes = 3;
 
 const inputClass =
-  "h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#bef264] focus:outline-none focus:ring-1 focus:ring-[#bef264]";
+  "h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300";
 const selectClass =
-  "h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs focus:border-[#bef264] focus:outline-none focus:ring-1 focus:ring-[#bef264]";
+  "h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 shadow-2xs focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300";
 
 /**
  * Which button saved the form: "save" keeps the status chosen in the dropdown,
@@ -347,9 +347,9 @@ function ProductFormFields({
     product?.status === "draft" && (/\(Copy\)$/i.test(product.title) || /-copy(-\d+)?$/.test(product.slug));
 
   const publishButtonClass =
-    "h-10 rounded-full bg-[#bef264] px-8 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] transition-all cursor-pointer";
+    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
   const saveButtonClass =
-    "h-10 rounded-full bg-[#0B132B] px-8 text-xs font-bold text-white shadow-xs hover:bg-[#1a233a] transition-all cursor-pointer";
+    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
   const draftButtonClass =
     "h-10 rounded-full border-slate-300 bg-white px-6 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all cursor-pointer";
 
@@ -450,7 +450,7 @@ function ProductFormFields({
                 rows={4}
                 defaultValue={product?.description}
                 placeholder="Describe the weaving technique, knot count, texture feel, and heritage context..."
-                className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-[#bef264] focus:outline-none focus:ring-1 focus:ring-[#bef264]"
+                className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs font-medium text-slate-900 shadow-2xs placeholder:text-slate-400 focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-300"
               />
             </Field>
           </div>
@@ -473,7 +473,7 @@ function ProductFormFields({
                 type="checkbox"
                 name="isFeatured"
                 defaultChecked={product?.isFeatured}
-                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-[#bef264]"
+                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-gray-300"
               />
               <span>Featured Storefront Banner</span>
             </label>
@@ -482,7 +482,7 @@ function ProductFormFields({
                 type="checkbox"
                 name="isBestseller"
                 defaultChecked={product?.isBestseller}
-                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-[#bef264]"
+                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-gray-300"
               />
               <span>Artisan Bestseller Badge</span>
             </label>
@@ -491,7 +491,7 @@ function ProductFormFields({
                 type="checkbox"
                 name="isReadyToDispatch"
                 defaultChecked={product?.isReadyToDispatch}
-                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-[#bef264]"
+                className="size-4 rounded border-slate-300 text-slate-900 focus:ring-gray-300"
               />
               <span>Ready to Dispatch (ships from stock)</span>
             </label>
@@ -523,7 +523,7 @@ function ProductFormFields({
               {ROOMS.map((room) => (
                 <label
                   key={room.slug}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 has-checked:border-slate-900 has-checked:bg-slate-900 has-checked:text-white"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 has-checked:border-[#2f6f57] has-checked:bg-[#e7f3ee] has-checked:text-[#1f4d3c]"
                 >
                   <input
                     type="checkbox"
@@ -558,15 +558,15 @@ function ProductFormFields({
             </p>
           </div>
 
-          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#bef264] px-4 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] active:scale-95 transition-all shrink-0">
+          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2f6f57] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] active:scale-95 transition-all shrink-0">
             {isUploadingMedia ? (
               <>
-                <Loader2 className="size-3.5 animate-spin text-slate-950" />
+                <Loader2 className="size-3.5 animate-spin text-white" />
                 <span>Uploading...</span>
               </>
             ) : (
               <>
-                <UploadCloud className="size-3.5 text-slate-950" />
+                <UploadCloud className="size-3.5 text-white" />
                 <span>+ Upload Images &amp; Videos</span>
               </>
             )}
@@ -620,13 +620,13 @@ function ProductFormFields({
                       : ""
                   } ${
                     media.isPrimary
-                      ? "ring-2 ring-[#bef264] border-transparent"
+                      ? "ring-2 ring-[#2f6f57] border-transparent"
                       : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   {isVideo ? (
-                    <div className="flex size-full items-center justify-center bg-slate-900 text-white">
-                      <Video className="size-8 text-[#bef264]" />
+                    <div className="flex size-full items-center justify-center bg-gray-100 text-gray-500">
+                      <Video className="size-8 text-gray-500" />
                     </div>
                   ) : (
                     <Image
@@ -641,13 +641,13 @@ function ProductFormFields({
 
                   {/* Primary Badge */}
                   {media.isPrimary && (
-                    <span className="absolute left-2 top-2 rounded-full bg-[#bef264] px-2 py-0.5 text-[9px] font-bold text-slate-950 shadow-xs uppercase tracking-wider">
+                    <span className="absolute left-2 top-2 rounded-full bg-gray-200 px-2 py-0.5 text-[9px] font-bold text-slate-950 shadow-xs uppercase tracking-wider">
                       ★ Primary
                     </span>
                   )}
 
                   {/* Hover Controls */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <div className="absolute inset-0 bg-white/70 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center justify-center gap-2">
                     {idx > 0 && (
                       <button
                         type="button"
@@ -676,8 +676,8 @@ function ProductFormFields({
                       title={media.isPrimary ? "Primary cover photo" : "Set as primary"}
                       className={`flex size-8 items-center justify-center rounded-lg shadow-sm transition-colors cursor-pointer ${
                         media.isPrimary
-                          ? "bg-[#bef264] text-slate-950 font-bold"
-                          : "bg-white/80 text-slate-700 hover:bg-[#bef264] hover:text-slate-950"
+                          ? "bg-gray-200 text-slate-950 font-bold"
+                          : "bg-white/80 text-slate-700 hover:bg-gray-200 hover:text-slate-950"
                       }`}
                     >
                       <Star className="size-4 fill-current" />
@@ -713,8 +713,8 @@ function ProductFormFields({
                     className="object-cover opacity-50"
                   />
                 ) : (
-                  <div className="flex size-full items-center justify-center bg-slate-900/80">
-                    <Video className="size-8 text-[#bef264]" />
+                  <div className="flex size-full items-center justify-center bg-gray-100">
+                    <Video className="size-8 text-gray-500" />
                   </div>
                 )}
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-white/40">
@@ -737,7 +737,7 @@ function ProductFormFields({
             <p className="mt-1 text-[11px] text-slate-500 max-w-sm">
               Click anywhere in this box or the button above to upload rug imagery directly to your Cloudinary media library.
             </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#bef264] px-4 py-1.5 text-xs font-bold text-slate-950 shadow-2xs">
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-2xs">
               <UploadCloud className="size-3.5" />
               <span>Choose Files (Max 10MB)</span>
             </span>
@@ -761,7 +761,7 @@ function ProductFormFields({
               <h2 className="text-base font-bold text-slate-950 tracking-tight">
                 Variants, Sizes &amp; Pricing
               </h2>
-              <span className="rounded-full bg-[#bef264]/40 border border-[#bef264] px-2 py-0.5 text-[10px] font-bold text-slate-900">
+              <span className="rounded-full bg-gray-100 border border-gray-300 px-2 py-0.5 text-[10px] font-bold text-slate-900">
                 {rows.length} {rows.length === 1 ? "Option" : "Options"}
               </span>
             </div>
@@ -774,9 +774,9 @@ function ProductFormFields({
           <Button
             type="button"
             onClick={addRow}
-            className="h-9 rounded-full bg-[#0B132B] px-4 text-xs font-semibold text-white shadow-2xs hover:bg-[#1a233a] transition-all cursor-pointer shrink-0"
+            className="h-9 rounded-full bg-[#2f6f57] px-4 text-xs font-semibold text-white shadow-2xs hover:bg-[#265a47] transition-all cursor-pointer shrink-0"
           >
-            <Plus className="size-3.5 mr-1 text-[#bef264]" />
+            <Plus className="size-3.5 mr-1 text-white" />
             <span>Add Variant</span>
           </Button>
         </div>

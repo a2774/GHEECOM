@@ -50,15 +50,15 @@ export function FaqBlock() {
       {/* Plain details/summary: it opens and closes with no script, so the home page ships no accordion library. */}
       <div className="mt-6 flex w-full flex-col">
         {faqs.map(({ question, answer }) => (
-          <details key={question} className="group not-last:border-b">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg py-5 text-left font-heading text-xl font-semibold outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+          <details key={question} className="group border-[#e5dfd6] not-last:border-b">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg py-4 text-left text-[0.95rem] font-medium text-[#111] outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-base [&::-webkit-details-marker]:hidden">
               {question}
               <ChevronDown
                 aria-hidden="true"
-                className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                className="mt-1 size-4 shrink-0 text-[#777] transition-transform group-open:rotate-180"
               />
             </summary>
-            <p className="pb-2.5 text-lg leading-relaxed text-muted-foreground">{answer}</p>
+            <p className="pb-4 text-[0.95rem] leading-relaxed text-[#555]">{answer}</p>
           </details>
         ))}
       </div>

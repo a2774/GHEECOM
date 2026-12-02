@@ -19,7 +19,7 @@ export function ClearFiltersLink({ href = "/products" }: { href?: string }) {
         event.preventDefault();
         filterForm.clear();
       }}
-      className="block text-center text-base underline-offset-4 hover:underline"
+      className="text-sm font-medium text-[#007185] hover:text-[#c7511f] hover:underline"
     >
       Clear all
     </Link>

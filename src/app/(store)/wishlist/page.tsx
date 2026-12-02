@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { BackButton } from "@/components/store/back-button";
 import { LoginPrompt } from "@/components/store/login-prompt";
 import { ProductCard } from "@/components/store/product-card";
 import { WishlistActions } from "@/components/store/wishlist-actions";
@@ -44,6 +45,7 @@ async function Wishlist() {
 export default function WishlistPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
+      <BackButton fallbackHref="/products" />
       <h1 className="text-title font-semibold">Your wishlist.</h1>
       <div className="mt-8">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-muted motion-reduce:animate-none" />}>

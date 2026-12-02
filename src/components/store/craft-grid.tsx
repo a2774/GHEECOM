@@ -39,15 +39,24 @@ export async function CraftGrid() {
     return null;
   }
 
-  const cards: CollectionCard[] = collections.map(({ name, slug, coverId }) => ({
+  const cards: CollectionCard[] = collections.map(({ name, slug, coverId, total }) => ({
     name,
     href: `/products?category=${slug}`,
     coverId,
+    count: total,
   }));
   for (const { name, slug, photo } of pendingCollections(comingSoon, collections)) {
     cards.push({ name, href: `/products?category=${slug}`, photo, badge: "Coming soon" });
   }
   if (cards.length === 0) return null;
 
-  return <CollectionCards id="collections" title="Explore the collections" cards={cards} />;
+  return (
+    <CollectionCards
+      id="collections"
+      title="Shop by collection"
+      subtitle="Every weave, made by hand"
+      href="/products"
+      cards={cards}
+    />
+  );
 }

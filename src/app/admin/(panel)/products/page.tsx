@@ -29,7 +29,7 @@ export default async function AdminProductsPage() {
 
         <Link
           href="/admin/products/new"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#bef264] px-4 py-2 text-xs font-semibold text-slate-950 shadow-xs hover:bg-[#a3e635] transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#2f6f57] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer self-start sm:self-auto"
         >
           <Plus className="size-3.5" />
           <span>New Product</span>
@@ -134,7 +134,7 @@ export default async function AdminProductsPage() {
                     <td className="px-5 py-3.5">
                       <div className="flex flex-wrap gap-1">
                         {product.isFeatured && (
-                          <span className="inline-flex items-center rounded-full bg-[#bef264] px-2 py-0.5 text-[10px] font-bold text-slate-950 shadow-2xs">
+                          <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-slate-950 shadow-2xs">
                             Featured
                           </span>
                         )}

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { BackButton } from "@/components/store/back-button";
 import { RugIllustration, type RugPalette } from "@/components/store/rug-illustration";
 import { siteName } from "@/lib/site";
 import { getStoreSettings } from "@/server/services/settings";
@@ -114,6 +115,7 @@ export default function OurStorePage() {
     >
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-4 pt-32 sm:px-6 lg:px-8 lg:pt-40">
+        <BackButton fallbackHref="/" className="mb-3" />
         <nav aria-label="Breadcrumb" className="text-center text-sm font-light text-[#6b625a]">
           <Link href="/" className="hover:text-[#1f1c19]">
             Home

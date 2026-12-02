@@ -22,13 +22,18 @@ export async function CategoryRails({ count = 20 }: { count?: number }) {
     console.error(`Could not load category rails: ${describeDbError(error)}`);
   }
 
-  return top.map(({ name, slug }) => (
-    <ProductRail
-      key={slug}
-      title={`${name}.`}
-      href={`/products?category=${slug}`}
-      filters={{ category: slug, sort: "bestselling" }}
-      limit={4}
-    />
-  ));
+  // A row with one or two carpets looks unfinished, so only categories that fill a row of four get one.
+  // Every category is still on the page above, in "Explore the collections".
+  return top
+    .filter(({ total }) => total >= 4)
+    .map(({ name, slug }) => (
+      <ProductRail
+        key={slug}
+        title={name}
+        subtitle={`Best selling ${name.toLowerCase()} carpets`}
+        href={`/products?category=${slug}`}
+        filters={{ category: slug, sort: "bestselling" }}
+        limit={4}
+      />
+    ));
 }

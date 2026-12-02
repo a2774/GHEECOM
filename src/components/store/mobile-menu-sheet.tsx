@@ -24,7 +24,9 @@ export function MobileMenuSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="overflow-y-auto">
+      {/* The menu button is at the left of the header, so the menu slides in from the left. */}
+      <SheetContent side="left" className="overflow-y-auto">
+
         <SheetHeader className="p-6">
           <SheetTitle className="text-2xl font-semibold tracking-tight">Menu</SheetTitle>
         </SheetHeader>

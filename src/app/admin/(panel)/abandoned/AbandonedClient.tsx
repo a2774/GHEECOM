@@ -344,7 +344,7 @@ export function AbandonedClient() {
             onClick={() => setFilter(tab.id)}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
               filter === tab.id
-                ? "bg-slate-900 text-white font-semibold shadow-xs"
+                ? "bg-[#e7f3ee] text-[#1f4d3c] ring-1 ring-inset ring-[#2f6f57]/25 font-semibold"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
             }`}
           >
@@ -442,7 +442,7 @@ export function AbandonedClient() {
                         </Badge>
                       )}
                       {cart.status === "recovered" && (
-                        <Badge variant="brand" className="bg-[#bef264] text-slate-950 font-bold">
+                        <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold">
                           ✓ Recovered
                         </Badge>
                       )}

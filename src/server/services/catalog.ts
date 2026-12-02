@@ -2,7 +2,10 @@ import { and, asc, count, desc, eq, exists, gte, ilike, inArray, lte, max, or, s
 
 import { compareSizes, ROOMS } from "@/lib/catalog-taxonomy";
 import { db, withDbRetry } from "@/server/db";
+import { liveSales, nextSaleChange } from "@/lib/sales";
 import { categories, orderItems, productImages, products, productVariants, reviews } from "@/server/db/schema";
+
+import { getSales, salePriceSql } from "./sales";
 
 export const catalogPageSize = 24;
 
@@ -60,6 +63,14 @@ async function categoryIdsFor(slug: string) {
 
 export async function listCatalogProducts(filters: CatalogFilters) {
   return withDbRetry(async () => {
+    // Prices on the store are after any live sale, so the cards, the price filter and the sorting agree.
+    const now = new Date();
+    const [allSales, categoryIds] = await Promise.all([
+      getSales(),
+      filters.category ? categoryIdsFor(filters.category) : Promise.resolve([] as number[]),
+    ]);
+    const sales = liveSales(allSales, now);
+    const saleChangesAt = nextSaleChange(allSales, now)?.toISOString() ?? null;
     const variantFilters = and(
       filters.color ? eq(productVariants.color, filters.color) : undefined,
       filters.size ? eq(productVariants.size, filters.size) : undefined,
@@ -67,7 +78,9 @@ export async function listCatalogProducts(filters: CatalogFilters) {
     const priced = db
       .select({
         productId: productVariants.productId,
-        pricePaise: sql<number>`min(${productVariants.pricePaise})`.mapWith(Number).as("price_paise"),
+        pricePaise: sql<number>`min(${salePriceSql(productVariants.pricePaise, productVariants.productId, sales)})`
+          .mapWith(Number)
+          .as("price_paise"),
         mrpPaise: sql<number>`min(${productVariants.mrpPaise})`.mapWith(Number).as("mrp_paise"),
         stock: sql<number>`sum(${productVariants.stock})`.mapWith(Number).as("total_stock"),
       })
@@ -76,9 +89,8 @@ export async function listCatalogProducts(filters: CatalogFilters) {
       .groupBy(productVariants.productId)
       .as("priced");
 
-    const categoryIds = filters.category ? await categoryIdsFor(filters.category) : [];
     if (filters.category && categoryIds.length === 0) {
-      return { products: [], total: 0, inStockCount: 0, outOfStockCount: 0 };
+      return { products: [], total: 0, inStockCount: 0, outOfStockCount: 0, saleChangesAt };
     }
 
     const term = likeTerm(filters.q);
@@ -193,6 +205,8 @@ export async function listCatalogProducts(filters: CatalogFilters) {
       total,
       inStockCount: availability?.inStock ?? 0,
       outOfStockCount: availability?.outOfStock ?? 0,
+      /** When a sale next starts or ends, so a cached page can refresh its prices then. */
+      saleChangesAt,
     };
   });
 }

@@ -6,7 +6,7 @@ import { describeDbError } from "@/lib/db-error";
 import { sectionTop } from "@/lib/section-spacing";
 import { getStoreSettings } from "@/server/services/settings";
 
-import { SectionHeading } from "./section-heading";
+import { SectionTitleRow } from "./section-heading";
 
 // Throws on failure so a database error is never cached as "no address".
 async function loadStore() {
@@ -36,10 +36,10 @@ export async function VisitUs() {
   return (
     <section id="visit" className="scroll-mt-32">
       <div className={`mx-auto max-w-7xl px-4 ${sectionTop} sm:px-6 lg:px-8`}>
-        <SectionHeading>Come and feel the pile.</SectionHeading>
+        <SectionTitleRow title="Visit our store" subtitle="Come and feel the pile before you choose" />
       </div>
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 pb-10 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:pb-16">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-5 pb-10 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:pb-16">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
           <Image
             src="/images/lifestyle-quiet-corner.jpg"
             alt="Carpets laid out in a calm, sunlit room"
@@ -49,16 +49,18 @@ export async function VisitUs() {
           />
         </div>
         <div>
-          <p className="max-w-md text-xl leading-relaxed text-muted-foreground">
+          <p className="max-w-md text-base leading-relaxed text-[#555]">
             See the colours in daylight and run your hand across the weave before you choose.
           </p>
-          <dl className="mt-10">
+          <dl className="mt-6">
             {details.map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="flex gap-4 border-t border-border py-5">
-                <Icon aria-hidden="true" className="mt-1 size-5 shrink-0" strokeWidth={1.5} />
+              <div key={label} className="flex gap-4 border-t border-[#e5dfd6] py-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f6f1e8]">
+                  <Icon aria-hidden="true" className="size-4 text-[#6b1a1a]" strokeWidth={1.75} />
+                </span>
                 <div>
-                  <dt className="text-base text-muted-foreground">{label}</dt>
-                  <dd className="mt-0.5 text-lg whitespace-pre-line">
+                  <dt className="text-xs font-medium tracking-wide text-[#777] uppercase">{label}</dt>
+                  <dd className="mt-0.5 text-[0.95rem] whitespace-pre-line text-[#111]">
                     {href ? <a href={href} className="underline-offset-4 hover:underline">{value}</a> : value}
                   </dd>
                 </div>
@@ -70,7 +72,7 @@ export async function VisitUs() {
               href={store.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex h-14 items-center rounded-full bg-primary px-8 text-base text-primary-foreground transition-opacity hover:opacity-90"
+              className="mt-5 inline-flex h-12 items-center rounded-lg bg-[#111] px-6 text-sm font-semibold tracking-wide text-white uppercase transition-colors hover:bg-[#333]"
             >
               Get directions
             </a>

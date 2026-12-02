@@ -23,7 +23,7 @@ interface BannerManagerProps {
 }
 
 const fieldClass =
-  "mt-1.5 h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs shadow-2xs focus:border-[#bef264]";
+  "mt-1.5 h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs shadow-2xs focus:border-gray-400";
 
 export function BannerManager({ initialBanners }: BannerManagerProps) {
   const [banners, setBanners] = React.useState<BannerItem[]>(initialBanners);
@@ -162,7 +162,7 @@ export function BannerManager({ initialBanners }: BannerManagerProps) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-9 rounded-full bg-[#bef264] px-6 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] cursor-pointer inline-flex items-center gap-1.5"
+            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer inline-flex items-center gap-1.5"
           >
             {isSubmitting ? (
               <>

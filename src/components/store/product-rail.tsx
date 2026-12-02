@@ -1,20 +1,20 @@
 import { cacheLife, cacheTag } from "next/cache";
-import Link from "next/link";
 
 import { describeDbError } from "@/lib/db-error";
+import { saleCacheLife } from "@/lib/sales";
 import { sectionTop } from "@/lib/section-spacing";
 import { type CatalogFilters, emptyFilters, listCatalogProducts } from "@/server/services/catalog";
 
 import { ProductCard } from "./product-card";
-import { SectionHeading } from "./section-heading";
+import { SectionTitleRow } from "./section-heading";
 
 export function ProductRailSkeleton() {
   return (
     <div className={`mx-auto max-w-7xl px-4 ${sectionTop} sm:px-6 lg:px-8`}>
-      <div className="mx-auto h-10 w-64 animate-pulse rounded bg-muted motion-reduce:animate-none" />
-      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="h-8 w-56 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 lg:grid-cols-4 lg:gap-6">
         {[0, 1, 2, 3].map((item) => (
-          <div key={item} className="aspect-[3/4] animate-pulse bg-muted motion-reduce:animate-none" />
+          <div key={item} className="aspect-[3/4] animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
         ))}
       </div>
     </div>
@@ -22,19 +22,32 @@ export function ProductRailSkeleton() {
 }
 
 // Throws on failure so a database error is never cached as an empty rail.
-async function loadRail(filters: Partial<CatalogFilters>, limit: number, excludeSlug?: string) {
+async function loadRail(
+  filters: Partial<CatalogFilters>,
+  limit: number,
+  excludeSlug?: string,
+  fillWith?: Partial<CatalogFilters>,
+) {
   "use cache";
   cacheTag("products");
-  cacheLife("hours");
 
-  const { products } = await listCatalogProducts(
+  const { products, saleChangesAt } = await listCatalogProducts(
     emptyFilters({ ...filters, limit: limit + (excludeSlug ? 1 : 0) }),
   );
-  return products.filter(({ slug }) => slug !== excludeSlug).slice(0, limit);
+  // Kept an hour, or only until a sale starts or ends when that is sooner, so prices change on time.
+  cacheLife(saleCacheLife(saleChangesAt, new Date()));
+  const picked = products.filter(({ slug }) => slug !== excludeSlug).slice(0, limit);
+  if (!fillWith || picked.length >= limit) return picked;
+
+  // Too few matches (a small category, for example): top the row up from `fillWith`, skipping repeats.
+  const seen = new Set([excludeSlug, ...picked.map(({ slug }) => slug)]);
+  const { products: more } = await listCatalogProducts(emptyFilters({ ...fillWith, limit: limit + seen.size }));
+  return [...picked, ...more.filter(({ slug }) => !seen.has(slug))].slice(0, limit);
 }
 
 /**
- * A titled row of products. Scrolls sideways on phones, four across on desktop.
+ * A titled block of products: two across on phones (like a shop app, rows one under the other),
+ * four across on desktop.
  * Renders nothing when no product matches, so empty collections stay hidden.
  */
 export async function ProductRail({
@@ -45,6 +58,7 @@ export async function ProductRail({
   filters,
   limit = 8,
   excludeSlug,
+  fillWith,
 }: {
   id?: string;
   title: string;
@@ -53,10 +67,12 @@ export async function ProductRail({
   filters: Partial<CatalogFilters>;
   limit?: number;
   excludeSlug?: string;
+  /** Used to fill the row when `filters` finds fewer than `limit` products. */
+  fillWith?: Partial<CatalogFilters>;
 }) {
   let products: Awaited<ReturnType<typeof loadRail>> = [];
   try {
-    products = await loadRail(filters, limit, excludeSlug);
+    products = await loadRail(filters, limit, excludeSlug, fillWith);
   } catch (error) {
     console.error(`Could not load the "${title}" rail: ${describeDbError(error)}`);
   }
@@ -65,22 +81,16 @@ export async function ProductRail({
   return (
     <section id={id} className="scroll-mt-32">
       <div className={`mx-auto max-w-7xl px-4 ${sectionTop} sm:px-6 lg:px-8`}>
-        <SectionHeading>{title}</SectionHeading>
-        {subtitle && <p className="mx-auto mt-3 max-w-xl text-center text-lg text-muted-foreground">{subtitle}</p>}
+        <SectionTitleRow title={title} subtitle={subtitle} href={href} />
       </div>
-      <ul className="no-scrollbar mx-auto mt-6 flex max-w-7xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 sm:scroll-px-6 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-8">
+      {/* A phone shows the first four (two rows of two); "View all" opens the rest. */}
+      <ul className="mx-auto mt-5 grid max-w-7xl grid-cols-2 gap-x-3 gap-y-7 px-4 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8 max-lg:[&>li:nth-child(n+5)]:hidden">
         {products.map((product) => (
-          <li key={product.id} className="w-[72%] shrink-0 snap-start sm:w-[42%] lg:w-auto">
+          <li key={product.id}>
             <ProductCard product={product} />
           </li>
         ))}
       </ul>
-      <div className="mt-5 text-center">
-        {/* The padding makes the tap area 44px high; the negative margin keeps the layout as it was. */}
-        <Link href={href} className="-my-2 inline-block px-3 py-2 text-lg underline underline-offset-4 hover:opacity-70">
-          View all
-        </Link>
-      </div>
     </section>
   );
 }

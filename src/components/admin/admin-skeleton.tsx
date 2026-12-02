@@ -3,9 +3,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 /** Same size as the real top bar, so nothing jumps when the session check finishes. */
 export function AdminTopBarSkeleton() {
   return (
-    <header className="sticky top-0 z-30 flex h-14 sm:h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 sm:px-6 lg:px-8 shadow-2xs">
+    <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-gray-200 bg-gray-50/95 px-4 sm:h-16 sm:px-6 lg:px-8">
       <div className="flex items-center gap-2.5">
-        <Skeleton className="size-2 rounded-full" />
         <Skeleton className="h-4 w-40 rounded" />
       </div>
       <div className="flex items-center gap-3">
@@ -88,33 +87,24 @@ export function AdminPanelSkeleton() {
 
 export function AdminSidebarSkeleton() {
   return (
-    <aside className="hidden h-screen sticky top-0 bg-[#0B132B] text-white lg:flex lg:flex-col lg:w-72 border-r border-slate-800 shrink-0 select-none overflow-hidden z-20">
-      {/* Brand Header */}
-      <div className="shrink-0 p-4 pb-3 border-b border-slate-800">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="h-9 w-9 rounded-xl bg-[#bef264]/20 animate-pulse shrink-0" />
-            <div className="space-y-1.5 min-w-0">
-              <div className="h-4 w-32 bg-white/20 rounded animate-pulse" />
-              <div className="h-2.5 w-20 bg-[#bef264]/30 rounded animate-pulse" />
-            </div>
-          </div>
-          <div className="h-5 w-12 rounded-full bg-white/10 animate-pulse shrink-0" />
+    <aside className="sticky top-0 z-20 hidden h-screen shrink-0 select-none overflow-hidden border-r border-gray-200 bg-gray-50 lg:flex lg:w-72 lg:flex-col">
+      <div className="flex shrink-0 items-center gap-2.5 px-4 pt-5 pb-4">
+        <div className="size-9 shrink-0 animate-pulse rounded-xl bg-gray-200" />
+        <div className="min-w-0 space-y-1.5">
+          <div className="h-4 w-32 animate-pulse rounded bg-gray-200" />
+          <div className="h-3 w-20 animate-pulse rounded bg-gray-200/70" />
         </div>
       </div>
 
-      {/* Nav categories */}
-      <div className="flex-1 p-3 space-y-2 overflow-hidden">
-        <div className="h-3 w-20 bg-white/10 rounded mb-3 animate-pulse" />
-        {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-          <div key={i} className="h-9 rounded-xl bg-white/5 animate-pulse" />
+      <div className="flex-1 space-y-1.5 overflow-hidden px-3">
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <div key={i} className="h-9 animate-pulse rounded-lg bg-gray-200/60" />
         ))}
       </div>
 
-      {/* Footer */}
-      <div className="shrink-0 p-3 border-t border-slate-800 space-y-2">
-        <div className="h-8 rounded-xl bg-white/5 animate-pulse" />
-        <div className="h-10 rounded-xl bg-white/5 animate-pulse" />
+      <div className="shrink-0 space-y-2 border-t border-gray-200 p-3">
+        <div className="h-9 animate-pulse rounded-lg bg-gray-200/60" />
+        <div className="h-11 animate-pulse rounded-lg bg-gray-200/60" />
       </div>
     </aside>
   );

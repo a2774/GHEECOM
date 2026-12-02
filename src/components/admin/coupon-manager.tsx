@@ -210,7 +210,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 key={p.code}
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-[#bef264] hover:bg-[#bef264]/20 hover:text-slate-950 transition-all cursor-pointer"
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-gray-400 hover:bg-gray-100 hover:text-slate-950 transition-all cursor-pointer"
               >
                 {p.label}
               </button>
@@ -230,7 +230,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 onClick={() => setType("percent")}
                 className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "percent"
-                    ? "border-[#0B0F19] bg-[#0B0F19] text-white shadow-xs"
+                    ? "border-[#2f6f57]/40 bg-[#e7f3ee] text-[#1f4d3c]"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -243,7 +243,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 onClick={() => setType("fixed")}
                 className={`flex items-center justify-center gap-2 rounded-xl border p-2.5 text-xs font-semibold transition-all cursor-pointer ${
                   type === "fixed"
-                    ? "border-[#0B0F19] bg-[#0B0F19] text-white shadow-xs"
+                    ? "border-[#2f6f57]/40 bg-[#e7f3ee] text-[#1f4d3c]"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -268,7 +268,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 }}
                 placeholder="e.g. SUMMER2026"
                 disabled={isSubmitting}
-                className="h-10 rounded-xl border-slate-200 bg-white font-mono font-bold uppercase tracking-wider text-xs focus:border-[#bef264]"
+                className="h-10 rounded-xl border-slate-200 bg-white font-mono font-bold uppercase tracking-wider text-xs focus:border-gray-400"
               />
             </div>
 
@@ -291,7 +291,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 }}
                 disabled={isSubmitting}
                 placeholder={type === "percent" ? "15" : "500"}
-                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-[#bef264]"
+                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-gray-400"
               />
             </div>
 
@@ -309,7 +309,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 onChange={(e) => setMinCart(e.target.value)}
                 disabled={isSubmitting}
                 placeholder="0 for no minimum"
-                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-[#bef264]"
+                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-gray-400"
               />
             </div>
 
@@ -327,7 +327,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 onChange={(e) => setMaxUses(e.target.value)}
                 disabled={isSubmitting}
                 placeholder="Unlimited uses"
-                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-[#bef264]"
+                className="h-10 rounded-xl border-slate-200 bg-white font-mono text-xs focus:border-gray-400"
               />
             </div>
 
@@ -342,7 +342,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 value={endsAt}
                 onChange={(e) => setEndsAt(e.target.value)}
                 disabled={isSubmitting}
-                className="h-10 rounded-xl border-slate-200 bg-white text-xs focus:border-[#bef264]"
+                className="h-10 rounded-xl border-slate-200 bg-white text-xs focus:border-gray-400"
               />
             </div>
 
@@ -358,7 +358,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                       {type === "percent" ? `${value || 0}% OFF ORDER` : `₹${value || 0} FLAT OFF`}
                     </span>
                   </div>
-                  <span className="rounded-full bg-[#bef264] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shrink-0">
+                  <span className="rounded-full bg-gray-200 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shrink-0">
                     PREVIEW
                   </span>
                 </div>
@@ -376,7 +376,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-10 rounded-full bg-[#bef264] px-7 text-xs font-bold text-slate-950 shadow-xs hover:bg-[#a3e635] cursor-pointer disabled:opacity-60 inline-flex items-center gap-2"
+              className="h-10 rounded-full bg-[#2f6f57] px-7 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -475,7 +475,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                         )}
                       </button>
 
-                      <span className="inline-flex items-center rounded-full bg-[#bef264] px-2.5 py-0.5 text-[11px] font-bold text-slate-950 shadow-2xs">
+                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-950 shadow-2xs">
                         {coupon.type === "percent"
                           ? `${coupon.value}% OFF`
                           : `${formatPaise(coupon.value)} OFF`}

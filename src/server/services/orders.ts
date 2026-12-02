@@ -1,7 +1,8 @@
 import { randomInt } from "node:crypto";
 
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 
+import { bestSalePrice, liveSales } from "@/lib/sales";
 import { db, withDbRetry } from "@/server/db";
 import {
   addresses,
@@ -19,7 +20,9 @@ import {
 
 import { notifyOwner } from "./notifications";
 import { canCustomerCancel, canTransition, type OrderStatus } from "./order-rules";
+import { withItemImages } from "./order-images";
 import { describeDiscounts, priceCart } from "./pricing";
+import { getSales } from "./sales";
 import { getStoreSettings } from "./settings";
 import { mergeStockChanges, type StockChange } from "./stock-changes";
 
@@ -52,7 +55,9 @@ export async function placeOrder(
   userId: string,
   input: { addressId: number; method: PaymentMethod; idempotencyKey: string },
 ) {
-  const { codEnabled, shippingPaise, offers } = await getStoreSettings();
+  const [{ codEnabled, shippingPaise, offers }, allSales] = await Promise.all([getStoreSettings(), getSales()]);
+  // Read before the transaction; the cart page showed the same sale prices.
+  const sales = liveSales(allSales, new Date());
   if (input.method === "cod" && !codEnabled) {
     throw new OrderError("Cash on delivery is not available.");
   }
@@ -77,9 +82,10 @@ export async function placeOrder(
       const [user] = await tx.select({ email: users.email }).from(users).where(eq(users.id, userId));
       if (!user) throw new OrderError("Log in to continue.");
 
-      const lines = await tx
+      const cartLines = await tx
         .select({
           variantId: productVariants.id,
+          productId: products.id,
           quantity: cartItems.quantity,
           stock: productVariants.stock,
           unitPricePaise: productVariants.pricePaise,
@@ -94,6 +100,11 @@ export async function placeOrder(
         .innerJoin(products, eq(productVariants.productId, products.id))
         .where(eq(cartItems.userId, userId))
         .for("update", { of: productVariants });
+      // Each piece at its price after any live sale, the price the order records and charges.
+      const lines = cartLines.map((line) => ({
+        ...line,
+        unitPricePaise: bestSalePrice(line.unitPricePaise, line.productId, sales).pricePaise,
+      }));
 
       if (lines.length === 0) throw new OrderError("Your cart is empty.");
       for (const line of lines) {
@@ -129,7 +140,9 @@ export async function placeOrder(
           customerEmail: user.email,
           customerPhone: address.phone,
           shippingAddress: formatAddress(address),
-          status: input.method === "cod" ? "confirmed" : "pending",
+          // Every new order starts as Pending. The owner confirms a cash on delivery order by hand; an
+          // online order confirms itself when its payment arrives (markPaymentPaid).
+          status: "pending",
           paymentMethod: input.method === "cod" ? "Cash on delivery" : "Razorpay",
           subtotalPaise: totals.subtotalPaise,
           discountPaise: totals.discountPaise,
@@ -183,7 +196,7 @@ async function clearCart(tx: Transaction, userId: string) {
 async function announceOrder(order: typeof orders.$inferSelect) {
   await notifyOwner({
     subject: `New order ${order.orderNumber}`,
-    text: `${order.customerName} placed order ${order.orderNumber} by ${order.paymentMethod}.`,
+    text: `${order.customerName} placed order ${order.orderNumber} by ${order.paymentMethod}. Open Orders in the admin panel and confirm it.`,
     replyTo: order.customerEmail,
   });
 }
@@ -343,10 +356,24 @@ export async function requestReturn(orderId: number, userId: string, reason: str
   );
 }
 
+/** The customer's orders, newest first, each with its items and their photos (for the thumbnails in the list). */
 export async function listCustomerOrders(userId: string) {
-  return withDbRetry(async () =>
-    db.select().from(orders).where(eq(orders.userId, userId)).orderBy(desc(orders.createdAt)),
-  );
+  return withDbRetry(async () => {
+    const rows = await db.select().from(orders).where(eq(orders.userId, userId)).orderBy(desc(orders.createdAt));
+    if (rows.length === 0) return rows.map((row) => ({ ...row, items: [] as { color: string; imageId: string | null }[] }));
+
+    const items = await withItemImages(
+      await db
+        .select({ orderId: orderItems.orderId, variantId: orderItems.variantId, color: orderItems.color })
+        .from(orderItems)
+        .where(inArray(orderItems.orderId, rows.map((row) => row.id)))
+        .orderBy(asc(orderItems.id)),
+    );
+    return rows.map((row) => ({
+      ...row,
+      items: items.filter((item) => item.orderId === row.id).map(({ color, imageId }) => ({ color, imageId })),
+    }));
+  });
 }
 
 export async function getCustomerOrder(userId: string, orderNumber: string) {
@@ -362,7 +389,7 @@ export async function getCustomerOrder(userId: string, orderNumber: string) {
       .select()
       .from(returnRequests)
       .where(eq(returnRequests.orderId, order.id));
-    return { order, items, returnRequest: returnRequest ?? null };
+    return { order, items: await withItemImages(items), returnRequest: returnRequest ?? null };
   });
 }
 

@@ -55,7 +55,7 @@ export default async function AdminReviewsPage() {
                       <Button
                         type="submit"
                         size="xs"
-                        className="rounded-full bg-[#bef264] px-3.5 py-1 text-xs font-bold text-slate-950 shadow-2xs hover:bg-[#a3e635] cursor-pointer"
+                        className="rounded-full bg-[#2f6f57] px-3.5 py-1 text-xs font-bold text-white shadow-2xs hover:bg-[#265a47] cursor-pointer"
                       >
                         Approve
                       </Button>

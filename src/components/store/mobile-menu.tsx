@@ -33,9 +33,9 @@ export function MobileMenu({ items, columns = [] }: { items: NavLink[]; columns?
           setMounted(true);
           setOpen(true);
         }}
-        className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-white/15 lg:hidden"
+        className="-ml-2 flex size-10 shrink-0 items-center justify-center rounded-lg text-[#111] transition-colors hover:bg-[#f5f3ef] sm:size-11 lg:hidden"
       >
-        <Menu className="size-5" strokeWidth={1.5} />
+        <Menu className="size-6" strokeWidth={1.75} />
       </button>
       {mounted && <MobileMenuSheet open={open} onOpenChange={setOpen} items={items} columns={columns} />}
     </>

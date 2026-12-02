@@ -28,7 +28,7 @@ export function LimitedTextArea({
         defaultValue={defaultValue}
         placeholder={placeholder}
         onChange={(event) => setLength(event.target.value.length)}
-        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed font-normal shadow-2xs focus:border-[#bef264] focus:outline-none"
+        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed font-normal shadow-2xs focus:border-gray-400 focus:outline-none"
       />
       <span
         aria-live="polite"

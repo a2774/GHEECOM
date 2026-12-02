@@ -1,9 +1,12 @@
 import { Poppins } from "next/font/google";
 
-/** The clean geometric face used on product pages, like the reference store. */
+/**
+ * The clean geometric face used on product pages, like the reference store. Each weight is its own
+ * file that the page downloads first, so only the four weights the pages use are listed.
+ */
 export const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
 });
 

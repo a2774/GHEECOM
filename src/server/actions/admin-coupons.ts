@@ -60,7 +60,7 @@ export async function createCoupon(
   // Product pages list live coupons, so refresh them too.
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/coupons");
+  revalidatePath("/admin/marketing/coupons");
   return null;
 }
 
@@ -77,7 +77,7 @@ export async function toggleCoupon(id: number) {
   // Product pages list live coupons, so refresh them too.
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/coupons");
+  revalidatePath("/admin/marketing/coupons");
   return updated;
 }
 
@@ -88,6 +88,6 @@ export async function deleteCoupon(id: number) {
   // Product pages list live coupons, so refresh them too.
   updateTag("storefront");
   updateTag("admin");
-  revalidatePath("/admin/coupons");
+  revalidatePath("/admin/marketing/coupons");
   return { success: true };
 }
