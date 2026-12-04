@@ -3,14 +3,18 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 import { useAdminMode } from "@/components/admin/admin-mode-context";
 import { BackButton } from "@/components/admin/back-button";
+import { NotificationBell } from "@/components/admin/notification-bell";
+import { ensureAdminHint, useAdminFeed } from "@/components/admin/use-admin-feed";
 import type { AdminIdentity } from "@/server/auth/admin-session";
 
 const routeTitleMap: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/traffic": "Shop stats",
+  "/admin/notifications": "Notifications",
   "/admin/products": "Products",
   "/admin/products/new": "New product",
   "/admin/categories": "Categories",
@@ -47,11 +51,15 @@ function titleFor(pathname: string) {
 
 /**
  * The bar along the top of the admin, in the same light gray as the sidebar and the page: Back, the
- * page's name, the Normal / Pro switch, a link to the store and the signed-in role.
+ * page's name, the Normal / Pro switch, the notifications bell, a link to the store and the signed-in role.
  */
 export function AdminTopBar({ admin }: { admin: AdminIdentity }) {
   const pathname = usePathname();
   const { setMode, isPro } = useAdminMode();
+  const { feed } = useAdminFeed();
+
+  // Lets the store's header show the Shop Manager button and the bell in this browser too.
+  useEffect(() => ensureAdminHint(), []);
 
   return (
     <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-3 border-b border-gray-200 bg-gray-50/95 px-4 backdrop-blur-md sm:h-16 sm:px-6 lg:px-8">
@@ -85,6 +93,12 @@ export function AdminTopBar({ admin }: { admin: AdminIdentity }) {
             </button>
           ))}
         </div>
+
+        <NotificationBell
+          notices={feed?.notices ?? []}
+          todo={feed?.todo ?? []}
+          triggerClassName="relative flex size-9 cursor-pointer items-center justify-center rounded-lg text-gray-700 outline-none transition-colors hover:bg-gray-200/70 hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-[#2f6f57]/40 data-[state=open]:bg-gray-200/70"
+        />
 
         <Link
           href="/"

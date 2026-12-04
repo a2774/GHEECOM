@@ -19,8 +19,9 @@ export type RoomSlug = (typeof ROOMS)[number]["slug"];
  * public/images/shop-by-room folder, so it is served by the site itself with no outside host. A
  * room with an entry always shows its card. A room without one would show a real photo of one of
  * its products, and only once a product is tagged with that room.
- * To change a photo, save the new file under a NEW name and change the path here: browsers and the
- * image cache keep an old file of the same name for hours.
+ * To change a photo, save the new file under a NEW name (lowercase letters and hyphens, .jpg) and
+ * change the path here: browsers and the image cache keep an old file of the same name for hours.
+ * Then run `node scripts/make-room-photos.mjs`, which makes the ready-sized copies the cards load.
  */
 export const ROOM_PHOTOS: Partial<Record<RoomSlug, string>> = {
   "living-room": "/images/shop-by-room/living-room.jpg",

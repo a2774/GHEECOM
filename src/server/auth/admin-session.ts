@@ -14,6 +14,10 @@ import { verifyPassword } from "./password";
 import { createSessionMemo } from "./session-memo";
 
 const cookieName = "ghe_admin_session";
+// A readable cookie with no secret in it, set at sign-in: it tells the store's header that an admin
+// uses this browser, so only here does it show the Shop Manager button and ask for the notifications.
+// Signing out removes it. The session cookie itself stays hidden from scripts.
+export const adminHintCookie = "ghe_admin";
 const sessionMs = 8 * 60 * 60 * 1000;
 const attemptWindowMs = 15 * 60 * 1000;
 
@@ -99,16 +103,16 @@ export async function createAdminSession(admin: AdminIdentity) {
     path: "/",
     expires: expiresAt,
   });
+  cookieStore.set(adminHintCookie, "1", {
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    // Kept after the session ends, so the Shop Manager button still leads this browser to the login.
+    maxAge: 365 * 24 * 60 * 60,
+  });
 }
 
-// Reads the session cookie, so it uses a private cache: the result lives only in this
-// admin's browser, which lets admin links prefetch the whole page before the click.
-// On the server it is still checked on every request.
-async function lookupAdmin(): Promise<AdminIdentity | null> {
-  "use cache: private";
-  cacheLife({ stale: 300 });
-  const cookieStore = await cookies();
-  const token = cookieStore.get(cookieName)?.value;
+async function adminFromToken(token: string | undefined): Promise<AdminIdentity | null> {
   if (!token) return null;
 
   const tokenHash = sha256(token).toString("hex");
@@ -128,8 +132,24 @@ async function lookupAdmin(): Promise<AdminIdentity | null> {
   return admin;
 }
 
+// Reads the session cookie, so it uses a private cache: the result lives only in this
+// admin's browser, which lets admin links prefetch the whole page before the click.
+// On the server it is still checked on every request.
+async function lookupAdmin(): Promise<AdminIdentity | null> {
+  "use cache: private";
+  cacheLife({ stale: 300 });
+  const cookieStore = await cookies();
+  return adminFromToken(cookieStore.get(cookieName)?.value);
+}
+
 // The admin layout, sidebar and page all ask for the admin. cache() makes that one lookup per request.
 export const getAdmin = cache(lookupAdmin);
+
+/** The signed-in admin for a route handler (an API request), read fresh from the session cookie. */
+export async function getAdminForRequest() {
+  const cookieStore = await cookies();
+  return adminFromToken(cookieStore.get(cookieName)?.value);
+}
 
 export async function requireAdmin(required: AdminRole = "staff") {
   const admin = await getAdmin();
@@ -173,4 +193,5 @@ export async function destroyAdminSession() {
     await withDbRetry(async () => db.delete(adminSessions).where(eq(adminSessions.tokenHash, tokenHash)));
   }
   cookieStore.delete(cookieName);
+  cookieStore.delete(adminHintCookie);
 }

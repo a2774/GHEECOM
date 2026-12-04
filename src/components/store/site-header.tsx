@@ -12,6 +12,7 @@ import { HeaderShell } from "./header-shell";
 import { MobileMenu } from "./mobile-menu";
 import { MobileSearch } from "./mobile-search";
 import { OfferTicker } from "./offer-ticker";
+import { ShopManagerSlot } from "./shop-manager-slot";
 import { ShopMenu } from "./shop-menu";
 import { SiteSearch } from "./site-search";
 
@@ -39,7 +40,8 @@ async function loadColumns() {
 
 /**
  * The white header row, like a shop app: the menu button (phones), the logo, the main links, the search
- * box (wide screens; a search icon elsewhere), then account, wishlist and cart.
+ * box (wide screens; a search icon elsewhere), then account, wishlist and cart. When the shop's owner
+ * or team is signed in, the notifications bell and the Shop Manager button come before Account.
  */
 function HeaderRow({ columns }: { columns: NavColumn[] }) {
   return (
@@ -79,6 +81,7 @@ function HeaderRow({ columns }: { columns: NavColumn[] }) {
 
       <div className="flex shrink-0 items-center sm:gap-0.5 xl:ml-3 xl:gap-1">
         <MobileSearch buttonClass={headerIconClass} />
+        <ShopManagerSlot />
         <AccountButton />
         <HeaderLinks />
       </div>
