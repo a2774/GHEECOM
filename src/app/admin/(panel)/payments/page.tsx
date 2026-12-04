@@ -15,7 +15,7 @@ export default async function AdminPaymentsPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Payment Transactions
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -60,7 +60,7 @@ export default async function AdminPaymentsPage() {
                   </td>
                   <td className="px-5 py-3.5">
                     <span
-                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         row.status === "paid"
                           ? "bg-gray-200 text-slate-950 shadow-2xs"
                           : "bg-slate-100 text-slate-700 border border-slate-200"

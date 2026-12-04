@@ -121,7 +121,7 @@ export function EmailClient() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-medium tracking-tight text-slate-950">
             Email Delivery &amp; Quotas
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -145,10 +145,10 @@ export function EmailClient() {
             <Flame className="size-4 text-amber-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">
+            <span className="text-2xl font-medium text-slate-950">
               {dailyUsed} / {dailyLimit}
             </span>
-            <span className="text-xs font-bold text-amber-600">84%</span>
+            <span className="text-xs font-semibold text-amber-600">84%</span>
           </div>
           <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
             <div
@@ -165,7 +165,7 @@ export function EmailClient() {
             <Zap className="size-4 text-blue-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">
+            <span className="text-2xl font-medium text-slate-950">
               {monthlyUsed.toLocaleString()}
             </span>
             <span className="text-xs text-slate-400">/ {monthlyLimit.toLocaleString()}</span>
@@ -185,7 +185,7 @@ export function EmailClient() {
             <ShieldCheck className="size-4 text-emerald-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-base font-bold text-emerald-700">DKIM / SPF Verified</span>
+            <span className="text-base font-semibold text-emerald-700">DKIM / SPF Verified</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1 text-[10px] font-mono">
             <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700 border border-emerald-200">
@@ -207,7 +207,7 @@ export function EmailClient() {
             <Sparkles className="size-4 text-violet-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">68.4%</span>
+            <span className="text-2xl font-medium text-slate-950">68.4%</span>
             <span className="text-xs font-semibold text-emerald-600">Above Avg</span>
           </div>
           <p className="mt-2 text-[11px] text-slate-400">Industry benchmark: 38%</p>
@@ -218,7 +218,7 @@ export function EmailClient() {
       <Card className="p-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
           <div>
-            <h2 className="text-base font-bold text-slate-900">Send Diagnostic Test Email</h2>
+            <h2 className="text-base font-semibold text-slate-900">Send Diagnostic Test Email</h2>
             <p className="text-xs text-slate-500">
               Dispatch a real-time transactional test email to verify SMTP and Resend API routing.
             </p>
@@ -265,7 +265,7 @@ export function EmailClient() {
       <Card className="overflow-hidden">
         <div className="border-b border-slate-200 bg-slate-50 p-4 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Recent Transactional Outbox Logs</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Recent Transactional Outbox Logs</h2>
             <p className="text-xs text-slate-500">Orders, loom notifications, and recovery vouchers</p>
           </div>
           <Button
@@ -297,7 +297,7 @@ export function EmailClient() {
             <tbody className="divide-y divide-slate-100">
               {logs.map((log) => (
                 <tr key={log.id} className="hover:bg-slate-50/70 transition-colors">
-                  <td className="p-4 font-mono font-bold text-slate-700">{log.id}</td>
+                  <td className="p-4 font-mono font-semibold text-slate-700">{log.id}</td>
                   <td className="p-4 font-mono font-medium text-slate-900">{log.recipient}</td>
                   <td className="p-4 font-medium text-slate-800 max-w-sm truncate">{log.subject}</td>
                   <td className="p-4">
@@ -317,7 +317,7 @@ export function EmailClient() {
                       </span>
                     )}
                     {log.status === "clicked" && (
-                      <span className="inline-flex items-center gap-1 font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded text-[11px]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-violet-700 bg-violet-50 px-2 py-0.5 rounded text-[11px]">
                         ★ Link Clicked
                       </span>
                     )}

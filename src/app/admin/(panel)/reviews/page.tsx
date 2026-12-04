@@ -14,7 +14,7 @@ export default async function AdminReviewsPage() {
   return (
     <div className="max-w-3xl space-y-6 pb-12">
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Product Reviews & Feedback
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -38,7 +38,7 @@ export default async function AdminReviewsPage() {
               <li key={review.id} className="p-4 text-xs transition-colors hover:bg-slate-50/60">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-slate-900">{review.product}</span>
-                  <div className="flex items-center gap-1 text-amber-500 font-bold">
+                  <div className="flex items-center gap-1 text-amber-500 font-semibold">
                     <Star className="size-3.5 fill-amber-400 text-amber-400" />
                     <span>{review.rating}/5</span>
                   </div>
@@ -55,7 +55,7 @@ export default async function AdminReviewsPage() {
                       <Button
                         type="submit"
                         size="xs"
-                        className="rounded-full bg-[#2f6f57] px-3.5 py-1 text-xs font-bold text-white shadow-2xs hover:bg-[#265a47] cursor-pointer"
+                        className="rounded-full bg-[#2f6f57] px-3.5 py-1 text-xs font-semibold text-white shadow-2xs hover:bg-[#265a47] cursor-pointer"
                       >
                         Approve
                       </Button>

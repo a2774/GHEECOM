@@ -149,7 +149,7 @@ function NavCount({ count }: { count: number }) {
 /** The same number as a small round badge on the icon, when the sidebar is minimised. */
 function IconCount({ count }: { count: number }) {
   return (
-    <span className="absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full bg-red-50 px-1 text-[10px] leading-4 font-bold text-red-700 ring-1 ring-red-200">
+    <span className="absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full bg-red-50 px-1 text-[10px] leading-4 font-semibold text-red-700 ring-1 ring-red-200">
       {countText(count)}
       <span className="sr-only"> orders not shipped yet</span>
     </span>
@@ -330,7 +330,7 @@ export function AdminNav({
             <Boxes className="size-5" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-base font-bold tracking-tight text-gray-950">Ganga Handmade</span>
+            <span className="block truncate text-base font-semibold tracking-tight text-gray-950">Ganga Handmade</span>
             <span className="block text-[13px] text-gray-500">Shop manager</span>
           </span>
         </Link>

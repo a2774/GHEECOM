@@ -65,7 +65,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
     <div className="space-y-6">
       {/* Add Category Form */}
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-        <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
           <FolderPlus className="size-4 text-slate-700" />
           <span>Add New Category</span>
         </h2>
@@ -105,7 +105,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-9 rounded-full bg-[#2f6f57] px-5 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
+              className="h-9 rounded-full bg-[#2f6f57] px-5 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-1.5"
             >
               {isSubmitting ? (
                 <>

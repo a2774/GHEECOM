@@ -249,7 +249,7 @@ export function AbandonedClient() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-medium tracking-tight text-slate-950">
             Abandoned Checkouts &amp; Carts
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -281,7 +281,7 @@ export function AbandonedClient() {
             <ShoppingBag className="size-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">{totalAbandoned}</span>
+            <span className="text-2xl font-medium text-slate-950">{totalAbandoned}</span>
             <span className="text-xs text-slate-400">past 7 days</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Visitors who paused at payment</p>
@@ -293,7 +293,7 @@ export function AbandonedClient() {
             <AlertCircle className="size-4 text-amber-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-amber-600">
+            <span className="text-2xl font-medium text-amber-600">
               {formatRupees(potentialRecoverable)}
             </span>
           </div>
@@ -306,7 +306,7 @@ export function AbandonedClient() {
             <TrendingUp className="size-4 text-emerald-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-600">
+            <span className="text-2xl font-medium text-emerald-600">
               {formatRupees(totalRecovered)}
             </span>
             <span className="text-xs text-slate-400">({recoveredCount} carts)</span>
@@ -320,7 +320,7 @@ export function AbandonedClient() {
             <Sparkles className="size-4 text-blue-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">28.4%</span>
+            <span className="text-2xl font-medium text-slate-950">28.4%</span>
             <span className="text-xs font-semibold text-emerald-600">+4.2%</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Industry benchmark: 18%</p>
@@ -386,7 +386,7 @@ export function AbandonedClient() {
                   <tr key={cart.id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="p-4 align-top">
                       <div>
-                        <p className="font-bold text-slate-900 text-sm">{cart.name}</p>
+                        <p className="font-semibold text-slate-900 text-sm">{cart.name}</p>
                         <p className="font-mono text-slate-500">{cart.email}</p>
                         <p className="text-[11px] text-slate-400">{cart.phone}</p>
                         <span className="mt-1 inline-block text-[10px] text-slate-400">
@@ -413,7 +413,7 @@ export function AbandonedClient() {
                     </td>
 
                     <td className="p-4 align-top text-right">
-                      <p className="text-sm font-bold font-mono text-slate-900">
+                      <p className="text-sm font-semibold font-mono text-slate-900">
                         {formatRupees(cart.totalPrice)}
                       </p>
                       {cart.discountOffered && (
@@ -442,7 +442,7 @@ export function AbandonedClient() {
                         </Badge>
                       )}
                       {cart.status === "recovered" && (
-                        <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold">
+                        <Badge variant="brand" className="bg-gray-200 text-slate-950 font-semibold">
                           ✓ Recovered
                         </Badge>
                       )}

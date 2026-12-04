@@ -17,7 +17,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   return (
     <div className="space-y-8 pb-12">
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           {result.product.title}
         </h1>
         <p className="mt-1 text-sm text-slate-500">

@@ -14,7 +14,7 @@ export default async function AdminReturnsPage() {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Returns & Exchanges
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -40,7 +40,7 @@ export default async function AdminReturnsPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/admin/orders/${row.orderId}`}
-                      className="font-mono font-bold text-slate-950 hover:underline"
+                      className="font-mono font-semibold text-slate-950 hover:underline"
                     >
                       {row.orderNumber}
                     </Link>

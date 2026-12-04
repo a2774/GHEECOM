@@ -18,11 +18,11 @@ export function BrandStory() {
           />
         </div>
         <div>
-          <h2 className="text-title font-semibold text-balance">Made slowly, on purpose.</h2>
+          <h2 className="text-title font-medium text-balance">Made slowly, on purpose</h2>
           <dl className="mt-10">
             {principles.map(({ title, body }) => (
               <div key={title} className="border-t border-border py-5">
-                <dt className="font-heading text-2xl font-semibold tracking-tight">{title}</dt>
+                <dt className="font-heading text-2xl font-medium tracking-tight">{title}</dt>
                 <dd className="mt-1 text-lg text-muted-foreground">{body}</dd>
               </div>
             ))}

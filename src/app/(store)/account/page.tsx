@@ -39,13 +39,13 @@ async function Account() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
       <section className="rounded-3xl bg-muted p-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Profile</h2>
+        <h2 className="text-2xl font-medium tracking-tight">Profile</h2>
         <div className="mt-5">
           <ProfileForm name={user.name ?? ""} phone={user.phone ?? ""} />
         </div>
       </section>
       <section className="rounded-3xl bg-muted p-6 text-lg lg:self-start">
-        <h2 className="text-2xl font-semibold tracking-tight">Verification</h2>
+        <h2 className="text-2xl font-medium tracking-tight">Verification</h2>
         <dl className="mt-4 space-y-3">
           <div>
             <dt className="text-base text-muted-foreground">{user.email}</dt>
@@ -70,7 +70,7 @@ export default function AccountPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
       <BackButton fallbackHref="/" />
-      <h1 className="text-title font-semibold">Your account.</h1>
+      <h1 className="text-title font-medium">Your account</h1>
       <div className="mt-6">
         <AccountNav />
       </div>

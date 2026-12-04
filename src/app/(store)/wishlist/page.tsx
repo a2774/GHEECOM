@@ -22,7 +22,7 @@ async function Wishlist() {
   if (items.length === 0) {
     return (
       <div className="rounded-3xl bg-muted p-10 text-center">
-        <p className="font-heading text-2xl font-semibold tracking-tight">Your wishlist is empty.</p>
+        <p className="font-heading text-2xl font-medium tracking-tight">Your wishlist is empty.</p>
         <Link href="/products" className="mt-2 inline-block text-lg underline underline-offset-4">
           Browse products
         </Link>
@@ -46,7 +46,7 @@ export default function WishlistPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
       <BackButton fallbackHref="/products" />
-      <h1 className="text-title font-semibold">Your wishlist.</h1>
+      <h1 className="text-title font-medium">Your wishlist</h1>
       <div className="mt-8">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-muted motion-reduce:animate-none" />}>
           <Wishlist />

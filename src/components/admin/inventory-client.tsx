@@ -99,10 +99,10 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+            <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
               Warehouse Inventory
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 border border-gray-300 px-2.5 py-0.5 text-[11px] font-bold text-slate-950">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 border border-gray-300 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950">
               <Boxes className="size-3.5" />
               Live Stocks
             </span>
@@ -137,7 +137,7 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total Variants
           </div>
-          <div className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+          <div className="mt-2 text-3xl font-medium tracking-tight text-slate-950">
             {stats.totalVariants}
           </div>
           <p className="mt-1 text-xs text-slate-400">Unique size & color combinations</p>
@@ -147,7 +147,7 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Total On-Hand Rugs
           </div>
-          <div className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+          <div className="mt-2 text-3xl font-medium tracking-tight text-slate-950">
             {stats.totalUnits.toLocaleString("en-IN")}
           </div>
           <p className="mt-1 text-xs text-slate-400">Physical pieces stored in warehouse</p>
@@ -157,12 +157,12 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <span>Low Stock</span>
             {stats.lowCount > 0 && (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
                 Action Required
               </span>
             )}
           </div>
-          <div className="mt-2 text-3xl font-bold tracking-tight text-slate-950 flex items-center gap-2">
+          <div className="mt-2 text-3xl font-medium tracking-tight text-slate-950 flex items-center gap-2">
             <span>{stats.lowCount}</span>
             {stats.lowCount > 0 && <span className="size-2 rounded-full bg-amber-500" />}
           </div>
@@ -173,12 +173,12 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider">
             <span>Out of Stock</span>
             {stats.outCount > 0 && (
-              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
                 Outage
               </span>
             )}
           </div>
-          <div className="mt-2 text-3xl font-bold tracking-tight text-slate-950 flex items-center gap-2">
+          <div className="mt-2 text-3xl font-medium tracking-tight text-slate-950 flex items-center gap-2">
             <span>{stats.outCount}</span>
             {stats.outCount > 0 && <span className="size-2 rounded-full bg-rose-500" />}
           </div>
@@ -278,15 +278,15 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
                     </td>
                     <td className="px-5 py-3.5">
                       {isOut ? (
-                        <span className="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                        <span className="inline-flex items-center rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
                           Out of Stock
                         </span>
                       ) : isLow ? (
-                        <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-700">
+                        <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                           Low: {row.stock} left
                         </span>
                       ) : (
-                        <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                        <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                           {row.stock} in stock
                         </span>
                       )}
@@ -299,11 +299,11 @@ export function InventoryClient({ initialRows }: { initialRows: InventoryVariant
                           min="0"
                           defaultValue={row.stock}
                           aria-label={`Stock for ${row.title}`}
-                          className="h-8 w-20 rounded-xl border border-slate-200 bg-white text-center font-mono text-xs font-bold text-slate-900 shadow-2xs focus:border-gray-400"
+                          className="h-8 w-20 rounded-xl border border-slate-200 bg-white text-center font-mono text-xs font-semibold text-slate-900 shadow-2xs focus:border-gray-400"
                         />
                         <Button
                           type="submit"
-                          className="h-8 rounded-full bg-[#2f6f57] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
+                          className="h-8 rounded-full bg-[#2f6f57] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
                         >
                           Save
                         </Button>

@@ -28,7 +28,7 @@ export default async function AdminNotificationsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">Notifications</h1>
+        <h1 className="text-2xl font-medium tracking-tight text-gray-950 sm:text-3xl">Notifications</h1>
         <p className="mt-1 text-sm text-gray-500">
           New orders, cancellations, returns, enquiries, reviews and sign-ups from the last 30 days, newest first.
         </p>

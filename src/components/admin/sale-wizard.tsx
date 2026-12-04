@@ -148,7 +148,7 @@ export function SaleWizard({ today, takenNames, products }: { today: string; tak
           <Tag aria-hidden="true" className="size-5" />
         </span>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-gray-950 sm:text-2xl">Set up a sale</h2>
+          <h2 className="text-xl font-medium tracking-tight text-gray-950 sm:text-2xl">Set up a sale</h2>
           <p className="text-sm text-gray-500">Step {step} of 3</p>
         </div>
       </div>

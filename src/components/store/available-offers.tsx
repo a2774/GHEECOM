@@ -51,7 +51,7 @@ function CouponCode({ code }: { code: string }) {
       type="button"
       onClick={copy}
       aria-label={copied ? `Copied ${code}` : `Copy code ${code}`}
-      className="inline-flex items-center gap-1.5 rounded-[4px] border border-dashed border-[#b8a06a] bg-[#fffaf0] px-1.5 py-0.5 text-xs font-bold tracking-wider text-[#2b2622] transition-colors hover:bg-[#fdf1d6]"
+      className="inline-flex items-center gap-1.5 rounded-[4px] border border-dashed border-[#b8a06a] bg-[#fffaf0] px-1.5 py-0.5 text-xs font-semibold tracking-wider text-[#2b2622] transition-colors hover:bg-[#fdf1d6]"
     >
       {code}
       {copied ? <Check className="size-3 text-[#18733c]" /> : <Copy className="size-3 text-[#8a7a5c]" />}
@@ -97,7 +97,7 @@ export function AvailableOffers({ offers }: { offers: OfferCard[] }) {
                 )}
               </p>
             </div>
-            <span className="shrink-0 rounded-[4px] bg-[#6b1a1a] px-2 py-1 text-[0.7rem] font-bold whitespace-nowrap text-white">
+            <span className="shrink-0 rounded-[4px] bg-[#6b1a1a] px-2 py-1 text-[0.7rem] font-semibold whitespace-nowrap text-white">
               {offer.badge ?? `${offer.percent ?? 0}% OFF`}
             </span>
           </li>

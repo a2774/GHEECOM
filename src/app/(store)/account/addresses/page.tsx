@@ -62,7 +62,7 @@ async function Addresses() {
         ))}
       </ul>
       <section className="rounded-3xl bg-muted p-5 lg:self-start">
-        <h2 className="text-2xl font-semibold tracking-tight">Add an address</h2>
+        <h2 className="text-2xl font-medium tracking-tight">Add an address</h2>
         <div className="mt-4">
           <AddressForm />
         </div>
@@ -75,7 +75,7 @@ export default function AddressesPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
       <BackButton fallbackHref="/account" />
-      <h1 className="text-title font-semibold">Your addresses.</h1>
+      <h1 className="text-title font-medium">Your addresses</h1>
       <div className="mt-6">
         <AccountNav />
       </div>

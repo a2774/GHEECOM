@@ -13,14 +13,14 @@ export default function AdminLoginPage() {
       <Link href="/" className="flex items-center gap-2.5 self-start">
         <Image src="/brand-symbol.svg" alt="" width={36} height={36} className="size-9" priority />
         <span>
-          <span className="block text-[15px] font-bold tracking-tight text-gray-950">Ganga Handmade</span>
+          <span className="block text-[15px] font-semibold tracking-tight text-gray-950">Ganga Handmade</span>
           <span className="block text-xs text-gray-500">Shop manager</span>
         </span>
       </Link>
 
       <div className="flex flex-1 items-center justify-center py-12">
         <div className="w-full max-w-sm">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-950">Welcome back</h1>
+          <h1 className="text-3xl font-medium tracking-tight text-gray-950">Welcome back</h1>
           <p className="mt-2 text-[15px] text-gray-500">Sign in to manage your orders, products and stock.</p>
 
           <LoginForm />

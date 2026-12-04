@@ -23,7 +23,7 @@ export default async function AdminEnquiriesPage({
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
             Custom Enquiries
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -103,7 +103,7 @@ export default async function AdminEnquiriesPage({
                     </td>
                     <td className="px-5 py-3.5 whitespace-nowrap">
                       {isNew ? (
-                        <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-bold text-slate-950 shadow-2xs">
+                        <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-semibold text-slate-950 shadow-2xs">
                           New
                         </span>
                       ) : row.status === "contacted" ? (

@@ -30,7 +30,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     <div className="space-y-6 pb-12">
       {/* Header */}
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Orders & Fulfillment
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -59,7 +59,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         ].map((stat) => (
           <div key={stat.label} className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-2xs">
             <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">{stat.label}</dt>
-            <dd className="mt-1 text-xl font-bold text-slate-950">{stat.value}</dd>
+            <dd className="mt-1 text-xl font-medium text-slate-950">{stat.value}</dd>
           </div>
         ))}
       </dl>

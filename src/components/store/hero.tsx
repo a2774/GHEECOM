@@ -43,7 +43,7 @@ export function Hero() {
             Handmade in Bhadohi, India
           </p>
           {/* The headline is the biggest text on the page, so it is shown at once, with no fade-in. */}
-          <h1 className="mt-4 text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">A softer way to live.</h1>
+          <h1 className="mt-4 text-3xl leading-tight font-medium sm:text-4xl lg:text-5xl">A softer way to live</h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
             Hand-knotted and hand-tufted carpets, woven by artisans and delivered to your door.
           </p>

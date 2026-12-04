@@ -294,7 +294,7 @@ export function MarketingOffersForm({
                     <p className="text-sm font-medium text-gray-900">{card.title}</p>
                     <p className="text-xs text-gray-500">{card.detail}</p>
                   </div>
-                  <span className="shrink-0 rounded-md bg-[#e7f3ee] px-2 py-0.5 text-[11px] font-bold text-[#1f4d3c]">{card.badge}</span>
+                  <span className="shrink-0 rounded-md bg-[#e7f3ee] px-2 py-0.5 text-[11px] font-semibold text-[#1f4d3c]">{card.badge}</span>
                 </li>
               ))}
             </ul>

@@ -15,7 +15,7 @@ export default async function AdminSubscribersPage() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
             Newsletter Subscribers
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -24,7 +24,7 @@ export default async function AdminSubscribersPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-3 py-1 text-xs font-bold text-slate-950 shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-slate-950 shadow-2xs">
             <Mail className="size-3.5" />
             {rows.length} Active Leads
           </span>

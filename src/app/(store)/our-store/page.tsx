@@ -123,7 +123,7 @@ export default function OurStorePage() {
           <span aria-hidden="true"> / </span>
           <span className="text-[#1f1c19]">Our Store</span>
         </nav>
-        <h1 className="mt-4 text-center text-4xl font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl">
+        <h1 className="mt-4 text-center text-2xl font-medium tracking-tight text-balance sm:text-3xl">
           Woven in Bhadohi
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg font-light text-[#5c544c]">
@@ -145,7 +145,7 @@ export default function OurStorePage() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">Our Story</h2>
+            <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">Our Story</h2>
             <div className="mt-6 space-y-5 text-[1.05rem] leading-relaxed font-light text-[#5c544c]">
               <p>
                 {siteName} began in Bhadohi, the town known across the world as the carpet city of India.
@@ -183,7 +183,7 @@ export default function OurStorePage() {
       {/* From loom to living room */}
       <section className="bg-[#faf7f2]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <h2 className="text-center text-3xl font-medium tracking-tight sm:text-4xl">From Loom to Living Room</h2>
+          <h2 className="text-center text-2xl font-medium tracking-tight sm:text-3xl">From Loom to Living Room</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-lg font-light text-[#5c544c]">
             Four steps, all done by hand, in our workshop in Bhadohi.
           </p>
@@ -207,7 +207,7 @@ export default function OurStorePage() {
       {/* Heritage */}
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-28">
         <p className="text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">The carpet city of India</p>
-        <h2 className="mt-3 text-3xl font-medium tracking-tight text-balance sm:text-4xl">
+        <h2 className="mt-3 text-2xl font-medium tracking-tight text-balance sm:text-3xl">
           Four centuries of weaving in Bhadohi
         </h2>
         <div className="mt-6 space-y-5 text-[1.05rem] leading-relaxed font-light text-[#5c544c]">
@@ -226,7 +226,7 @@ export default function OurStorePage() {
       {/* What we make */}
       <section className="border-t border-[#ece6dc]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <h2 className="text-center text-3xl font-medium tracking-tight sm:text-4xl">What We Make</h2>
+          <h2 className="text-center text-2xl font-medium tracking-tight sm:text-3xl">What We Make</h2>
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {crafts.map(({ name, slug, palette, medallion }) => (
               <Link key={slug} href={`/products?category=${slug}`} className="group block">
@@ -248,7 +248,7 @@ export default function OurStorePage() {
       {/* Why us */}
       <section className="bg-[#faf7f2]">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <h2 className="text-center text-3xl font-medium tracking-tight sm:text-4xl">Why {siteName}</h2>
+          <h2 className="text-center text-2xl font-medium tracking-tight sm:text-3xl">Why {siteName}</h2>
           <Suspense fallback={<div className="mt-12 h-48" />}>
             <WhyUs />
           </Suspense>

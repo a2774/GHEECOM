@@ -20,7 +20,7 @@ export function MobileAdminNav({ admin, ordersToProcess }: { admin: AdminIdentit
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#2f6f57] text-white">
             <Boxes className="size-4" />
           </span>
-          <span className="truncate text-sm font-bold tracking-tight text-gray-950">Ganga Handmade</span>
+          <span className="truncate text-sm font-semibold tracking-tight text-gray-950">Ganga Handmade</span>
         </Link>
 
         <div className="flex items-center gap-2">

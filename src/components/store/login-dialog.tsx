@@ -129,7 +129,7 @@ export function LoginDialog({
         className={`max-h-[92svh] gap-0 overflow-y-auto rounded-2xl bg-white p-6 text-[#111] sm:max-w-[420px] sm:p-7 ${poppinsClass}`}
       >
         <Image src="/brand-symbol.svg" alt="" width={40} height={40} className="size-10" />
-        <DialogTitle className="mt-4 text-xl font-semibold text-[#111]">{copy[mode].title}</DialogTitle>
+        <DialogTitle className="mt-4 text-xl font-medium text-[#111]">{copy[mode].title}</DialogTitle>
         <DialogDescription className="mt-1 text-sm text-[#666]">{copy[mode].note}</DialogDescription>
 
         {mode === "forgot" ? (

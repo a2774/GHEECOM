@@ -81,7 +81,7 @@ export function DownloadLabelButton({
         type="button"
         onClick={download}
         disabled={state === "working"}
-        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#2f6f57] px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#265a47] focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:outline-none disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#2f6f57] px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#265a47] focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:outline-none disabled:cursor-wait disabled:opacity-70"
       >
         {state === "working" ? (
           <Loader2 aria-hidden="true" className="size-4 animate-spin" />

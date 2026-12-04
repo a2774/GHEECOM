@@ -19,7 +19,7 @@ export default async function AdminProductsPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
             Products
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -134,7 +134,7 @@ export default async function AdminProductsPage() {
                     <td className="px-5 py-3.5">
                       <div className="flex flex-wrap gap-1">
                         {product.isFeatured && (
-                          <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-slate-950 shadow-2xs">
+                          <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-semibold text-slate-950 shadow-2xs">
                             Featured
                           </span>
                         )}

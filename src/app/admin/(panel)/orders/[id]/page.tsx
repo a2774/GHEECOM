@@ -38,7 +38,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
     <div className="max-w-4xl space-y-6 pb-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 font-mono">
+          <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950 font-mono">
             {order.orderNumber}
           </h1>
           <p className="mt-1 text-sm text-slate-500">Placed on {formatDateTime(order.createdAt)}</p>
@@ -75,7 +75,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
       <div className="grid gap-4 md:grid-cols-2">
         {/* Customer Card */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Customer & Shipping</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">Customer & Shipping</h2>
           <div className="mt-3 space-y-1">
             <p className="text-sm font-semibold text-slate-900">{order.customerName}</p>
             <p className="text-xs font-mono text-slate-500">{order.customerEmail}</p>
@@ -90,7 +90,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
         {/* Items Card */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Ordered Items</h2>
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">Ordered Items</h2>
           <ul className="mt-3 divide-y divide-slate-100 text-xs">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 py-2.5">
@@ -124,7 +124,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
               <span>{order.shippingPaise === 0 ? "Free" : formatPaise(order.shippingPaise)}</span>
             </div>
           </div>
-          <div className="mt-3 flex justify-between border-t border-slate-200 pt-3 text-sm font-bold text-slate-950">
+          <div className="mt-3 flex justify-between border-t border-slate-200 pt-3 text-sm font-semibold text-slate-950">
             <span>Total Amount</span>
             <span>{formatPaise(order.totalPaise)}</span>
           </div>
@@ -138,7 +138,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         className="grid gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs md:grid-cols-2"
       >
         <div className="md:col-span-2 border-b border-slate-100 pb-3">
-          <h3 className="text-base font-bold text-slate-900">Fulfillment & Tracking Controls</h3>
+          <h3 className="text-base font-semibold text-slate-900">Fulfillment & Tracking Controls</h3>
           <p className="text-xs text-slate-500">Update status, enter courier and tracking references.</p>
         </div>
 
@@ -188,7 +188,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         </label>
 
         <div className="md:col-span-2 flex items-center justify-end">
-          <Button type="submit" className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer">
+          <Button type="submit" className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] cursor-pointer">
             Save Order Updates
           </Button>
         </div>
@@ -196,7 +196,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
       {returnRequest && (
         <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-          <h2 className="text-base font-bold text-slate-900">Return request</h2>
+          <h2 className="text-base font-semibold text-slate-900">Return request</h2>
           <p className="mt-2 text-xs text-slate-600">{returnRequest.reason}</p>
           <p className="mt-1 text-xs text-slate-400">{orderStatusLabel(returnRequest.status)}</p>
           {order.status === "return_requested" && (
@@ -218,7 +218,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
       {payments.length > 0 && (
         <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-          <h2 className="text-base font-bold text-slate-900">Payment Transactions</h2>
+          <h2 className="text-base font-semibold text-slate-900">Payment Transactions</h2>
           <ul className="mt-2 space-y-1.5 text-xs">
             {payments.map((payment) => (
               <li key={payment.id} className="font-mono text-slate-600">

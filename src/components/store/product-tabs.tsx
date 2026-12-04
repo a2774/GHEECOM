@@ -144,7 +144,7 @@ export function ProductTabs({
           <div id="panel-description" role="tabpanel" aria-labelledby="tab-description" hidden={active !== "description"}>
             {details.length > 0 && (
               <>
-                <h2 className="text-xl font-semibold tracking-tight text-[#111]">Product details</h2>
+                <h2 className="text-xl font-medium tracking-tight text-[#111]">Product details</h2>
                 {/* A two-column table, like the product details on a shop app. */}
                 <dl className="mt-4 overflow-hidden rounded-xl border border-[#eee6da] text-[0.95rem]">
                   {details.map(({ label, value }) => (
@@ -160,14 +160,14 @@ export function ProductTabs({
                 </dl>
               </>
             )}
-            <h2 className="mt-10 text-xl font-semibold tracking-tight text-[#111]">About this carpet</h2>
+            <h2 className="mt-10 text-xl font-medium tracking-tight text-[#111]">About this carpet</h2>
             <div className="mt-2">
               <AdminText text={product.description} />
             </div>
             <p className="mt-3 text-[0.95rem] text-[#666]">
               Handmade pieces vary a little in shade and size. That is the mark of the hand, not a flaw.
             </p>
-            <h2 className="mt-8 text-xl font-semibold tracking-tight text-[#111]">Care</h2>
+            <h2 className="mt-8 text-xl font-medium tracking-tight text-[#111]">Care</h2>
             <div className="mt-2">
               <AdminText text={purchase.tabs.care || defaultCare} />
             </div>

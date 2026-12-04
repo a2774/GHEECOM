@@ -52,7 +52,7 @@ export function SectionTitleRow({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <h2 className="text-xl leading-tight font-semibold text-[#111] sm:text-[1.6rem]">{title.replace(/\.$/, "")}</h2>
+        <h2 className="text-xl leading-tight font-medium text-[#111] sm:text-[1.6rem]">{title.replace(/\.$/, "")}</h2>
         {subtitle && <p className="mt-1 text-sm text-[#666] sm:text-[0.95rem]">{subtitle}</p>}
       </div>
       {href && (

@@ -66,7 +66,7 @@ export function PreviewClient() {
       {/* Top Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-medium tracking-tight text-slate-950">
             Live Visual Storefront Editor
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -132,7 +132,7 @@ export function PreviewClient() {
         {/* Left Column: Visual Customizer Controls */}
         <Card className="p-6 lg:col-span-4 space-y-4">
           <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">Storefront Content</h2>
+            <h2 className="text-base font-semibold text-slate-900">Storefront Content</h2>
             <Button
               variant="ghost"
               size="sm"
@@ -251,10 +251,10 @@ export function PreviewClient() {
               {/* Navigation Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
                 <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-lg bg-[#2f6f57] text-white font-bold flex items-center justify-center text-xs">
+                  <div className="size-7 rounded-lg bg-[#2f6f57] text-white font-semibold flex items-center justify-center text-xs">
                     GH
                   </div>
-                  <span className="font-bold tracking-tight text-gray-900 text-sm">
+                  <span className="font-semibold tracking-tight text-gray-900 text-sm">
                     Ganga Handmade Rugs
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export function PreviewClient() {
                   {promoCode}
                 </span>
 
-                <h2 className="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-gray-900 max-w-2xl mx-auto leading-tight">
+                <h2 className="mt-4 text-2xl sm:text-3xl font-medium tracking-tight text-gray-900 max-w-2xl mx-auto leading-tight">
                   {headline}
                 </h2>
 
@@ -284,7 +284,7 @@ export function PreviewClient() {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    className="rounded-xl bg-[#2f6f57] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#265a47] transition-all"
+                    className="rounded-xl bg-[#2f6f57] px-5 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-[#265a47] transition-all"
                   >
                     Explore Curated Catalog
                   </button>

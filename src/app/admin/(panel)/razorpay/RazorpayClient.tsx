@@ -153,7 +153,7 @@ export function RazorpayClient() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-medium tracking-tight text-slate-950">
             Razorpay Payment Gateway Diagnostics
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -166,7 +166,7 @@ export function RazorpayClient() {
             <span className="size-1.5 rounded-full bg-emerald-500 mr-1.5" />
             Gateway Operational
           </Badge>
-          <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold text-xs py-1 px-3">
+          <Badge variant="brand" className="bg-gray-200 text-slate-950 font-semibold text-xs py-1 px-3">
             Mode: Test Simulation
           </Badge>
         </div>
@@ -180,7 +180,7 @@ export function RazorpayClient() {
             <Key className="size-4 text-emerald-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-base font-mono font-bold text-slate-900">rzp_test_...89xQ</span>
+            <span className="text-base font-mono font-semibold text-slate-900">rzp_test_...89xQ</span>
           </div>
           <div className="mt-1 flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
             <CheckCircle2 className="size-3.5" />
@@ -194,7 +194,7 @@ export function RazorpayClient() {
             <ShieldCheck className="size-4 text-blue-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-base font-bold text-slate-900">HMAC-SHA256</span>
+            <span className="text-base font-semibold text-slate-900">HMAC-SHA256</span>
           </div>
           <div className="mt-1 flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
             <CheckCircle2 className="size-3.5" />
@@ -208,7 +208,7 @@ export function RazorpayClient() {
             <CreditCard className="size-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">INR (₹)</span>
+            <span className="text-2xl font-medium text-slate-950">INR (₹)</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Zero foreign exchange surcharge</p>
         </Card>
@@ -219,7 +219,7 @@ export function RazorpayClient() {
             <Zap className="size-4 text-amber-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-base font-bold text-slate-950">UPI, Cards, NetBanking</span>
+            <span className="text-base font-semibold text-slate-950">UPI, Cards, NetBanking</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Google Pay, PhonePe, EMI enabled</p>
         </Card>
@@ -229,7 +229,7 @@ export function RazorpayClient() {
       <Card className="p-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
           <div>
-            <h2 className="text-base font-bold text-slate-900">Webhook Listener URL</h2>
+            <h2 className="text-base font-semibold text-slate-900">Webhook Listener URL</h2>
             <p className="text-xs text-slate-500">
               Provide this exact webhook endpoint in your Razorpay Dashboard under Webhooks to receive automatic order confirmations.
             </p>
@@ -266,7 +266,7 @@ export function RazorpayClient() {
       {/* Payment ID Lookup & Verification Tool */}
       <Card className="p-6">
         <div className="border-b border-slate-100 pb-4">
-          <h2 className="text-base font-bold text-slate-900">Payment Verification &amp; Sync Lookup</h2>
+          <h2 className="text-base font-semibold text-slate-900">Payment Verification &amp; Sync Lookup</h2>
           <p className="text-xs text-slate-500">
             Test and reconcile any Razorpay payment ID (<code className="font-mono">pay_...</code>) or order ID (<code className="font-mono">order_...</code>) against the live ledger.
           </p>
@@ -308,11 +308,11 @@ export function RazorpayClient() {
             <div className="flex items-center justify-between border-b border-emerald-200/80 pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="size-5 text-emerald-600" />
-                <span className="font-bold text-emerald-950 text-sm">
+                <span className="font-semibold text-emerald-950 text-sm">
                   Valid Captured Transaction
                 </span>
               </div>
-              <Badge variant="brand" className="bg-gray-200 text-slate-950 font-bold">
+              <Badge variant="brand" className="bg-gray-200 text-slate-950 font-semibold">
                 Signature Verified (HMAC)
               </Badge>
             </div>
@@ -320,7 +320,7 @@ export function RazorpayClient() {
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <span className="text-slate-500">Captured Amount:</span>
-                <p className="font-bold font-mono text-slate-950 text-sm">
+                <p className="font-semibold font-mono text-slate-950 text-sm">
                   {formatRupees(verificationResult.amountPaise / 100)}
                 </p>
               </div>
@@ -330,7 +330,7 @@ export function RazorpayClient() {
               </div>
               <div>
                 <span className="text-slate-500">Linked Order ID:</span>
-                <p className="font-mono font-bold text-slate-900">{verificationResult.orderId}</p>
+                <p className="font-mono font-semibold text-slate-900">{verificationResult.orderId}</p>
               </div>
             </div>
 
@@ -345,7 +345,7 @@ export function RazorpayClient() {
       <Card className="overflow-hidden">
         <div className="border-b border-slate-200 bg-slate-50 p-4 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Recent Webhook Telemetry Stream</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Recent Webhook Telemetry Stream</h2>
             <p className="text-xs text-slate-500">Inbound transaction payloads from Razorpay servers</p>
           </div>
           <Button
@@ -378,7 +378,7 @@ export function RazorpayClient() {
             <tbody className="divide-y divide-slate-100">
               {events.map((evt) => (
                 <tr key={evt.id} className="hover:bg-slate-50/70 transition-colors">
-                  <td className="p-4 font-mono font-bold text-slate-700">{evt.id}</td>
+                  <td className="p-4 font-mono font-semibold text-slate-700">{evt.id}</td>
                   <td className="p-4 font-mono font-medium text-slate-900">
                     <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] text-slate-800">
                       {evt.event}
@@ -386,7 +386,7 @@ export function RazorpayClient() {
                   </td>
                   <td className="p-4 font-mono text-slate-600">{evt.paymentId}</td>
                   <td className="p-4 font-mono text-slate-600">{evt.orderId}</td>
-                  <td className="p-4 text-right font-mono font-bold text-slate-900">
+                  <td className="p-4 text-right font-mono font-semibold text-slate-900">
                     {formatRupees(evt.amount)}
                   </td>
                   <td className="p-4">

@@ -235,7 +235,7 @@ export function TrafficClient({ data }: { data: ShopStats }) {
       <LoadingBar active={isPending} />
 
       <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-950">Shop stats</h1>
+        <h1 className="text-2xl font-medium tracking-tight text-gray-950">Shop stats</h1>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <PeriodMenu
             range={data.range}

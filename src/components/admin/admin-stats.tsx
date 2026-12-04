@@ -236,7 +236,7 @@ export function KpiCard({
         </span>
         <p className="text-[0.8rem] leading-snug font-medium text-gray-600 sm:text-sm">{title}</p>
       </div>
-      <p className="mt-4 text-xl leading-tight font-bold tracking-tight text-gray-950 tabular-nums sm:text-[1.75rem]">{value}</p>
+      <p className="mt-4 text-xl leading-tight font-medium tracking-tight text-gray-950 tabular-nums sm:text-[1.75rem]">{value}</p>
       <div className="mt-auto space-y-0.5 pt-2 text-xs leading-relaxed text-gray-500">
         {comparable && figure && (
           <p className="flex flex-wrap items-center gap-x-1.5">

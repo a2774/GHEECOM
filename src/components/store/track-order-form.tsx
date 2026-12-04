@@ -89,7 +89,7 @@ export function TrackOrderForm() {
       {result && (
         <section aria-live="polite" className="rounded-3xl border border-border p-5 sm:p-8">
           <p className="text-base text-muted-foreground">Placed on {result.placedOn}</p>
-          <h2 className="mt-1 text-3xl font-semibold tracking-tight">{result.orderNumber}</h2>
+          <h2 className="mt-1 text-3xl font-medium tracking-tight">{result.orderNumber}</h2>
           <p className="mt-2 text-xl">{result.statusLabel}</p>
           {result.status === "cancelled" || result.status === "refunded" ? (
             <p className="mt-4 text-lg text-muted-foreground">This order is no longer active.</p>

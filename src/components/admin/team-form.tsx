@@ -77,7 +77,7 @@ export function TeamForm() {
     <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
       <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
         <UserPlus className="size-4 text-slate-700" />
-        <h2 className="text-sm font-bold text-slate-900">
+        <h2 className="text-sm font-semibold text-slate-900">
           Invite Administrator or Staff Member
         </h2>
       </div>
@@ -187,7 +187,7 @@ export function TeamForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
+            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer"
           >
             <Plus className="size-3.5 mr-1 text-white" />
             <span>{isPending ? "Adding Member..." : "Add Team Member"}</span>

@@ -235,7 +235,7 @@ export function SupportClient() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-medium tracking-tight text-slate-950">
             Helpdesk &amp; Support Tickets
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -252,7 +252,7 @@ export function SupportClient() {
             <LifeBuoy className="size-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-amber-600">{openCount}</span>
+            <span className="text-2xl font-medium text-amber-600">{openCount}</span>
             <span className="text-xs text-slate-400">requiring action</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Customer awaiting response</p>
@@ -264,7 +264,7 @@ export function SupportClient() {
             <Clock className="size-4 text-blue-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">{inProgressCount}</span>
+            <span className="text-2xl font-medium text-slate-950">{inProgressCount}</span>
             <span className="text-xs text-slate-400">under investigation</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">With loom or logistics team</p>
@@ -276,7 +276,7 @@ export function SupportClient() {
             <Sparkles className="size-4 text-emerald-500" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-emerald-600">1.4 hrs</span>
+            <span className="text-2xl font-medium text-emerald-600">1.4 hrs</span>
             <span className="text-xs font-semibold text-emerald-700">Fast</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">SLA target: &lt; 4 hours</p>
@@ -288,8 +288,8 @@ export function SupportClient() {
             <CheckCircle2 className="size-4 text-slate-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-950">{resolvedCount}</span>
-            <span className="text-xs font-bold text-emerald-600">98% satisfaction</span>
+            <span className="text-2xl font-medium text-slate-950">{resolvedCount}</span>
+            <span className="text-xs font-semibold text-emerald-600">98% satisfaction</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">Closed with positive rating</p>
         </Card>
@@ -368,7 +368,7 @@ export function SupportClient() {
                     onClick={() => setSelectedTicket(ticket)}
                     className="cursor-pointer hover:bg-slate-50/80 transition-colors"
                   >
-                    <td className="p-4 align-top font-mono font-bold text-slate-900">
+                    <td className="p-4 align-top font-mono font-semibold text-slate-900">
                       {ticket.id}
                       {ticket.orderNumber && (
                         <span className="block text-[10px] font-normal text-slate-400">
@@ -378,7 +378,7 @@ export function SupportClient() {
                     </td>
 
                     <td className="p-4 align-top">
-                      <p className="font-bold text-slate-900">{ticket.customerName}</p>
+                      <p className="font-semibold text-slate-900">{ticket.customerName}</p>
                       <p className="font-mono text-slate-500 text-[11px]">{ticket.email}</p>
                     </td>
 
@@ -461,7 +461,7 @@ export function SupportClient() {
             <div className="flex items-center justify-between border-b border-slate-200 p-5 bg-slate-50">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-slate-900 text-base">
+                  <span className="font-mono font-semibold text-slate-900 text-base">
                     {selectedTicket.id}
                   </span>
                   <Badge variant="outline" className="text-xs">
@@ -473,7 +473,7 @@ export function SupportClient() {
                     </span>
                   )}
                 </div>
-                <h3 className="font-bold text-slate-950 text-base mt-1">
+                <h3 className="font-semibold text-slate-950 text-base mt-1">
                   {selectedTicket.subject}
                 </h3>
               </div>

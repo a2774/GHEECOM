@@ -77,7 +77,7 @@ export function ShippingLabel({
       <div className="flex items-start justify-between gap-6">
         <div className="min-w-0">
           <p className="text-[14px]">Ship to:</p>
-          <div className="mt-2 text-[25px] leading-[1.3] font-bold break-words">
+          <div className="mt-2 text-[25px] leading-[1.3] font-medium break-words">
             <p>{order.customerName}</p>
             {addressLines.map((line, index) => (
               <p key={index}>{line}</p>
@@ -89,18 +89,18 @@ export function ShippingLabel({
         <div className="w-[52mm] shrink-0 border-[3px] border-black px-3 py-3 text-center">
           {collect ? (
             <>
-              <p className="text-[13px] font-extrabold tracking-widest uppercase">Cash on delivery</p>
+              <p className="text-[13px] font-semibold tracking-widest uppercase">Cash on delivery</p>
               <p className="mt-1 text-[12px] font-semibold">Collect from customer</p>
-              <p className="mt-1 text-[30px] leading-none font-extrabold">{formatPaise(order.totalPaise)}</p>
+              <p className="mt-1 text-[30px] leading-none font-medium">{formatPaise(order.totalPaise)}</p>
             </>
           ) : paid ? (
             <>
-              <p className="text-[38px] leading-none font-extrabold tracking-widest">PAID</p>
+              <p className="text-[38px] leading-none font-medium tracking-widest">PAID</p>
               <p className="mt-2 text-[12px] font-semibold">Do not collect any cash</p>
             </>
           ) : (
             <>
-              <p className="text-[16px] leading-tight font-extrabold tracking-wide uppercase">Payment pending</p>
+              <p className="text-[16px] leading-tight font-semibold tracking-wide uppercase">Payment pending</p>
               <p className="mt-2 text-[12px] font-semibold">Confirm before dispatch</p>
             </>
           )}
@@ -110,12 +110,12 @@ export function ShippingLabel({
       <div className={`my-6 ${dashed}`} />
 
       {/* Order */}
-      <p className="text-[20px] font-bold">Order ID: {order.orderNumber}</p>
+      <p className="text-[20px] font-medium">Order ID: {order.orderNumber}</p>
       <p className="text-[14px]">Thank you for buying from {seller}.</p>
 
       <div className="mt-3 flex border border-black text-[13px] leading-[1.75]">
         <div className="w-[44%] p-3">
-          <p className="font-bold">Delivery address:</p>
+          <p className="font-semibold">Delivery address:</p>
           <p>{order.customerName}</p>
           {addressLines.map((line, index) => (
             <p key={index}>{line}</p>
@@ -150,7 +150,7 @@ export function ShippingLabel({
             <tr key={index}>
               <td className={`${cell} text-center`}>{item.quantity}</td>
               <td className={cell}>
-                <p className="font-bold">{item.title}</p>
+                <p className="font-semibold">{item.title}</p>
                 <p>
                   <strong>Size:</strong> {item.size}
                   {item.color ? (
@@ -165,22 +165,22 @@ export function ShippingLabel({
               {index === 0 && (
                 <td className={cell} rowSpan={items.length}>
                   <div className="flex justify-between gap-3">
-                    <span className="font-bold">Item subtotal</span>
+                    <span className="font-semibold">Item subtotal</span>
                     <span>{formatPaise(order.subtotalPaise)}</span>
                   </div>
                   {order.discountPaise > 0 && (
                     <div className="mt-1 flex justify-between gap-3">
-                      <span className="font-bold">Discount</span>
+                      <span className="font-semibold">Discount</span>
                       <span>-{formatPaise(order.discountPaise)}</span>
                     </div>
                   )}
                   <div className="mt-1 flex justify-between gap-3">
-                    <span className="font-bold">Shipping</span>
+                    <span className="font-semibold">Shipping</span>
                     <span>{order.shippingPaise === 0 ? "Free" : formatPaise(order.shippingPaise)}</span>
                   </div>
                   <div className="mt-1 flex justify-between gap-3 border-t border-black pt-1">
-                    <span className="font-bold">Total</span>
-                    <span className="font-bold">{formatPaise(order.totalPaise)}</span>
+                    <span className="font-semibold">Total</span>
+                    <span className="font-semibold">{formatPaise(order.totalPaise)}</span>
                   </div>
                   <p className="mt-2 text-[11px]">Prices include taxes.</p>
                 </td>
@@ -190,7 +190,7 @@ export function ShippingLabel({
         </tbody>
       </table>
 
-      <p className="mt-4 text-right text-[15px] font-bold">Grand total: {formatPaise(order.totalPaise)}</p>
+      <p className="mt-4 text-right text-[15px] font-semibold">Grand total: {formatPaise(order.totalPaise)}</p>
       {order.discountNote && <p className="text-right text-[11px]">{order.discountNote}</p>}
 
       <p className="mt-6 text-[13px] leading-snug">

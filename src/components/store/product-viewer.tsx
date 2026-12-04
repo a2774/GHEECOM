@@ -28,7 +28,7 @@ export function ProductViewer({
           className="fixed inset-0 z-[60] flex flex-col gap-4 bg-ink p-4 text-primary-foreground outline-none sm:p-6"
         >
           <div className="flex items-center justify-between">
-            <DialogPrimitive.Title className="truncate font-heading text-xl font-semibold tracking-tight">
+            <DialogPrimitive.Title className="truncate font-heading text-xl font-medium tracking-tight">
               {title}
             </DialogPrimitive.Title>
             <DialogPrimitive.Close

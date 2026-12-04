@@ -334,7 +334,7 @@ export default function OrderDetailPage({ params }: Params) {
       <div className="mx-auto w-full max-w-6xl px-4 pt-[7.5rem] pb-16 sm:px-6 lg:px-8 lg:pt-32">
         <div className="flex items-center gap-3">
           <BackButton fallbackHref="/account/orders" className="h-9 shrink-0 px-3 text-sm" />
-          <h1 className="text-xl font-semibold text-[#111] sm:text-2xl">Order details</h1>
+          <h1 className="text-xl font-medium text-[#111] sm:text-2xl">Order details</h1>
         </div>
         <div className="mt-4 mb-5">
           <AccountNav />

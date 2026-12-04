@@ -20,7 +20,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   return (
     <section className={cardClass}>
       <div className="border-b border-slate-100 pb-3">
-        <h2 className="text-sm font-bold text-slate-900">{title}</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
         {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
       </div>
       {children}
@@ -56,7 +56,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="max-w-3xl space-y-6 pb-12">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+        <h1 className="text-2xl font-medium tracking-tight text-slate-950 sm:text-[1.75rem]">
           Store Configuration & Settings
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -159,7 +159,7 @@ export default async function AdminSettingsPage() {
         <div className="flex justify-end">
           <Button
             type="submit"
-            className="h-9 cursor-pointer rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47]"
+            className="h-9 cursor-pointer rounded-full bg-[#2f6f57] px-6 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47]"
           >
             Save Settings
           </Button>

@@ -24,7 +24,7 @@ async function Orders() {
   if (orders.length === 0) {
     return (
       <div className="rounded-3xl bg-muted p-10 text-center">
-        <p className="font-heading text-2xl font-semibold tracking-tight">No orders yet.</p>
+        <p className="font-heading text-2xl font-medium tracking-tight">No orders yet.</p>
         <Link href="/products" className="mt-2 inline-block text-lg underline underline-offset-4">
           Start shopping
         </Link>
@@ -62,7 +62,7 @@ export default function OrdersPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 pt-36 pb-20 sm:px-6 lg:px-8 lg:pt-40">
       <BackButton fallbackHref="/account" />
-      <h1 className="text-title font-semibold">Your orders.</h1>
+      <h1 className="text-title font-medium">Your orders</h1>
       <div className="mt-6">
         <AccountNav />
       </div>

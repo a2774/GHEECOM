@@ -167,7 +167,7 @@ export default function CheckoutPage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex items-center gap-3">
             <BackButton fallbackHref="/cart" className="h-9 shrink-0 px-3 text-sm" />
-            <h1 className="text-xl font-semibold text-[#111] sm:text-2xl">Checkout</h1>
+            <h1 className="text-xl font-medium text-[#111] sm:text-2xl">Checkout</h1>
           </div>
           <Steps />
         </div>

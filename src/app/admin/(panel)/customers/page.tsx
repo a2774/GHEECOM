@@ -19,7 +19,7 @@ export default async function AdminCustomersPage({
     <div className="space-y-6 pb-12">
       {/* Header */}
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Customer Accounts
         </h1>
         <p className="mt-1 text-sm text-slate-500">

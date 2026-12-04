@@ -81,6 +81,32 @@ export const ROOM_PAGES: Record<RoomSlug, { title: string; intro: string }> = {
   },
 };
 
+/**
+ * The line under the title of each craft's page in the shop ("By craft" in the Shop menu), by the
+ * category's slug. A category without one shows only its title.
+ */
+export const CRAFT_INTROS: Record<string, string> = {
+  dari: "Flat-woven dhurries in cotton and wool, light to move and easy to wash, woven on handlooms in Bhadohi.",
+  "hand-knotted":
+    "Every knot tied by hand, row after row: dense, long-lasting carpets that take weeks on the loom and last for generations.",
+  "hand-tufted":
+    "Wool punched through a cotton base by hand, then sheared even: rich colour and a soft pile at a gentler price.",
+  jute: "Natural jute, braided and woven by hand: earthy, hard-wearing and right for busy rooms and balconies.",
+  shaggy: "A deep, soft pile to sink your feet into, for bedrooms and living rooms that should feel warm.",
+};
+
+/** The title and the line at the top of each collection in the Shop menu. */
+export const COLLECTION_PAGES = {
+  ready: {
+    title: "Ready to dispatch",
+    intro: "Pieces in stock at our workshop, packed and shipped within a working day or two.",
+  },
+  bestsellers: { title: "Bestsellers", intro: "The carpets our customers order most, chosen again and again." },
+  newArrivals: { title: "New arrivals", intro: "The latest carpets from our looms, newest first." },
+  sale: { title: "On sale", intro: "Carpets with a lower price right now. The price on each card is the price you pay." },
+  all: { title: "All products", intro: "Every handmade carpet in our shop, woven in Bhadohi." },
+} as const;
+
 export const roomSlugs = ROOMS.map(({ slug }) => slug) as string[];
 
 export function roomName(slug: string) {

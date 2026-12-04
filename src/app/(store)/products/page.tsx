@@ -13,7 +13,7 @@ import { PriceRange } from "@/components/store/price-range";
 import { ProductCard } from "@/components/store/product-card";
 import { ProductListing } from "@/components/store/product-listing";
 import { ReadMore } from "@/components/store/read-more";
-import { ROOM_PAGES, ROOMS, type RoomSlug, roomSlugs } from "@/lib/catalog-taxonomy";
+import { COLLECTION_PAGES, CRAFT_INTROS, ROOM_PAGES, ROOMS, type RoomSlug, roomSlugs } from "@/lib/catalog-taxonomy";
 import { poppinsClass } from "@/lib/fonts/poppins";
 import {
   catalogPageSize,
@@ -170,20 +170,30 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
       ? filters.category.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
       : "";
 
-  // A room opened from a "Shop by room" card gets its own title and description.
+  // Every link of the Shop menu opens a page with its own title and line: a room, a craft, a
+  // collection (ready to dispatch, on sale, bestsellers, new arrivals) or all products.
   const roomPage = filters.room ? ROOM_PAGES[filters.room as RoomSlug] : undefined;
-  const title =
-    roomPage?.title ||
-    (categoryName && `${categoryName} carpets`) ||
-    (unknownCategory && `${unknownCategory} carpets`) ||
-    (filters.readyToDispatch && "Ready to dispatch") ||
-    (filters.onSale && "On sale") ||
-    (filters.bestsellersOnly && "Bestsellers") ||
-    (filters.color && `${filters.color} carpets`) ||
-    "All products";
-  const intro =
-    roomPage?.intro ||
-    (filters.readyToDispatch ? "Pieces in stock at our workshop, packed and shipped within a working day or two." : "");
+  const collection = filters.readyToDispatch
+    ? COLLECTION_PAGES.ready
+    : filters.onSale
+      ? COLLECTION_PAGES.sale
+      : filters.bestsellersOnly
+        ? COLLECTION_PAGES.bestsellers
+        : undefined;
+  const collectionOnly = Boolean(collection) && (onlyHas("ready") || onlyHas("sale") || onlyHas("bestseller"));
+  // Nothing chosen but the order (and the page number).
+  const plain = onlyHas("page");
+  const craftName = categoryName || unknownCategory;
+  const heading: { title: string; intro: string } = roomPage ??
+    (craftName ? { title: `${craftName} carpets`, intro: CRAFT_INTROS[filters.category] ?? "" } : undefined) ??
+    collection ??
+    (filters.color ? { title: `${filters.color} carpets`, intro: "" } : undefined) ??
+    (plain && filters.sort === "newest"
+      ? COLLECTION_PAGES.newArrivals
+      : plain
+        ? COLLECTION_PAGES.all
+        : { title: COLLECTION_PAGES.all.title, intro: "" });
+  const { title, intro } = heading;
 
   // The top of the price slider, rounded up to a whole hundred rupees.
   const priceBound = Math.ceil(options.maxPricePaise / 10_000) * 100;
@@ -233,7 +243,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
         </nav>
       </div>
       <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="text-2xl leading-tight font-semibold text-[#111] sm:text-[1.75rem]">{title}</h1>
+        <h1 className="text-2xl leading-tight font-medium text-[#111] sm:text-[1.75rem]">{title}</h1>
         <span className="text-sm text-[#777]">
           {total} {total === 1 ? "item" : "items"}
         </span>
@@ -335,7 +345,7 @@ async function Catalog({ searchParams }: { searchParams: Promise<SearchParams> }
                     <p className="mt-4 text-lg font-semibold text-[#111]">
                       {roomOnly
                         ? "We are adding carpets for this room soon."
-                        : categoryOnly
+                        : categoryOnly || collectionOnly
                           ? "We are adding carpets to this collection soon."
                           : "No products match these filters."}
                     </p>

@@ -106,7 +106,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Dashboard</h1>
+          <h1 className="text-2xl font-medium tracking-tight text-slate-950 sm:text-3xl">Dashboard</h1>
           <p className="mt-1 text-sm text-slate-500">
             {plural(data.catalog.active, "live product")} · {plural(data.catalog.draft, "draft")} ·{" "}
             {plural(data.catalog.categories, "category", "categories")} · {plural(data.subscribers, "subscriber")}
@@ -181,7 +181,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <h2 id="trend-heading" className={cardTitleClass}>
                   {metric === "sales" ? "Sales" : "Orders"} · {rangeLabel === "Today" ? "today" : `last ${rangeLabel}`}
                 </h2>
-                <p className="mt-1 flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-950 tabular-nums">
+                <p className="mt-1 flex items-center gap-2 text-2xl font-medium tracking-tight text-slate-950 tabular-nums">
                   {metric === "sales" ? formatPaise(periodTotal.current) : periodTotal.current.toLocaleString("en-IN")}
                   <Change figure={periodTotal} compareLabel={data.compareLabel} />
                 </p>
@@ -304,11 +304,11 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <dl className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
                   <div className="rounded-xl bg-gray-50 px-3 py-2.5">
                     <dt className="text-xs font-medium text-gray-500">Received</dt>
-                    <dd className="mt-0.5 text-sm font-bold text-gray-950 tabular-nums">{formatPaise(data.paid.current)}</dd>
+                    <dd className="mt-0.5 text-sm font-semibold text-gray-950 tabular-nums">{formatPaise(data.paid.current)}</dd>
                   </div>
                   <div className="rounded-xl bg-gray-50 px-3 py-2.5">
                     <dt className="text-xs font-medium text-gray-500">Still to collect</dt>
-                    <dd className="mt-0.5 text-sm font-bold text-gray-950 tabular-nums">
+                    <dd className="mt-0.5 text-sm font-semibold text-gray-950 tabular-nums">
                       {formatPaise(Math.max(0, data.sales.current - data.paid.current))}
                     </dd>
                   </div>
@@ -346,7 +346,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
                             <p className="truncate text-sm font-semibold text-slate-900">{order.customerName}</p>
-                            <p className="shrink-0 text-sm font-bold text-slate-950 tabular-nums">{formatPaise(order.totalPaise)}</p>
+                            <p className="shrink-0 text-sm font-semibold text-slate-950 tabular-nums">{formatPaise(order.totalPaise)}</p>
                           </div>
                           <p className="mt-0.5 truncate font-mono text-[0.7rem] text-slate-500">
                             {order.orderNumber} · {plural(pieces, "piece")}

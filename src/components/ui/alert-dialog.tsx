@@ -85,7 +85,7 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("text-base font-bold text-slate-950 tracking-tight", className)}
+      className={cn("text-base font-semibold text-slate-950 tracking-tight", className)}
       {...props}
     />
   );

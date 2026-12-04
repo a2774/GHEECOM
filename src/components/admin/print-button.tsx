@@ -28,7 +28,7 @@ export function PrintButton({ fileName, autoPrint = false }: { fileName: string;
     <button
       type="button"
       onClick={print}
-      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#2f6f57] px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#265a47] focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:outline-none"
+      className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#2f6f57] px-5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#265a47] focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:outline-none"
     >
       <Download aria-hidden="true" className="size-4" />
       Download / Print label

@@ -10,7 +10,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">Marketing</h1>
+        <h1 className="text-2xl font-medium tracking-tight text-gray-950 sm:text-3xl">Marketing</h1>
         <p className="mt-1 text-sm text-gray-500">
           Offers, sales, coupon codes and banners. Everything here shows on the store and is used at checkout.
         </p>

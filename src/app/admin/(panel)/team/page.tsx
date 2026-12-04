@@ -13,7 +13,7 @@ export default async function AdminTeamPage() {
   return (
     <div className="max-w-3xl space-y-6 pb-12">
       <div>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <h1 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-slate-950">
           Admin Team & Access
         </h1>
         <p className="mt-1 text-sm text-slate-500">
@@ -41,13 +41,13 @@ export default async function AdminTeamPage() {
                 className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs transition-colors hover:bg-slate-50/60"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-700 font-bold text-xs uppercase">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-700 font-semibold text-xs uppercase">
                     {member.name.charAt(0)}
                   </div>
                   <div>
                     <div className="font-semibold text-slate-900 flex items-center gap-2">
                       <span>{member.name}</span>
-                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-slate-950 capitalize shadow-2xs">
+                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-semibold text-slate-950 capitalize shadow-2xs">
                         {member.role}
                       </span>
                     </div>

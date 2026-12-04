@@ -220,7 +220,7 @@ export function ProductExperience({ product, purchase }: { product: ProductDetai
         )}
 
         <div className="flex items-start justify-between gap-4">
-          <h1 className="text-[1.4rem] leading-snug font-semibold text-balance text-[#111] sm:text-[1.75rem]">
+          <h1 className="text-[1.4rem] leading-snug font-medium text-balance text-[#111] sm:text-[1.75rem]">
             {product.title}
           </h1>
           <button
@@ -258,7 +258,7 @@ export function ProductExperience({ product, purchase }: { product: ProductDetai
           {variant ? (
             <>
               <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[1.9rem] leading-none font-semibold text-[#111] tabular-nums">
+                <span className="text-[1.9rem] leading-none font-medium text-[#111] tabular-nums">
                   {formatPaise(variant.pricePaise)}
                 </span>
                 {discount > 0 && (
@@ -286,7 +286,7 @@ export function ProductExperience({ product, purchase }: { product: ProductDetai
               )}
             </>
           ) : (
-            <p className="text-2xl font-semibold text-[#111]">Unavailable</p>
+            <p className="text-2xl font-medium text-[#111]">Unavailable</p>
           )}
           <p className="mt-1.5 text-sm text-[#666]">
             Inclusive of all taxes ·{" "}

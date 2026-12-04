@@ -190,7 +190,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
       <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
           <div>
-            <h2 className="text-base font-bold text-slate-950 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-slate-950 flex items-center gap-2">
               <TicketPercent className="size-5 text-slate-900" />
               <span>Create Discount Coupon</span>
             </h2>
@@ -221,7 +221,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
         <form noValidate onSubmit={handleCreate} className="space-y-5">
           {/* Discount Type Selector */}
           <div>
-            <label className="block text-xs font-bold text-slate-800 mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-slate-800 mb-1.5 uppercase tracking-wider">
               Discount Type
             </label>
             <div className="grid grid-cols-2 gap-2 max-w-md">
@@ -256,7 +256,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {/* Coupon Code */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-800 mb-1">
                 Coupon Code <span className="text-rose-500">*</span>
               </label>
               <Input
@@ -268,13 +268,13 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                 }}
                 placeholder="e.g. SUMMER2026"
                 disabled={isSubmitting}
-                className="h-10 rounded-xl border-slate-200 bg-white font-mono font-bold uppercase tracking-wider text-xs focus:border-gray-400"
+                className="h-10 rounded-xl border-slate-200 bg-white font-mono font-semibold uppercase tracking-wider text-xs focus:border-gray-400"
               />
             </div>
 
             {/* Discount Value */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-800 mb-1">
                 {type === "percent" ? "Discount Percentage (%)" : "Flat Amount Discount (₹)"}{" "}
                 <span className="text-rose-500">*</span>
               </label>
@@ -297,7 +297,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
 
             {/* Min Cart ₹ */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-800 mb-1">
                 Minimum Cart Value (₹)
               </label>
               <Input
@@ -315,7 +315,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
 
             {/* Max Uses */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-800 mb-1">
                 Usage Limit (Optional)
               </label>
               <Input
@@ -333,7 +333,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
 
             {/* Ends At */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-800 mb-1">
                 Expiry Date (Optional)
               </label>
               <Input
@@ -351,14 +351,14 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
               <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-3 relative overflow-hidden">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="block font-mono text-xs font-black tracking-wider text-slate-950 truncate">
+                    <span className="block font-mono text-xs font-semibold tracking-wider text-slate-950 truncate">
                       {code.trim().toUpperCase() || "CODE_PREVIEW"}
                     </span>
                     <span className="block text-[11px] font-semibold text-emerald-600">
                       {type === "percent" ? `${value || 0}% OFF ORDER` : `₹${value || 0} FLAT OFF`}
                     </span>
                   </div>
-                  <span className="rounded-full bg-gray-200 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shrink-0">
+                  <span className="rounded-full bg-gray-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-950 shrink-0">
                     PREVIEW
                   </span>
                 </div>
@@ -376,7 +376,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-10 rounded-full bg-[#2f6f57] px-7 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-2"
+              className="h-10 rounded-full bg-[#2f6f57] px-7 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] cursor-pointer disabled:opacity-60 inline-flex items-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -465,7 +465,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                         type="button"
                         onClick={() => handleCopy(coupon)}
                         title="Click to copy code"
-                        className="group inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-mono font-bold text-slate-950 border border-slate-200/90 text-xs hover:border-slate-300 transition-colors cursor-pointer"
+                        className="group inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-mono font-semibold text-slate-950 border border-slate-200/90 text-xs hover:border-slate-300 transition-colors cursor-pointer"
                       >
                         <span>{coupon.code}</span>
                         {isCopied ? (
@@ -475,7 +475,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
                         )}
                       </button>
 
-                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-950 shadow-2xs">
+                      <span className="inline-flex items-center rounded-full bg-gray-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950 shadow-2xs">
                         {coupon.type === "percent"
                           ? `${coupon.value}% OFF`
                           : `${formatPaise(coupon.value)} OFF`}
@@ -483,7 +483,7 @@ export function CouponManager({ initialCoupons }: CouponManagerProps) {
 
                       {/* Status indicator */}
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase border ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase border ${
                           coupon.isActive
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : "bg-slate-100 text-slate-500 border-slate-200"

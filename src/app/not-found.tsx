@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
         404 error
       </p>
-      <h1 className="mt-2 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="mt-2 font-heading text-3xl font-medium tracking-tight">
         Page not found
       </h1>
       <p className="mt-4 max-w-md text-lg text-muted-foreground">

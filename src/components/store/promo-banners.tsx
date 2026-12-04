@@ -29,7 +29,7 @@ export async function PromoBanners() {
       <div className={`mx-auto grid max-w-7xl gap-4 px-4 ${sectionTop} sm:px-6 md:grid-cols-2 lg:px-8`}>
         {banners.map((banner) => (
           <Link key={banner.id} href={banner.linkUrl} className="rounded-3xl bg-ink p-8 text-primary-foreground transition-opacity hover:opacity-90">
-            <h2 className="text-3xl font-semibold tracking-tight">{banner.title}</h2>
+            <h2 className="text-3xl font-medium tracking-tight">{banner.title}</h2>
             {banner.subtitle && <p className="mt-2 text-lg text-white/75">{banner.subtitle}</p>}
           </Link>
         ))}

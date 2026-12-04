@@ -9,7 +9,7 @@ export function LoginPrompt({ message, href }: { message: string; href: string }
 
   return (
     <div className="rounded-3xl bg-muted p-10 text-center">
-      <p className="font-heading text-2xl font-semibold tracking-tight">{message}</p>
+      <p className="font-heading text-2xl font-medium tracking-tight">{message}</p>
       <Button
         type="button"
         onClick={() => void requireLogin({ type: "navigate", href })}

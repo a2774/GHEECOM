@@ -74,7 +74,7 @@ export function DeliveryTimeline({
                 <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <span className="mt-1.5 text-[0.6rem] tracking-[0.1em] text-[#7a1f2b] uppercase">{label}</span>
-              <span className="font-[family-name:var(--font-logo)] text-[0.8rem] leading-tight font-bold whitespace-nowrap text-[#2b2622]">
+              <span className="font-[family-name:var(--font-logo)] text-[0.8rem] leading-tight font-semibold whitespace-nowrap text-[#2b2622]">
                 {value}
               </span>
             </li>

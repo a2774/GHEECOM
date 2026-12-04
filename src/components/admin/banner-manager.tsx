@@ -106,7 +106,7 @@ export function BannerManager({ initialBanners }: BannerManagerProps) {
         className="grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs sm:grid-cols-2"
       >
         <div className="sm:col-span-2 border-b border-slate-100 pb-2">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
             <Sparkles className="size-4 text-amber-500" />
             <span>Add New Promotional Banner</span>
           </h2>
@@ -162,7 +162,7 @@ export function BannerManager({ initialBanners }: BannerManagerProps) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] cursor-pointer inline-flex items-center gap-1.5"
+            className="h-9 rounded-full bg-[#2f6f57] px-6 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] cursor-pointer inline-flex items-center gap-1.5"
           >
             {isSubmitting ? (
               <>

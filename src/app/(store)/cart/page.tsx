@@ -262,7 +262,7 @@ export default function CartPage() {
       <div className="mx-auto w-full max-w-6xl px-4 pt-[7.5rem] pb-16 sm:px-6 lg:px-8 lg:pt-32">
         <div className="mb-5 flex items-center gap-3">
           <BackButton fallbackHref="/products" className="h-9 shrink-0 px-3 text-sm" />
-          <h1 className="text-xl font-semibold text-[#111] sm:text-2xl">Shopping cart</h1>
+          <h1 className="text-xl font-medium text-[#111] sm:text-2xl">Shopping cart</h1>
         </div>
         <Suspense fallback={<CartSkeleton />}>
           <Cart />

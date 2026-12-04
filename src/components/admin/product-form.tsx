@@ -347,9 +347,9 @@ function ProductFormFields({
     product?.status === "draft" && (/\(Copy\)$/i.test(product.title) || /-copy(-\d+)?$/.test(product.slug));
 
   const publishButtonClass =
-    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
+    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
   const saveButtonClass =
-    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
+    "h-10 rounded-full bg-[#2f6f57] px-8 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] transition-all cursor-pointer";
   const draftButtonClass =
     "h-10 rounded-full border-slate-300 bg-white px-6 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all cursor-pointer";
 
@@ -387,7 +387,7 @@ function ProductFormFields({
       {/* 1. Core Specifications Section */}
       <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-5">
         <div className="border-b border-slate-100 pb-3">
-          <h2 className="text-base font-bold text-slate-950 tracking-tight">
+          <h2 className="text-base font-semibold text-slate-950 tracking-tight">
             Rug Specifications & Classification
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -545,10 +545,10 @@ function ProductFormFields({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-950 tracking-tight">
+              <h2 className="text-base font-semibold text-slate-950 tracking-tight">
                 Gallery Imagery &amp; Media (Cloudinary)
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
                 <CheckCircle2 className="size-3 text-emerald-600" />
                 Cloudinary Connected
               </span>
@@ -558,7 +558,7 @@ function ProductFormFields({
             </p>
           </div>
 
-          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2f6f57] px-4 text-xs font-bold text-white shadow-xs hover:bg-[#265a47] active:scale-95 transition-all shrink-0">
+          <label className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2f6f57] px-4 text-xs font-semibold text-white shadow-xs hover:bg-[#265a47] active:scale-95 transition-all shrink-0">
             {isUploadingMedia ? (
               <>
                 <Loader2 className="size-3.5 animate-spin text-white" />
@@ -641,7 +641,7 @@ function ProductFormFields({
 
                   {/* Primary Badge */}
                   {media.isPrimary && (
-                    <span className="absolute left-2 top-2 rounded-full bg-gray-200 px-2 py-0.5 text-[9px] font-bold text-slate-950 shadow-xs uppercase tracking-wider">
+                    <span className="absolute left-2 top-2 rounded-full bg-gray-200 px-2 py-0.5 text-[9px] font-semibold text-slate-950 shadow-xs uppercase tracking-wider">
                       ★ Primary
                     </span>
                   )}
@@ -676,7 +676,7 @@ function ProductFormFields({
                       title={media.isPrimary ? "Primary cover photo" : "Set as primary"}
                       className={`flex size-8 items-center justify-center rounded-lg shadow-sm transition-colors cursor-pointer ${
                         media.isPrimary
-                          ? "bg-gray-200 text-slate-950 font-bold"
+                          ? "bg-gray-200 text-slate-950 font-semibold"
                           : "bg-white/80 text-slate-700 hover:bg-gray-200 hover:text-slate-950"
                       }`}
                     >
@@ -731,13 +731,13 @@ function ProductFormFields({
             <div className="flex size-12 items-center justify-center rounded-full bg-white border border-slate-200 text-slate-500 shadow-2xs mb-3">
               <ImageIcon className="size-6 text-slate-600" />
             </div>
-            <p className="text-xs font-bold text-slate-900">
+            <p className="text-xs font-semibold text-slate-900">
               No photos or videos uploaded yet
             </p>
             <p className="mt-1 text-[11px] text-slate-500 max-w-sm">
               Click anywhere in this box or the button above to upload rug imagery directly to your Cloudinary media library.
             </p>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-4 py-1.5 text-xs font-bold text-slate-950 shadow-2xs">
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gray-200 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-2xs">
               <UploadCloud className="size-3.5" />
               <span>Choose Files (Max 10MB)</span>
             </span>
@@ -758,10 +758,10 @@ function ProductFormFields({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-950 tracking-tight">
+              <h2 className="text-base font-semibold text-slate-950 tracking-tight">
                 Variants, Sizes &amp; Pricing
               </h2>
-              <span className="rounded-full bg-gray-100 border border-gray-300 px-2 py-0.5 text-[10px] font-bold text-slate-900">
+              <span className="rounded-full bg-gray-100 border border-gray-300 px-2 py-0.5 text-[10px] font-semibold text-slate-900">
                 {rows.length} {rows.length === 1 ? "Option" : "Options"}
               </span>
             </div>
@@ -782,7 +782,7 @@ function ProductFormFields({
         </div>
 
         {/* Column Labels Header for Desktop */}
-        <div className="hidden lg:grid lg:grid-cols-[1.1fr_1fr_1.2fr_1fr_1fr_0.8fr_44px] gap-2.5 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-slate-50 rounded-xl border border-slate-200/70">
+        <div className="hidden lg:grid lg:grid-cols-[1.1fr_1fr_1.2fr_1fr_1fr_0.8fr_44px] gap-2.5 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-50 rounded-xl border border-slate-200/70">
           <div>Size / Dimensions</div>
           <div>Color / Weave</div>
           <div>SKU Code</div>
@@ -800,7 +800,7 @@ function ProductFormFields({
               className="grid grid-cols-2 gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5 lg:grid-cols-[1.1fr_1fr_1.2fr_1fr_1fr_0.8fr_44px] lg:bg-transparent lg:border-slate-100 lg:p-1.5 items-center hover:bg-slate-50/50 transition-colors"
             >
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   Size / Dimensions
                 </span>
                 <Input
@@ -813,7 +813,7 @@ function ProductFormFields({
               </div>
 
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   Color / Weave
                 </span>
                 <Input
@@ -826,7 +826,7 @@ function ProductFormFields({
               </div>
 
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   SKU Code
                 </span>
                 <Input
@@ -839,11 +839,11 @@ function ProductFormFields({
               </div>
 
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   Sale Price (₹)
                 </span>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">
                     ₹
                   </span>
                   <Input
@@ -854,17 +854,17 @@ function ProductFormFields({
                     placeholder="0"
                     value={row.price}
                     onChange={(e) => updateRow(row.key, "price", e.target.value)}
-                    className={`${inputClass} pl-6 font-mono font-bold text-emerald-700`}
+                    className={`${inputClass} pl-6 font-mono font-semibold text-emerald-700`}
                   />
                 </div>
               </div>
 
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   Regular MRP (₹)
                 </span>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-semibold">
                     ₹
                   </span>
                   <Input
@@ -881,7 +881,7 @@ function ProductFormFields({
               </div>
 
               <div>
-                <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
+                <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider lg:hidden mb-1">
                   Stock Units
                 </span>
                 <Input
@@ -892,7 +892,7 @@ function ProductFormFields({
                   placeholder="0"
                   value={row.stock}
                   onChange={(e) => updateRow(row.key, "stock", e.target.value)}
-                  className={`${inputClass} font-mono font-bold text-slate-900 text-center`}
+                  className={`${inputClass} font-mono font-semibold text-slate-900 text-center`}
                 />
               </div>
 
