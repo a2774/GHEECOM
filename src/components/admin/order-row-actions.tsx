@@ -28,12 +28,15 @@ export function OrderRowActions({
   status,
   paymentMethod,
   paymentStatus,
+  layout = "column",
 }: {
   id: number;
   orderNumber: string;
   status: OrderStatus;
   paymentMethod: string;
   paymentStatus: string;
+  /** "column" stacks the buttons on the right (table); "row" sets them side by side (phone cards). */
+  layout?: "column" | "row";
 }) {
   const [pending, startTransition] = useTransition();
   const canConfirm = canConfirmOrder(status, paymentMethod, paymentStatus);
@@ -55,7 +58,7 @@ export function OrderRowActions({
   }
 
   return (
-    <div className="flex flex-col items-end gap-1.5">
+    <div className={layout === "row" ? "flex flex-wrap items-center gap-2" : "flex flex-col items-end gap-1.5"}>
       {canConfirm && (
         <button
           type="button"
